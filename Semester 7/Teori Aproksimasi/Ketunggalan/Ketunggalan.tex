@@ -804,9 +804,7 @@
           Notasi $\overline{z}$ menyatakan konjugat kompleks dari $z$, sedangkan $\operatorname{Re}(z)$ menyatakan bagian realnya. Gunakan identitas $|z|^2=z\overline{z}$ untuk menguraikan kuadrat modulus:
           \begin{align*}
             |x_k+y_k|^2
-             & =(x_k+y_k)(\overline{x_k}+\overline{y_k})               \\
-             & =|x_k|^2+|y_k|^2+x_k\overline{y_k}+\overline{x_k}y_k    \\
-             & =|x_k|^2+|y_k|^2+2\operatorname{Re}(x_k\overline{y_k}).
+             & =(x_k+y_k)(\overline{x_k}+\overline{y_k})   =|x_k|^2+|y_k|^2+x_k\overline{y_k}+\overline{x_k}y_k =|x_k|^2+|y_k|^2+2\operatorname{Re}(x_k\overline{y_k}).
           \end{align*}
           Kuadratkan $|x_k+y_k|=2|x_k|$ dan gunakan $|x_k|=|y_k|$ pada penguraian di atas:
           \begin{equation*}
@@ -821,6 +819,193 @@
   \end{enumerate}
 
   Jadi, $x=y$, bertentangan dengan asumsi $x\neq y$. Oleh karena itu, \eqref{eq:3.25} berlaku untuk setiap dua vektor satuan yang berbeda. Berdasarkan \myref{thm:3.26}, norma $\|\cdot\|_p$ pada $\ell^p$ konveks tegas. \qed
+\end{frame}
+
+\subsection{Catatan 3.31}
+\begin{frame}{\insertsection}{\insertsubsection}
+  \setcounter{catatan}{30}
+  \begin{catatan}
+    \myref{thm:3.30} dapat diperumum untuk norma $L^p$ yang
+    didefinisikan oleh \label{remark:3.31}
+    \[
+      \|u\|_p :=
+      \left(
+      \int_{\mathbb{R}^d} |u(x)|^p\,dx
+      \right)^{1/p},
+      \qquad u \in L^p(\mathbb{R}^d),
+    \]
+    untuk $1<p<\infty$, dengan $L^p(\mathbb{R}^d)$ menyatakan
+    ruang fungsi terukur pangkat ke-$p$ yang mutlaknya terintegralkan secara Lebesgue.
+    Dalam hal ini, ketaksamaan H\"older dan Minkowski berlaku, yaitu:
+    \[
+      \|uv\|_1 \leq \|u\|_p\|v\|_q \quad\text{dan}\quad\|u+v\|_p
+      \leq \|u\|_p+\|v\|_p,
+      \qquad
+      u\in L^p(\mathbb{R}^d),\quad v\in L^q(\mathbb{R}^d).
+    \]
+    dengan $ \displaystyle 1<p,q<\infty, \quad\frac1p+\frac1q=1.$
+  \end{catatan}
+\end{frame}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  Ketaksamaan H\"older pada $L^p$ dapat
+  diperoleh dari ketaksamaan H\"older pada $\ell^p$
+  dengan memanfaatkan fungsi sederhana dan
+  Teorema Konvergensi Monoton.
+
+  Diketahui bahwa untuk dua barisan berhingga
+  $(a_i)_{i=1}^n$ dan $(b_i)_{i=1}^n$ berlaku
+  ketaksamaan H\"older
+  \[
+    \sum_{i=1}^n |a_i b_i|
+    \leq
+    \left(\sum_{i=1}^n |a_i|^p\right)^{1/p}
+    \left(\sum_{i=1}^n |b_i|^q\right)^{1/q},\qquad \frac1p+\frac1q=1
+  \]
+  Ambil dua fungsi sederhana taknegatif
+  \[
+    u=\sum_{i=1}^n a_i\chi_{E_i},
+    \qquad
+    v=\sum_{i=1}^n b_i\chi_{E_i},
+  \]
+  dengan $E_i$ saling lepas, $\mu(E_i)<\infty$,
+  dan $a_i,b_i\geq 0$. Di sini $\mu$ menyatakan
+  ukuran Lebesgue pada $\mathbb{R}^d$.
+
+  Berdasarkan definisi integral fungsi sederhana,
+  diperoleh
+  \[
+    \begin{aligned}
+      \int_{\mathbb{R}^d} uv\,dx
+       & = \sum_{i=1}^n a_i b_i\mu(E_i)= \sum_{i=1}^n
+      \left(a_i\mu(E_i)^{1/p}\right)
+      \left(b_i\mu(E_i)^{1/q}\right)
+    \end{aligned}
+  \]
+  Dengan menerapkan ketaksamaan H\"older pada
+  $\ell^p$, diperoleh
+  \[
+    \begin{aligned}
+      \int_{\mathbb{R}^d} uv\,dx
+       & \leq
+      \left(
+      \sum_{i=1}^n a_i^p\mu(E_i)
+      \right)^{1/p}
+      \left(
+      \sum_{i=1}^n b_i^q\mu(E_i)
+      \right)^{1/q}          =
+      \left(
+      \int_{\mathbb{R}^d} u^p\,dx
+      \right)^{1/p}
+      \left(
+      \int_{\mathbb{R}^d} v^q\,dx
+      \right)^{1/q} =\|u\|_p\|v\|_q.
+    \end{aligned}
+  \]
+
+  Selanjutnya, untuk sebarang $u\in L^p(\mathbb{R}^d)$
+  dan $v\in L^q(\mathbb{R}^d)$, terdapat barisan
+  fungsi sederhana taknegatif $(u_n)$ dan $(v_n)$
+  sedemikian sehingga
+  \[
+    u_n\uparrow |u|,
+    \qquad
+    v_n\uparrow |v|
+  \]
+  hampir di mana-mana.
+
+  Karena ketaksamaan H\"older telah berlaku
+  untuk fungsi sederhana, maka
+  \[
+    \int_{\mathbb{R}^d} u_nv_n\,dx
+    \leq
+    \left(
+    \int_{\mathbb{R}^d} u_n^p\,dx
+    \right)^{1/p}
+    \left(
+    \int_{\mathbb{R}^d} v_n^q\,dx
+    \right)^{1/q}.
+  \]
+
+  Dengan Teorema Konvergensi Monoton, ketika
+  $n\to\infty$ diperoleh
+  \[
+    \int_{\mathbb{R}^d}|uv|\,dx
+    \leq
+    \left(
+    \int_{\mathbb{R}^d}|u|^p\,dx
+    \right)^{1/p}
+    \left(
+    \int_{\mathbb{R}^d}|v|^q\,dx
+    \right)^{1/q}.
+  \]
+  Dengan demikian,
+  \[
+    \boxed{
+      \|uv\|_1\leq\|u\|_p\|v\|_q.
+    }
+  \]
+
+  Selanjutnya, ketaksamaan Minkowski pada $L^p$
+  dapat diperoleh menggunakan ketaksamaan H\"older
+  yang telah dibuktikan.
+
+  Ambil $u,v\in L^p(\mathbb{R}^d)$ dengan
+  $1<p<\infty$. Dari ketaksamaan
+  \[
+    |u+v|^p
+    \leq 2^{p-1}(|u|^p+|v|^p),
+  \]
+  diketahui bahwa $u+v\in L^p(\mathbb{R}^d)$.
+
+  Definisikan
+  \[
+    s:=|u+v|^{p-1},
+    \qquad
+    q:=\frac{p}{p-1}.
+  \]
+  Karena $(p-1)q=p$, maka $s\in L^q(\mathbb{R}^d)$
+  dan
+  \[
+    \begin{aligned}
+      \|s\|_q
+       & =
+      \left(
+      \int_{\mathbb{R}^d}|s|^q\,dx
+      \right)^{1/q}   =
+      \left(
+      \int_{\mathbb{R}^d}|u+v|^p\,dx
+      \right)^{1/q} =\|u+v\|_p^{p-1}.
+    \end{aligned}
+  \]
+
+  Berdasarkan ketaksamaan segitiga pada nilai
+  mutlak dan ketaksamaan H\"older, diperoleh
+  \[
+    \begin{aligned}
+      \|u+v\|_p^p
+       & =\int_{\mathbb{R}^d}|u+v|^p\,dx =\int_{\mathbb{R}^d}|u+v|s\,dx    \leq
+      \int_{\mathbb{R}^d}(|u|+|v|)s\,dx =\int_{\mathbb{R}^d}|u|s\,dx
+      +\int_{\mathbb{R}^d}|v|s\,dx                                              \\
+       & \leq\|u\|_p\|s\|_q+\|v\|_p\|s\|_q       =(\|u\|_p+\|v\|_p)
+      \|u+v\|_p^{p-1}.
+    \end{aligned}
+  \]
+
+  Apabila $\|u+v\|_p>0$, kedua ruas dapat dibagi
+  dengan $\|u+v\|_p^{p-1}$ sehingga diperoleh
+  \[
+    \boxed{
+      \|u+v\|_p
+      \leq \|u\|_p+\|v\|_p.
+    }
+  \]
+  Apabila $\|u+v\|_p=0$, ketaksamaan tersebut
+  jelas terpenuhi.
+
+  Jadi, ketaksamaan Minkowski berlaku pada
+  $L^p(\mathbb{R}^d)$ untuk $1<p<\infty$.
+
 \end{frame}
 
 \subsection{Teorema 3.32}
@@ -853,11 +1038,197 @@
   \begin{equation*}
     \int_\Omega \bigl(|f|+|g|-|f+g|\bigr)s\,d\mu=0.
   \end{equation*}
-  Integran tak-negatif ini harus nol hampir di mana-mana. Pada $\{s>0\}$, diperoleh $|f+g|=|f|+|g|$, sehingga $f,g$ bertanda sama (real) atau searah (kompleks). Bersama $|f|=|g|$, diperoleh $f=g$ hampir di mana-mana.
+  Ketaksamaan segitiga dan $s\geq 0$ memberikan
+  \begin{equation*}
+    \bigl(|f|+|g|-|f+g|\bigr)s\geq 0.
+  \end{equation*}
+  Karena integral fungsi tersebut nol, diperoleh
+  \begin{equation*}
+    \bigl(|f|+|g|-|f+g|\bigr)s=0
+    \qquad\text{hampir di mana-mana}.
+  \end{equation*}
+  Jadi, ada himpunan $N\subset\Omega$ dengan $\mu(N)=0$ sehingga semua kesamaan di atas berlaku untuk setiap $x\in\Omega\setminus N$. Untuk titik-titik tersebut, tinjau dua kasus berikut.
 
-  Pada $\{s=0\}$, syarat kesamaan H\"older memberikan $f=g=0$ hampir di mana-mana.
+  \begin{enumerate}
+    \item Jika $s(x)>0$, maka
+          \begin{align*}
+            |f(x)|+|g(x)|-|f(x)+g(x)| & =0,                     \\
+            |f(x)+g(x)|               & =|f(x)|+|g(x)|=2|f(x)|.
+          \end{align*}
+          Seperti pada bukti \myref{thm:3.30}, uraikan kuadrat modulus dan gunakan $|f(x)|=|g(x)|$:
+          \begin{align*}
+            4|f(x)|^2
+             & =|f(x)+g(x)|^2                                                \\
+             & =2|f(x)|^2+2\operatorname{Re}\bigl(f(x)\overline{g(x)}\bigr).
+          \end{align*}
+          Maka $\operatorname{Re}\bigl(f(x)\overline{g(x)}\bigr)=|f(x)|^2$, sehingga
+          \begin{align*}
+            |f(x)-g(x)|^2
+             & =|f(x)|^2+|g(x)|^2-2\operatorname{Re}\bigl(f(x)\overline{g(x)}\bigr) \\
+             & =2|f(x)|^2-2|f(x)|^2=0.
+          \end{align*}
+          Jadi, $f(x)=g(x)$.
 
-  Jadi, $f=g$ hampir di mana-mana pada $\Omega$, yaitu sama sebagai elemen $L^p$, bertentangan dengan asumsi. Maka $\|f+g\|_p<2$ untuk dua elemen satuan yang berbeda. Berdasarkan \myref{thm:3.26}, norma $\|\cdot\|_p$ pada $L^p$ konveks tegas. \qed
+    \item Jika $s(x)=0$, syarat kesamaan H\"older memberikan
+          \begin{equation*}
+            |f(x)|^{p-1}=\alpha s(x)=0,
+            \qquad |g(x)|^{p-1}=\alpha s(x)=0.
+          \end{equation*}
+          Karena $p-1>0$, diperoleh $f(x)=g(x)=0$.
+  \end{enumerate}
+
+  Dengan demikian, $f(x)=g(x)$ untuk setiap $x\in\Omega\setminus N$ dan $\mu(N)=0$. Akibatnya,
+  \begin{equation*}
+    \|f-g\|_p^p=\int_\Omega |f-g|^p\,d\mu=0
+    \implies f=g\quad\text{sebagai elemen }L^p.
+  \end{equation*}
+  Hal ini bertentangan dengan asumsi awal $f\neq g$. Jadi, kesamaan $\|f+g\|_p=2$ tidak mungkin, sehingga
+  \begin{equation*}
+    \|f+g\|_p<2.
+  \end{equation*}
+  Berdasarkan pernyataan $(c)$ pada \myref{thm:3.26}, norma $\|\cdot\|_p$ pada $L^p$ konveks tegas. \qed
+\end{frame}
+
+\subsection{Contoh 3.33}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{contoh}{32}
+  \begin{contoh}\label{ex:3.33}
+    Norma $\ell^1$ dan $\ell^\infty$, yang didefinisikan oleh
+    \begin{align*}
+      \|x\|_1      & =\sum_{k=1}^{\infty}|x_k|,
+                   &                            & x=(x_k)_{k\in\N}\in\ell^1,      \\
+      \|x\|_\infty & =\sup_{k\in\N}|x_k|,
+                   &                            & x=(x_k)_{k\in\N}\in\ell^\infty,
+    \end{align*}
+    tidak konveks tegas pada ruangnya masing-masing.
+  \end{contoh}
+
+  \textit{Penjelasan.}
+  \begin{enumerate}
+    \item Ambil dua vektor basis standar $e_j,e_k\in\ell^1$ dengan $j\neq k$. Maka
+          \begin{equation*}
+            e_j\neq e_k,\qquad \|e_j\|_1=\|e_k\|_1=1.
+          \end{equation*}
+          Untuk setiap $\lambda\in(0,1)$, hanya komponen ke-$j$ dan ke-$k$ yang tidak nol, sehingga
+          \begin{align*}
+            \|\lambda e_j+(1-\lambda)e_k\|_1
+             & =|\lambda|+|1-\lambda|  \\
+             & =\lambda+(1-\lambda)=1.
+          \end{align*}
+          Jadi, segmen terbuka antara $e_j$ dan $e_k$ tetap berada pada batas bola satuan
+          \begin{equation*}
+            \mathcal{B}_1=\{x\in\ell^1:\|x\|_1\leq 1\}.
+          \end{equation*}
+          Bola satuan ini tidak konveks tegas. Berdasarkan pernyataan $(b)$ pada \myref{thm:3.26}, norma $\|\cdot\|_1$ pada $\ell^1$ tidak konveks tegas.
+
+    \item Pada ruang barisan terbatas $\ell^\infty$, pilih vektor basis $e_k$ dan $\mathbf{1}=(1,1,\dots)$. Maka
+          \begin{equation*}
+            e_k\neq\mathbf{1},\qquad
+            \|e_k\|_\infty=\|\mathbf{1}\|_\infty=1.
+          \end{equation*}
+          Untuk setiap $\lambda\in(0,1)$, komponen kombinasinya adalah
+          \begin{equation*}
+            \bigl(\lambda e_k+(1-\lambda)\mathbf{1}\bigr)_m
+            =\begin{cases}
+              1,         & m=k,     \\
+              1-\lambda, & m\neq k.
+            \end{cases}
+          \end{equation*}
+          Dengan demikian,
+          \begin{equation*}
+            \|\lambda e_k+(1-\lambda)\mathbf{1}\|_\infty
+            =\max\{1,1-\lambda\}=1.
+          \end{equation*}
+          Segmen terbuka tersebut juga berada pada batas bola satuan
+          \begin{equation*}
+            \mathcal{B}_\infty=\{x\in\ell^\infty:\|x\|_\infty\leq 1\}.
+          \end{equation*}
+          Berdasarkan pernyataan $(b)$ pada \myref{thm:3.26}, norma $\|\cdot\|_\infty$ pada $\ell^\infty$ tidak konveks tegas.
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Contoh 3.34}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{contoh}{33}
+  \begin{contoh}\label{ex:3.34}
+    Pada ruang $\mathcal{C}([0,1]^d)$, $d\in\N$, yang terdiri atas fungsi-fungsi kontinu pada kubus satuan $[0,1]^d\subset\R^d$, norma maksimum
+    \begin{equation*}
+      \|u\|_\infty=\max_{x\in[0,1]^d}|u(x)|,
+      \qquad u\in\mathcal{C}([0,1]^d),
+    \end{equation*}
+    tidak konveks tegas.
+  \end{contoh}
+
+  \textit{Penjelasan.}
+  Kita pilih dua fungsi kontinu yang berbeda, bernorma satu, dan sama-sama bernilai $1$ di suatu titik $x^*$. Pasangan fungsi tersebut dapat diperoleh sebagai berikut.
+  \begin{enumerate}
+    \item Untuk $d\geq 2$, gunakan rata-rata geometrik $u_g$ dan rata-rata aritmetika $u_a$:
+          \begin{equation*}
+            u_g(x)=\sqrt[d]{x_1\cdots x_d},
+            \qquad
+            u_a(x)=\frac{x_1+\cdots+x_d}{d},
+            \quad x\in[0,1]^d.
+          \end{equation*}
+          Ketaksamaan rata-rata geometrik dan aritmetika memberikan
+          \begin{equation*}
+            0\leq u_g(x)\leq u_a(x)\leq 1.
+          \end{equation*}
+          Pada $x^*=\mathbf{1}=(1,\dots,1)$, diperoleh
+          \begin{equation*}
+            u_g(x^*)=u_a(x^*)=1
+            \implies \|u_g\|_\infty=\|u_a\|_\infty=1.
+          \end{equation*}
+          Kedua fungsi berbeda, sebab pada $x^0=(1,0,\dots,0)$ berlaku
+          \begin{equation*}
+            u_g(x^0)=0<\frac{1}{d}=u_a(x^0).
+          \end{equation*}
+          Jadi, kita dapat memilih $u_1=u_g$ dan $u_2=u_a$.
+
+    \item Untuk $d=1$, kedua rata-rata di atas berimpit. Pilih
+          \begin{equation*}
+            u_1(x)=x,\qquad u_2(x)=x^2,
+            \qquad x\in[0,1].
+          \end{equation*}
+          Keduanya memenuhi
+          \begin{gather*}
+            \|u_1\|_\infty=\|u_2\|_\infty=1,
+            \qquad u_1(1)=u_2(1)=1,\\
+            u_1\left(\tfrac12\right)=\tfrac12
+            \neq\tfrac14=u_2\left(\tfrac12\right).
+          \end{gather*}
+          Jadi, $u_1\neq u_2$ dan kita dapat mengambil $x^*=1$.
+  \end{enumerate}
+
+  Untuk setiap $\lambda\in(0,1)$, definisikan
+  \begin{equation*}
+    u_\lambda:=\lambda u_1+(1-\lambda)u_2.
+  \end{equation*}
+  Karena $\|u_1\|_\infty=\|u_2\|_\infty=1$, untuk setiap $x\in[0,1]^d$ berlaku
+  \begin{align*}
+    |u_\lambda(x)|
+     & \leq\lambda|u_1(x)|+(1-\lambda)|u_2(x)| \\
+     & \leq\lambda+(1-\lambda)=1.
+  \end{align*}
+  Di titik $x^*$, kesamaan tercapai:
+  \begin{equation*}
+    u_\lambda(x^*)
+    =\lambda u_1(x^*)+(1-\lambda)u_2(x^*)
+    =\lambda+(1-\lambda)=1.
+  \end{equation*}
+  Maka
+  \begin{equation*}
+    1=|u_\lambda(x^*)|
+    \leq\|u_\lambda\|_\infty\leq 1
+    \implies \|u_\lambda\|_\infty=1.
+  \end{equation*}
+  Jadi, segmen terbuka antara dua fungsi satuan yang berbeda tersebut berada pada batas bola satuan
+  \begin{equation*}
+    \mathcal{B}=\{u\in\mathcal{C}([0,1]^d):\|u\|_\infty\leq 1\}.
+  \end{equation*}
+  Bola satuan ini tidak konveks tegas. Berdasarkan pernyataan $(b)$ pada \myref{thm:3.26}, norma maksimum pada $\mathcal{C}([0,1]^d)$ tidak konveks tegas.
 \end{frame}
 
 \subsection{Akibat 3.35}
@@ -958,8 +1329,7 @@
           \begin{equation}
             \begin{aligned}
               \left\|\frac{s_1^*+s_2^*}{2}-f\right\|
-               & =\left\|\frac{(s_1^*-f)+(s_2^*-f)}{2}\right\| \\
-               & =\frac{\eta}{2}\|u+v\|
+               & =\left\|\frac{(s_1^*-f)+(s_2^*-f)}{2}\right\|=\frac{\eta}{2}\|u+v\|
               <\eta=\|s_1^*-f\|=\|s_2^*-f\|.
             \end{aligned}\label{eq:3.28}
           \end{equation}
@@ -1043,9 +1413,7 @@
     \item Untuk $p=\infty$, gunakan substitusi $t=-x$. Karena refleksi memetakan interval $[-1,1]$ ke dirinya sendiri dan $f(-t)=f(t)$, diperoleh:
           \begin{align*}
             \|r_\infty^*-f\|_\infty
-             & =\max_{x\in[-1,1]}|s_\infty^*(-x)-f(x)|              \\
-             & =\max_{t\in[-1,1]}|s_\infty^*(t)-f(-t)|              \\
-             & =\max_{t\in[-1,1]}|s_\infty^*(t)-f(t)|               \\
+             & =\max_{x\in[-1,1]}|s_\infty^*(-x)-f(x)| =\max_{t\in[-1,1]}|s_\infty^*(t)-f(-t)|   =\max_{t\in[-1,1]}|s_\infty^*(t)-f(t)| \\
              & =\|s_\infty^*-f\|_\infty=\eta_\infty(f,\mathcal{S}),
           \end{align*}
           dengan $\eta_\infty(f,\mathcal{S}):=\inf_{s\in\mathcal{S}}\|s-f\|_\infty$.
@@ -1060,16 +1428,14 @@
     \item Untuk $1\leq p<\infty$, hitung pangkat ke-$p$ dari jarak kedua fungsi. Gunakan substitusi $t=-x$, sehingga $dx=-dt$ dan batas $x=-1,1$ berturut-turut menjadi $t=1,-1$:
           \begin{align*}
             \|r_p^*-f\|_p^p
-             & =\int_{-1}^{1}|s_p^*(-x)-f(x)|^p\,dx      \\
-             & =-\int_{1}^{-1}|s_p^*(t)-f(-t)|^p\,dt     \\
-             & =\int_{-1}^{1}|s_p^*(t)-f(t)|^p\,dt       \\
+             & =\int_{-1}^{1}|s_p^*(-x)-f(x)|^p\,dx      =-\int_{1}^{-1}|s_p^*(t)-f(-t)|^p\,dt  =\int_{-1}^{1}|s_p^*(t)-f(t)|^p\,dt \\
              & =\|s_p^*-f\|_p^p=\eta_p^p(f,\mathcal{S}),
           \end{align*}
-          dengan $\eta_p(f,\mathcal{S}):=\inf_{s\in\mathcal{S}}\|s-f\|_p$. Pada baris ketiga, kita membalik batas integrasi dan menggunakan sifat genap $f$.
+          dengan $\eta_p(f,\mathcal{S}):=\inf_{s\in\mathcal{S}}\|s-f\|_p$.
 
-          Dengan mengambil akar pangkat $p$, diperoleh $\|r_p^*-f\|_p=\eta_p(f,\mathcal{S})$. Jadi, $r_p^*\in\mathcal{S}$ juga merupakan aproksimasi terbaik terhadap $f$. Ketunggalan aproksimasi terbaik mengakibatkan $r_p^*=s_p^*$.
+          Sehingga diperoleh $\|r_p^*-f\|_p=\eta_p(f,\mathcal{S})$. Jadi, $r_p^*\in\mathcal{S}$ juga merupakan aproksimasi terbaik terhadap $f$. Namun \myref{thm:3.37} mengakibatkan $r_p^*=s_p^*$.
 
-          Jika kesamaan ini dipahami dalam $L^p$, kedua fungsi sama hampir di mana-mana. Karena keduanya kontinu pada $[-1,1]$, kesamaan berlaku di setiap titik: selisih kontinu yang tidak nol di suatu titik akan tidak nol pada suatu interval dengan ukuran positif. Oleh karena itu:
+          Jika kesamaan ini dipahami dalam $L^p$, kedua fungsi sama hampir di mana-mana. Karena keduanya kontinu pada $[-1,1]$, kesamaan berlaku di setiap titik
           \begin{equation*}
             s_p^*(x)=r_p^*(x)=s_p^*(-x)
             \quad \text{untuk semua } x\in[-1,1].

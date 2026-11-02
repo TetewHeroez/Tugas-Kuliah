@@ -1,0 +1,864 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[style=ieee,backend=biber]{biblatex}
+\usepackage{colortbl,tabularx,mathrsfs,calligra}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{cancel}
+\usepackage{ragged2e}
+\usepackage[indonesian]{babel}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{pgfplots, tkz-euclide,calc}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage{ulem}
+\usepackage{hyperref}
+\usepackage[scaled]{uarial}
+\usepackage{dsfont}
+\usepackage[T1]{fontenc}
+
+\definecolor{HIMAmuda}{HTML}{01D1FD}
+\definecolor{HIMAtua}{HTML}{02016A}
+\definecolor{HIMAabu}{HTML}{CBCBCC}
+\definecolor{PastelGreen}{HTML}{77DD77}
+
+\usetheme{Madrid}
+
+\setbeamertemplate{frametitle continuation}{}
+
+\setbeamercolor{palette primary}{bg=HIMAtua,fg=white}
+\setbeamercolor{palette secondary}{bg=HIMAmuda,fg=black}
+\setbeamercolor{palette tertiary}{bg=HIMAabu,fg=black}
+\setbeamercolor{palette quaternary}{bg=HIMAmuda,fg=white}
+\setbeamercolor{structure}{fg=HIMAmuda} % itemize, enumerate, etc
+\setbeamercolor{section in toc}{fg=HIMAtua} % TOC sections
+\setbeamercolor{bibliography item}{parent=palette secondary}
+\setbeamercolor*{bibliography entry author}{parent=section in toc}
+
+\usetikzlibrary{shapes.geometric, arrows, calc, intersections}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\setbeamertemplate{theorems}[numbered]
+\setbeamertemplate{bibliography item}[book]
+
+\theoremstyle{definition}
+\newtheorem{definisi}{Definisi}
+\newtheorem{proposisi}{Proposisi}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{akibat}{Akibat}
+\newtheorem{contoh}{Contoh}
+\newtheorem{catatan}{Catatan}
+\newtheorem{latihan}{Latihan}
+
+% Ubah penomoran agar otomatis diawali dengan 3.
+\renewcommand{\thedefinisi}{3.\arabic{definisi}}
+\renewcommand{\theproposisi}{3.\arabic{proposisi}}
+\renewcommand{\theteorema}{3.\arabic{teorema}}
+\renewcommand{\thelema}{3.\arabic{lema}}
+\renewcommand{\theakibat}{3.\arabic{akibat}}
+\renewcommand{\thecontoh}{3.\arabic{contoh}}
+\renewcommand{\thecatatan}{3.\arabic{catatan}}
+\renewcommand{\thelatihan}{3.\arabic{latihan}}
+\renewcommand{\theequation}{3.\arabic{equation}}
+
+\usepackage[nameinlink]{cleveref}
+\crefname{teorema}{Teorema}{Teorema}
+\crefname{proposisi}{Proposisi}{Proposisi}
+\crefname{definisi}{Definisi}{Definisi}
+\crefname{lema}{Lema}{Lema}
+\crefname{akibat}{Akibat}{Akibat}
+\crefname{contoh}{Contoh}{Contoh}
+\crefname{catatan}{Catatan}{Catatan}
+\crefname{latihan}{Latihan}{Latihan}
+
+\newcommand{\myref}[1]{\hyperref[#1]{\nameCref{#1} \ref*{#1}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\AtBeginEnvironment{contoh}{%
+\setbeamercolor{block title}{use=example text,fg=white,bg=example text.fg!75!black}
+\setbeamercolor{block body}{parent=normal text,use=block title example,bg=block title example.bg!10!bg}
+\setbeamercolor{item}{fg=example text.fg}
+}
+\AtBeginEnvironment{definisi}{
+\setbeamercolor{block title}{fg=white,bg=HIMAtua}
+\setbeamercolor{block body}{parent=normal text,bg=HIMAtua!30!white}
+\setbeamercolor{item}{fg=HIMAtua}
+}
+\AtBeginEnvironment{latihan}{%
+  \setbeamercolor{block title}{fg=white,bg=yellow!30!orange}
+  \setbeamercolor{block body}{parent=normal text,bg=yellow!30!white}
+  \setbeamercolor{item}{fg=yellow!30!orange}
+}
+\AtBeginEnvironment{teorema}{
+    \setbeamercolor{block title}{bg=darkgray,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=HIMAabu!30!white}
+    \setbeamercolor{item}{fg=HIMAabu}
+}
+\AtBeginEnvironment{proposisi}{
+    \setbeamercolor{block title}{bg=teal,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=teal!30!white}
+    \setbeamercolor{item}{fg=teal}
+}
+\AtBeginEnvironment{lema}{
+    \setbeamercolor{block title}{bg=lime!70!black,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=lime!30!white}
+    \setbeamercolor{item}{fg=lime}
+}
+\AtBeginEnvironment{akibat}{
+    \setbeamercolor{block title}{bg=magenta,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=magenta!30!white}
+    \setbeamercolor{item}{fg=magenta}
+}
+\AtBeginEnvironment{catatan}{
+    \setbeamercolor{block title}{bg=orange!80!black,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=orange!20!white}
+    \setbeamercolor{item}{fg=orange}
+}
+
+\date{27 Oktober 2026}
+\title[Teori Aproksimasi]{Aproksimasi Terbaik (Karakterisasi Dual)}
+\author[Tetew]{Teosofi Hidayah Agung}
+\institute[Matematika ITS]{Matematika ITS}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Karakterisasi Dual}
+\subsection{Definisi 3.43}
+
+\begin{frame}{\insertsection}{\insertsubsection}
+  \setcounter{definisi}{42}
+  \begin{definisi}\label{def:3.43}
+    Misalkan $\mathcal{F}$ adalah ruang linear bernorma atas $\R$. Fungsional $\varphi:\mathcal{F}\to\R$ disebut linear pada $\mathcal{F}$ jika
+    \begin{equation*}
+      \varphi(\alpha u+\beta v)
+      =\alpha\varphi(u)+\beta\varphi(v)
+    \end{equation*}
+    untuk setiap $u,v\in\mathcal{F}$ dan setiap $\alpha,\beta\in\R$.
+  \end{definisi}
+
+  \setcounter{definisi}{43}
+  \begin{definisi}\label{def:3.44}
+    Fungsional $\varphi:\mathcal{F}\to\R$ disebut terbatas pada $\mathcal{F}$ jika terdapat konstanta $C\equiv C_\varphi>0$ sehingga
+    \setcounter{equation}{28}
+    \begin{equation}\label{eq:3.29}
+      |\varphi(u)|\leq C\|u\|
+      \qquad\text{untuk setiap }u\in\mathcal{F}.
+    \end{equation}
+    Konstanta $C$ tersebut disebut batas atas bagi $\varphi$.
+  \end{definisi}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=1]{\insertsection}
+  \begin{block}{Ruang dual}
+    Ruang dual dari $\mathcal{F}$ adalah
+    \begin{equation*}
+      \mathcal{F}'
+      :=\{\varphi:\mathcal{F}\to\R:\varphi\text{ linear dan terbatas}\}.
+    \end{equation*}
+  \end{block}
+
+  Vektor nol di $\mathcal{F}$ dinotasikan dengan $_{\mathcal{F}}$. Fungsional nol dinotasikan dengan $\mathbf{0}_{\mathcal{F}'}$, yaitu $\mathbf{0}_{\mathcal{F}'}(u)=0$ untuk setiap $u\in\mathcal{F}$.
+
+  Ambil $\varphi,\psi\in\mathcal{F}'$, $\alpha,\beta\in\R$, dan definisikan
+  $
+    g(u):=\alpha\varphi(u)+\beta\psi(u).
+  $
+  \begin{itemize}
+    \item Untuk $a,b\in\R$ dan $u,v\in\mathcal{F}$,
+          \begin{align*}
+            g(au+bv)
+             & =\alpha\varphi(au+bv)+\beta\psi(au+bv)   =\alpha\bigl(a\varphi(u)+b\varphi(v)\bigr)
+            +\beta\bigl(a\psi(u)+b\psi(v)\bigr)                                                    \\
+             & =a\bigl(\alpha\varphi(u)+\beta\psi(u)\bigr)
+            +b\bigl(\alpha\varphi(v)+\beta\psi(v)\bigr)  =ag(u)+bg(v).
+          \end{align*}
+          Jadi, $g$ linear.
+
+    \item Pilih batas atas $C_\varphi,C_\psi>0$. Untuk setiap $u\in\mathcal{F}$,
+          \begin{align*}
+            |g(u)|
+             & \leq|\alpha|\,|\varphi(u)|+|\beta|\,|\psi(u)| \leq\bigl(|\alpha|C_\varphi+|\beta|C_\psi\bigr)\|u\|  \leq C\|u\|,
+          \end{align*}
+          dengan $C:=\max\{1,|\alpha|C_\varphi+|\beta|C_\psi\}>0$. Jadi, $g$ terbatas.
+  \end{itemize}
+  Dengan demikian, $\alpha\varphi+\beta\psi\in\mathcal{F}'$.
+  Aksioma ruang linear mengikuti operasi pada $\R$ di setiap nilai $u$. Jadi, $\mathcal{F}'$ merupakan ruang linear.
+
+  \begin{block}{Norma ruang dual}
+    Untuk $\mathcal{F}\neq\{_{\mathcal{F}}\}$ dan $\varphi\in\mathcal{F}'$, definisikan
+    \begin{align*}
+      \|\varphi\|
+       & :=\sup_{\substack{u\in\mathcal{F}\\u\neq \mathbf{0}_{\mathcal{F}}}}
+      \frac{|\varphi(u)|}{\|u\|}                                 =\sup_{\substack{v\in\mathcal{F}\\\|v\|=1}}|\varphi(v)|
+      =\sup_{\substack{v\in\mathcal{F}\\\|v\|\leq 1}}|\varphi(v)|.
+    \end{align*}
+  \end{block}
+
+  Ketiga bentuk supremum tersebut sama karena:
+  \begin{enumerate}
+    \item Untuk setiap $u\neq \mathbf{0}_{\mathcal{F}}$, ambil $v=u/\|u\|$. Maka
+          \begin{equation*}
+            \|v\|=1,\qquad
+            |\varphi(v)|=\frac{|\varphi(u)|}{\|u\|}.
+          \end{equation*}
+          Sebaliknya, setiap $v$ dengan $\|v\|=1$ dapat dipilih sebagai $u=v$, sehingga
+          \begin{equation*}
+            \frac{|\varphi(v)|}{\|v\|}=|\varphi(v)|.
+          \end{equation*}
+          Kedua himpunan nilai yang diambil supremumnya sama.
+
+    \item Jika $0<\|w\|\leq 1$, maka
+          \begin{align*}
+            |\varphi(w)|
+             & =\|w\|\left|\varphi\left(\frac{w}{\|w\|}\right)\right|\leq\sup_{\|v\|=1}|\varphi(v)|.
+          \end{align*}
+          Untuk $w=\mathbf{0}_{\mathcal{F}}$, gunakan $\varphi(\mathbf{0}_{\mathcal{F}})=0$. Karena $\|v\|=1$ mengakibatkan $\|v\|\leq 1$, maka
+          \begin{equation*}
+            \sup_{\|v\|=1}|\varphi(v)|
+            \leq\sup_{\|w\|\leq 1}|\varphi(w)|
+            \leq\sup_{\|v\|=1}|\varphi(v)|.
+          \end{equation*}
+
+    \item Karena $\varphi$ terbatas, untuk $u\neq \mathbf{0}_{\mathcal{F}}$ berlaku
+          \begin{equation*}
+            0\leq\frac{|\varphi(u)|}{\|u\|}\leq C_\varphi.
+          \end{equation*}
+          Dengan mengambil supremum, diperoleh $0\leq\|\varphi\|\leq C_\varphi<\infty$. Definisi supremum juga memberikan
+          \begin{equation*}
+            \frac{|\varphi(u)|}{\|u\|}\leq\|\varphi\|
+            \implies |\varphi(u)|\leq\|\varphi\|\,\|u\|.
+          \end{equation*}
+          Untuk $u=\mathbf{0}_{\mathcal{F}}$, kedua ruas bernilai nol. Jadi, batas ini berlaku untuk seluruh $u\in\mathcal{F}$.
+
+    \item Jika $C\geq 0$ memenuhi $|\varphi(u)|\leq C\|u\|$ untuk setiap $u$, maka
+          \begin{equation*}
+            \|\varphi\|
+            =\sup_{u\neq \mathbf{0}_{\mathcal{F}}}\frac{|\varphi(u)|}{\|u\|}\leq C.
+          \end{equation*}
+          Karena $C=\|\varphi\|$ sendiri memenuhi batas tersebut, $\|\varphi\|$ merupakan konstanta tak-negatif terkecil yang dapat dipakai.
+  \end{enumerate}
+
+  Jika $\mathcal{F}=\{_{\mathcal{F}}\}$, maka $\mathcal{F}'=\{\mathbf{0}_{\mathcal{F}'}\}$ dan ditetapkan $\|\mathbf{0}_{\mathcal{F}'}\|=0$.
+\end{frame}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \textit{Verifikasi sifat norma.}
+  Untuk $\varphi,\psi\in\mathcal{F}'$ dan $\alpha\in\R$, berlaku:
+  \begin{enumerate}
+    \item Nilai $\|\varphi\|$ tidak negatif. Jika $\|\varphi\|=0$, maka
+          \begin{equation*}
+            |\varphi(u)|\leq\|\varphi\|\,\|u\|=0
+            \qquad\text{untuk setiap }u\in\mathcal{F}.
+          \end{equation*}
+          Jadi, $\varphi(u)=0$ untuk seluruh $u$, yaitu $\varphi=\mathbf{0}_{\mathcal{F}'}$. Sebaliknya, fungsional nol memiliki norma nol. Dengan demikian,
+          \begin{equation*}
+            \|\varphi\|=0\iff\varphi=\mathbf{0}_{\mathcal{F}'}.
+          \end{equation*}
+
+    \item Jika $\alpha=0$, kedua ruas $\|\alpha\varphi\|=|\alpha|\,\|\varphi\|$ bernilai nol. Jika $\alpha\neq 0$, faktor $|\alpha|>0$ dapat dikeluarkan dari supremum:
+          \begin{align*}
+            \|\alpha\varphi\|
+             & =\sup_{\|u\|\leq 1}|\alpha\varphi(u)|   =|\alpha|\sup_{\|u\|\leq 1}|\varphi(u)|
+            =|\alpha|\,\|\varphi\|.
+          \end{align*}
+
+    \item Untuk setiap $u$ dengan $\|u\|\leq 1$,
+          \begin{equation*}
+            |\varphi(u)+\psi(u)|
+            \leq|\varphi(u)|+|\psi(u)|
+            \leq\|\varphi\|+\|\psi\|.
+          \end{equation*}
+          Dengan mengambil supremum atas bola satuan, diperoleh
+          \begin{align*}
+            \|\varphi+\psi\|
+             & =\sup_{\|u\|\leq 1}|\varphi(u)+\psi(u)| \leq\sup_{\|u\|\leq 1}
+            \bigl(|\varphi(u)|+|\psi(u)|\bigr)      \leq\|\varphi\|+\|\psi\|.
+          \end{align*}
+  \end{enumerate}
+  Jadi, $\|\cdot\|$ merupakan norma pada ruang dual $\mathcal{F}'$. \qed
+\end{frame}
+
+\subsection{Teorema 3.45}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{44}
+  \begin{teorema}\label{thm:3.45}
+    Untuk fungsional linear $\varphi:\mathcal{F}\to\R$, pernyataan-pernyataan berikut ekuivalen.
+    \setbeamertemplate{enumerate items}[default]
+    \begin{enumerate}[(a)]
+      \item $\varphi$ kontinu di suatu titik $u_0\in\mathcal{F}$.
+      \item $\varphi$ kontinu pada $\mathcal{F}$.
+      \item $\varphi$ terbatas pada $\mathcal{F}$.
+    \end{enumerate}
+  \end{teorema}
+
+  \textit{Bukti.}
+  Kita buktikan $(a)\iff(b)$, kemudian $(c)\implies(b)$ dan $(b)\implies(c)$ menggunakan kriteria barisan untuk kekontinuan.
+  \begin{enumerate}
+    \item $(a)\implies(b)$\\
+          Misalkan $\varphi$ kontinu di $u_0\in\mathcal{F}$. Ambil sebarang $u\in\mathcal{F}$ dan sebarang barisan $(u_n)_{n\in\N}\subset\mathcal{F}$ dengan $u_n\to u$. Karena
+          \begin{equation*}
+            \|(u_n-u+u_0)-u_0\|=\|u_n-u\|\longrightarrow 0,
+          \end{equation*}
+          maka $u_n-u+u_0\to u_0$. Kekontinuan $\varphi$ di $u_0$ memberikan
+          \begin{equation*}
+            \varphi(u_n-u+u_0)\longrightarrow\varphi(u_0).
+          \end{equation*}
+          Dengan linearitas dan $u_n=(u_n-u+u_0)+(u-u_0)$,
+          \begin{align*}
+            \varphi(u_n)
+             & =\varphi(u_n-u+u_0)+\varphi(u-u_0)\xrightarrow{n\to\infty}\varphi(u_0)+\varphi(u-u_0)=\varphi\bigl(u_0+(u-u_0)\bigr)=\varphi(u).
+          \end{align*}
+          Jadi, setiap barisan $u_n\to u$ memenuhi $\varphi(u_n)\to\varphi(u)$. Menurut kriteria barisan, $\varphi$ kontinu di $u$. Karena $u$ sebarang, $\varphi$ kontinu pada $\mathcal{F}$.
+
+    \item $(b)\implies(a)$\\
+          Jika $\varphi$ kontinu pada $\mathcal{F}$, maka $\varphi$ kontinu di setiap titiknya, khususnya di $u_0\in\mathcal{F}$
+
+    \item $(c)\implies(b)$\\
+          Misalkan $\varphi$ terbatas. Berdasarkan \eqref{eq:3.29}, terdapat $C>0$ sehingga
+          \begin{equation*}
+            |\varphi(u)|\leq C\|u\|,\qquad\forall u\in\mathcal{F}.
+          \end{equation*}
+          Ambil sebarang barisan $(u_n)_{n\in\N}\subset\mathcal{F}$ dengan $u_n\to \mathbf{0}_{\mathcal{F}}$. Maka
+          \begin{equation*}
+            0\leq|\varphi(u_n)|\leq C\|u_n\|\longrightarrow 0.
+          \end{equation*}
+          Karena $\varphi$ linear dan $\varphi(\mathbf{0}_{\mathcal{F}})=0$, sehingga
+          \begin{equation*}
+            \varphi(u_n)\longrightarrow 0=\varphi(\mathbf{0}_{\mathcal{F}}).
+          \end{equation*}
+          Menurut kriteria barisan, $\varphi$ kontinu di $\mathbf{0}_{\mathcal{F}}$. Berdasarkan $(a)\iff(b)$ yang telah dibuktikan, $\varphi$ kontinu pada $\mathcal{F}$.
+
+    \item $(b)\implies(c)$\\
+          Misalkan $\varphi$ kontinu pada $\mathcal{F}$. Andaikan $\varphi$ tidak terbatas. Berdasarkan negasi \myref{def:3.44}, untuk setiap $n\in\N$ terdapat $w_n\in\mathcal{F}$ sedemikian sehingga
+          \begin{equation*}
+            |\varphi(w_n)|>n\|w_n\|.
+          \end{equation*}
+          Vektor $w_n$ tidak mungkin nol, sebab $w_n=\mathbf{0}_{\mathcal{F}}$ akan memberikan $0>0$. Jadi, kita dapat mendefinisikan $u_n:=w_n/\|w_n\|$. Dengan linearitas,
+          \begin{equation*}
+            \|u_n\|=1,\qquad
+            |\varphi(u_n)|=\frac{|\varphi(w_n)|}{\|w_n\|}>n.
+          \end{equation*}
+          Karena $|\varphi(u_n)|>n>0$, definisikan
+          \begin{equation*}
+            v_n:=\frac{u_n}{|\varphi(u_n)|}\qquad(n\in\N).
+          \end{equation*}
+          Barisan ini menuju vektor nol, sebab
+          \begin{equation*}
+            0\leq\|v_n\|
+            =\frac{\|u_n\|}{|\varphi(u_n)|}
+            =\frac{1}{|\varphi(u_n)|}<\frac1n\longrightarrow 0.
+          \end{equation*}
+          Dari $v_n\to \mathbf{0}_{\mathcal{F}}$ dan kekontinuan $\varphi$, diperoleh
+          \begin{equation*}
+            \varphi(v_n)\longrightarrow\varphi(\mathbf{0}_{\mathcal{F}})=0,
+            \qquad\text{sehingga }|\varphi(v_n)|\longrightarrow 0.
+          \end{equation*}
+          Namun, linearitas memberikan
+          \begin{equation*}
+            |\varphi(v_n)|
+            =\left|\varphi\left(\frac{u_n}{|\varphi(u_n)|}\right)\right|
+            =\frac{|\varphi(u_n)|}{|\varphi(u_n)|}=1
+            \qquad(n\in\N).
+          \end{equation*}
+          Ini bertentangan dengan $|\varphi(v_n)|\to 0$. Jadi, $\varphi$ terbatas pada $\mathcal{F}$.
+  \end{enumerate}
+  Ketiga pernyataan tersebut ekuivalen. \qed
+\end{frame}
+
+\subsection{Teorema 3.46}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{45}
+  \begin{teorema}\label{thm:3.46}
+    Misalkan $\mathcal{S}\subset\mathcal{F}$ tidak kosong, $f\in\mathcal{F}$, dan $s^*\in\mathcal{S}$. Jika terdapat fungsional dual $\varphi\in\mathcal{F}'$ yang memenuhi
+    \setbeamertemplate{enumerate items}[default]
+    \begin{enumerate}[(a)]
+      \item $\|\varphi\|=1$,
+      \item $\varphi(s^*-f)=\|s^*-f\|$,
+      \item $\varphi(s-s^*)\geq 0$ untuk setiap $s\in\mathcal{S}$,
+    \end{enumerate}
+    maka $s^*$ merupakan aproksimasi terbaik terhadap $f$ dari $\mathcal{S}$.
+  \end{teorema}
+
+  \textit{Bukti.}
+  Ambil sebarang $s\in\mathcal{S}$. Berdasarkan norma dual dan syarat $(a)$,
+  \begin{equation*}
+    \varphi(s-f)\leq|\varphi(s-f)|
+    \leq\|\varphi\|\,\|s-f\|=\|s-f\|.
+  \end{equation*}
+  Linearitas serta syarat $(b)$ dan $(c)$ memberikan
+  \begin{align*}
+    \|s-f\|
+     & \geq\varphi(s-f)     =\varphi(s-s^*)+\varphi(s^*-f) \geq 0+\|s^*-f\|.
+  \end{align*}
+  Karena batas ini berlaku untuk semua $s\in\mathcal{S}$, sedangkan $s^*$ sendiri berada dalam $\mathcal{S}$, maka
+  \begin{align*}
+    \inf_{s\in\mathcal{S}}\|s-f\| & \geq\|s^*-f\|, \quad \text{dan} \quad \inf_{s\in\mathcal{S}}\|s-f\|  \leq\|s^*-f\|.
+  \end{align*}
+  Dengan demikian,
+  \begin{equation*}
+    \|s^*-f\|=\inf_{s\in\mathcal{S}}\|s-f\|.
+  \end{equation*}
+  Jadi, $s^*$ merupakan aproksimasi terbaik terhadap $f$. \qed
+\end{frame}
+
+\subsection{Teorema 3.47}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{46}
+  \begin{teorema}[Pemisahan Banach--Mazur, 1933]\label{thm:3.47}
+    Misalkan $\mathcal{K}_1,\mathcal{K}_2\subset\mathcal{F}$ adalah dua himpunan konveks yang tidak kosong dan saling lepas. Jika $\mathcal{K}_1$ terbuka, maka terdapat fungsional pemisah $\varphi\in\mathcal{F}'\setminus\{\mathbf{0}_{\mathcal{F}'}\}$ sehingga
+    \begin{equation*}
+      \varphi(u_1)<\varphi(u_2)
+      \qquad\text{untuk setiap }u_1\in\mathcal{K}_1,\ u_2\in\mathcal{K}_2.
+    \end{equation*}
+  \end{teorema}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item Karena kedua himpunan saling lepas, berlaku
+          \begin{equation*}
+            \mathcal{K}_1\cap\mathcal{K}_2=\varnothing.
+          \end{equation*}
+          Kita ingin mencari fungsional linear dengan $\varphi(u_1)<\varphi(u_2)$. Linearitas memberikan
+          \begin{equation*}
+            \varphi(u_1)<\varphi(u_2)
+            \iff\varphi(u_1-u_2)<0.
+          \end{equation*}
+          Karena itu, definisikan himpunan selisih
+          \begin{equation*}
+            \mathcal{C}:=\mathcal{K}_1-\mathcal{K}_2
+            =\{u_1-u_2:u_1\in\mathcal{K}_1,\ u_2\in\mathcal{K}_2\}.
+          \end{equation*}
+          Kita periksa empat sifat yang akan diperlukan.
+          \begin{enumerate}
+            \item Karena kedua himpunan tidak kosong, pilih $u_1\in\mathcal{K}_1$ dan $u_2\in\mathcal{K}_2$. Maka $u_1-u_2\in\mathcal{C}$, sehingga $\mathcal{C}\neq\varnothing$.
+
+            \item Ambil $x,y\in\mathcal{C}$ dan $t\in[0,1]$. Berdasarkan definisi $\mathcal{C}$, tuliskan
+                  \begin{equation*}
+                    x=u_1-u_2,\qquad y=v_1-v_2,
+                    \qquad u_i,v_i\in\mathcal{K}_i\ (i=1,2).
+                  \end{equation*}
+                  Dengan demikian,
+                  \begin{align*}
+                    tx+(1-t)y
+                     & =t(u_1-u_2)+(1-t)(v_1-v_2)      =\bigl(tu_1+(1-t)v_1\bigr)     -\bigl(tu_2+(1-t)v_2\bigr).
+                  \end{align*}
+                  Kekonveksan $\mathcal{K}_1$ dan $\mathcal{K}_2$ memberikan
+                  \begin{equation*}
+                    tu_1+(1-t)v_1\in\mathcal{K}_1,\qquad
+                    tu_2+(1-t)v_2\in\mathcal{K}_2.
+                  \end{equation*}
+                  Jadi, $tx+(1-t)y\in\mathcal{C}$, sehingga $\mathcal{C}$ konveks.
+
+            \item Himpunan selisih dapat ditulis sebagai
+                  \begin{equation*}
+                    \mathcal{C}=\bigcup_{u_2\in\mathcal{K}_2}(\mathcal{K}_1-u_2).
+                  \end{equation*}
+                  Setiap translasi $\mathcal{K}_1-u_2$ terbuka. Untuk melihatnya, perhatikan bahwa
+                  \[
+                    \forall x\in\mathcal{K}_1-u_2, \exists u_1\in\mathcal{K}_1\ni x=u_1-u_2
+                  \]
+                  Karena $\mathcal{K}_1$ terbuka, terdapat $r>0$ dengan $\mathcal{B}_r(u_1)\subseteq\mathcal{K}_1$. Ambil sembarang $y\in\mathcal{B}_r(x)$. Dengan demikian,
+                  \begin{equation*}
+                    \|(y+u_2)-u_1\|=\|y-x\|<r.
+                  \end{equation*}
+                  Jadi, $y+u_2\in\mathcal{K}_1$, yaitu $y\in\mathcal{K}_1-u_2$. Maka $\mathcal{B}_r(x)\subseteq\mathcal{K}_1-u_2$. Karena gabungan himpunan terbuka adalah terbuka, $\mathcal{C}$ terbuka.
+
+            \item Andaikan $\mathbf{0}_{\mathcal{F}}\in\mathcal{C}$. Maka terdapat $u_1\in\mathcal{K}_1$ dan $u_2\in\mathcal{K}_2$ dengan
+                  \begin{equation*}
+                    u_1-u_2=\mathbf{0}_{\mathcal{F}}
+                    \implies u_1=u_2\in\mathcal{K}_1\cap\mathcal{K}_2.
+                  \end{equation*}
+                  Ini bertentangan dengan asumsi saling lepas. Jadi, $\mathbf{0}_{\mathcal{F}}\notin\mathcal{C}$.
+          \end{enumerate}
+
+    \item Sekarang $\mathcal{C}$ tidak kosong, terbuka, konveks, dan tidak memuat nol. Untuk membentuk fungsional Minkowski, kita memerlukan himpunan yang memuat nol. Pilih $c_0\in\mathcal{C}$, lalu definisikan
+          \begin{equation*}
+            \mathcal{U}:=\mathcal{C}-c_0
+            =\{c-c_0:c\in\mathcal{C}\}.
+          \end{equation*}
+          Translasi mempertahankan keterbukaan dan kekonveksan. Selain itu,
+          \begin{equation*}
+            \mathbf{0}_{\mathcal{F}}=c_0-c_0\in\mathcal{U}.
+          \end{equation*}
+          Sebaliknya, $-c_0\notin\mathcal{U}$, sebab
+          \begin{equation*}
+            -c_0\in\mathcal{U}
+            \implies\mathbf{0}_{\mathcal{F}}=-c_0+c_0\in\mathcal{C},
+          \end{equation*}
+          bertentangan dengan asumsi sebelumnya.
+
+          Untuk $t>0$, tuliskan $t\mathcal{U}:=\{tu:u\in\mathcal{U}\}$. Definisikan fungsional Minkowski
+          \begin{equation*}
+            p(x):=\inf\{t>0:x\in t\mathcal{U}\}
+            =\inf\{t>0:x/t\in\mathcal{U}\}.
+          \end{equation*}
+          Jadi, $p(x)$ adalah infimum faktor skala $t$ yang membuat $t\mathcal{U}$ memuat $x$.
+          \begin{block}{Fungsional Minkowski}
+            Karena $\mathcal{U}$ terbuka, konveks, dan memuat $\mathbf{0}_{\mathcal{F}}$, terdapat $r>0$ dengan $\mathcal{B}_r(\mathbf{0}_{\mathcal{F}})\subset\mathcal{U}$. Fungsional $p$ memenuhi
+            \begin{itemize}
+              \item $0\leq p(x)\leq\frac{\|x\|}{r}$.
+              \item $x\in\mathcal{U}\iff p(x)<1$.
+              \item $p(\lambda x)=\lambda p(x)\quad(\lambda\geq0)$.
+              \item $p(x+y)\leq p(x)+p(y)$.
+            \end{itemize}
+          \end{block}
+          Dua sifat terakhir disebut \emph{sublinear}: homogen untuk skalar tak-negatif dan subaditif. Sifat-sifat inilah yang diperlukan untuk menerapkan Hahn--Banach.
+
+          \textit{Pembuktian sifat-sifat $p$.}
+          \begin{itemize}
+            \item Kita periksa terlebih dahulu bahwa $p(x)$ merupakan bilangan real berhingga untuk setiap $x$. Karena $\mathcal{U}$ terbuka dan $\mathbf{0}_{\mathcal{F}}\in \mathcal{U}$, terdapat $r>0$ dengan $\mathcal{B}_r(\mathbf{0}_{\mathcal{F}})\subset \mathcal{U}$. Untuk setiap $t>\|x\|/r$,
+                  \begin{equation*}
+                    \left\|\frac{x}{t}\right\|<r
+                    \implies\frac{x}{t}\in \mathcal{U}.
+                  \end{equation*}
+                  Jadi, himpunan dalam definisi infimum tidak kosong dan dibatasi bawah oleh nol. Karena setiap $t>\|x\|/r$ termasuk di dalamnya,
+                  \begin{equation*}
+                    0\leq p(x)\leq\frac{\|x\|}{r}<\infty.
+                  \end{equation*}
+                  Khususnya, $p(\mathbf{0}_{\mathcal{F}})=0$.
+
+            \item Akan dibuktikan bahwa $x\in\mathcal{U}$ jika dan
+                  hanya jika $p(x)<1$. Berdasarkan definisi
+                  fungsional Minkowski, untuk setiap $x\in\mathcal{F}$,
+                  berlaku
+                  \begin{equation*}
+                    p(x)=\inf S_x,\qquad
+                    S_x:=\{t>0:x/t\in\mathcal{U}\}.
+                  \end{equation*}
+
+                  $(\Rightarrow)$ Misalkan $x\in\mathcal{U}$.
+                  Jika $x=\mathbf{0}_{\mathcal{F}}$, maka
+                  $p(x)=0<1$. Selanjutnya, misalkan
+                  $x\neq\mathbf{0}_{\mathcal{F}}$.
+                  Karena $\mathcal{U}$ terbuka, terdapat
+                  $\rho>0$ sehingga
+                  \begin{equation*}
+                    \mathcal{B}_{\rho}(x)\subseteq\mathcal{U}.
+                  \end{equation*}
+                  Pilih $\delta:=\rho/(2\|x\|)>0$.
+                  Dengan demikian,
+                  \begin{equation*}
+                    \|(1+\delta)x-x\|
+                    =\delta\|x\|
+                    =\frac{\rho}{2}<\rho,
+                  \end{equation*}
+                  sehingga $(1+\delta)x\in\mathcal{U}$.
+                  Ambil $t:=1/(1+\delta)$. Karena
+                  $t>0$ dan
+                  \begin{equation*}
+                    \frac{x}{t}=(1+\delta)x\in\mathcal{U},
+                  \end{equation*}
+                  diperoleh $t\in S_x$. Oleh karena itu,
+                  \begin{equation*}
+                    p(x)=\inf S_x
+                    \leq t=\frac{1}{1+\delta}<1.
+                  \end{equation*}
+
+                  $(\Leftarrow)$ Sebaliknya, misalkan $p(x)<1$.
+                  Berdasarkan sifat infimum, terdapat
+                  $a\in S_x$ sehingga $a<1$.
+                  Karena $a\in S_x$, berlaku
+                  \begin{equation*}
+                    0<a<1,\qquad
+                    \frac{x}{a}\in\mathcal{U}.
+                  \end{equation*}
+                  Karena $\mathbf{0}_{\mathcal{F}}\in\mathcal{U}$
+                  dan $\mathcal{U}$ konveks, diperoleh
+                  \begin{equation*}
+                    x=a\frac{x}{a}
+                    +(1-a)\mathbf{0}_{\mathcal{F}}
+                    \in\mathcal{U}.
+                  \end{equation*}
+
+                  Dengan demikian, $x\in\mathcal{U}$ jika dan
+                  hanya jika $p(x)<1$.
+
+            \item Untuk $\alpha>0$, substitusi $t=\alpha s$ memberikan
+                  \begin{align*}
+                    p(\alpha x)
+                     & =\inf\{t>0:\alpha x/t\in \mathcal{U}\}     =\inf\{\alpha s:s>0,\ x/s\in \mathcal{U}\}
+                    =\alpha p(x).
+                  \end{align*}
+                  Untuk $\alpha=0$, kesamaannya adalah $p(\mathbf{0}_{\mathcal{F}})=0$.
+
+            \item Ambil $\varepsilon>0$ dan tetapkan
+                  \begin{equation*}
+                    a:=p(x)+\varepsilon>0,\qquad
+                    b:=p(y)+\varepsilon>0.
+                  \end{equation*}
+                  Hasil sebelumnya memberikan $x/a,y/b\in \mathcal{U}$. Kekonveksan $\mathcal{U}$ menghasilkan
+                  \begin{equation*}
+                    \frac{x+y}{a+b}
+                    =\frac{a}{a+b}\frac{x}{a}
+                    +\frac{b}{a+b}\frac{y}{b}\in \mathcal{U}.
+                  \end{equation*}
+                  Maka
+                  \begin{equation*}
+                    p(x+y)\leq a+b=p(x)+p(y)+2\varepsilon.
+                  \end{equation*}
+                  Karena $\varepsilon>0$ sebarang, $p(x+y)\leq p(x)+p(y)$.
+          \end{itemize}
+
+          Sifat-sifat Minkowski telah terbukti. Kita lanjutkan pembentukan fungsional pemisah. Khususnya,
+          \begin{equation*}
+            -c_0\notin\mathcal{U}\implies p(-c_0)\geq1.
+          \end{equation*}
+
+          Kita ingin membuat fungsional linear yang bernilai $1$ di $-c_0$. Mulai dari garis
+          \begin{equation*}
+            M:=\operatorname{span}\{-c_0\}
+            =\{t(-c_0):t\in\R\},
+          \end{equation*}
+          lalu definisikan $f_0:M\to\R$ dengan
+          \begin{equation*}
+            f_0\bigl(t(-c_0)\bigr):=t.
+          \end{equation*}
+          Karena $c_0\neq\mathbf{0}_{\mathcal{F}}$, koefisien $t$ unik, sehingga $f_0$ terdefinisi dengan baik. Untuk $a,b,t,s\in\R$,
+          \begin{align*}
+            f_0\bigl(at(-c_0)+bs(-c_0)\bigr)
+             & =f_0\bigl((at+bs)(-c_0)\bigr)      =at+bs    =a f_0\bigl(t(-c_0)\bigr)+b f_0\bigl(s(-c_0)\bigr).
+          \end{align*}
+          Jadi, $f_0$ linear. Kita periksa bahwa $f_0\leq p$ pada $M$.
+          \begin{enumerate}
+            \item Jika $t\geq0$, gunakan $p(-c_0)\geq1$ dan homogenitas tak-negatif:
+                  \begin{equation*}
+                    f_0\bigl(t(-c_0)\bigr)=t
+                    \leq t\,p(-c_0)=p\bigl(t(-c_0)\bigr).
+                  \end{equation*}
+            \item Jika $t<0$, gunakan $p\geq0$:
+                  \begin{equation*}
+                    f_0\bigl(t(-c_0)\bigr)=t<0\leq p\bigl(t(-c_0)\bigr).
+                  \end{equation*}
+          \end{enumerate}
+          Dengan demikian, $f_0(x)\leq p(x)$ untuk setiap $x\in M$.
+
+          \begin{block}{Teorema Hahn--Banach}
+            Jika $p:\mathcal{F}\to\R$ sublinear dan $f_0:M\to\R$ linear pada suatu subruang $M$ dengan $f_0\leq p$, maka terdapat fungsional linear $\varphi:\mathcal{F}\to\R$ yang memenuhi
+            \begin{equation*}
+              \varphi|_M=f_0,\qquad
+              \varphi(x)\leq p(x)\quad(x\in\mathcal{F}).
+            \end{equation*}
+          \end{block}
+          Notasi $\varphi|_M=f_0$ berarti $\varphi(x)=f_0(x)$ untuk setiap $x\in M$: nilainya pada $M$ tetap, tetapi domainnya diperluas menjadi seluruh $\mathcal{F}$.
+
+          Karena $p$ sublinear, $M$ subruang, dan $f_0$ linear dengan $f_0\leq p$, Teorema Hahn--Banach memberikan perluasan linear $\varphi:\mathcal{F}\to\R$ dengan $\varphi|_M=f_0$ dan $\varphi\leq p$. Khususnya,
+          \begin{equation*}
+            \varphi(-c_0)=f_0(-c_0)=1,\qquad
+            \varphi(c_0)=-\varphi(-c_0)=-1.
+          \end{equation*}
+          Karena nilainya di $-c_0$ adalah $1$, fungsional $\varphi$ bukan fungsional nol.
+
+    \item Kita sudah memperoleh $\varphi$ linear. Sekarang kita buktikan bahwa $\varphi$ terbatas, sehingga kontinu menurut \myref{thm:3.45}.
+          Karena $\mathcal{U}$ terbuka dan memuat nol, terdapat $r>0$ sehingga
+          \begin{equation*}
+            \mathcal{B}_r(\mathbf{0}_{\mathcal{F}})\subseteq\mathcal{U}.
+          \end{equation*}
+          Untuk setiap $x\in\mathcal{F}$ dan $t>\|x\|/r$, berlaku
+          \begin{equation*}
+            \|x/t\|<r\implies x/t\in\mathcal{U}.
+          \end{equation*}
+          Jadi, setiap $t>\|x\|/r$ termasuk dalam himpunan yang diambil infimumnya pada definisi $p(x)$. Akibatnya,
+          \begin{equation*}
+            p(x)\leq\frac{\|x\|}{r}.
+          \end{equation*}
+          Gunakan batas Hahn--Banach pada $x$ dan $-x$:
+          \begin{align*}
+            \varphi(x)              & \leq p(x)\leq\frac{\|x\|}{r},  \\
+            -\varphi(x)=\varphi(-x) & \leq p(-x)\leq\frac{\|-x\|}{r}
+            =\frac{\|x\|}{r}.
+          \end{align*}
+          Dengan demikian,
+          \begin{equation*}
+            -\frac{\|x\|}{r}\leq\varphi(x)\leq\frac{\|x\|}{r}
+            \implies|\varphi(x)|\leq\frac1r\|x\|.
+          \end{equation*}
+          Karena $1/r>0$ tidak bergantung pada $x$, fungsional $\varphi$ terbatas. Berdasarkan \myref{thm:3.45}, $\varphi$ juga kontinu. Bersama $\varphi(-c_0)=1$, diperoleh
+          \begin{equation*}
+            \varphi\in\mathcal{F}'\setminus\{\mathbf{0}_{\mathcal{F}'}\}.
+          \end{equation*}
+
+    \item Ambil sebarang $u_1\in\mathcal{K}_1$ dan $u_2\in\mathcal{K}_2$, lalu tuliskan $c:=u_1-u_2\in\mathcal{C}$. Karena $\mathcal{U}=\mathcal{C}-c_0$,
+          \begin{equation*}
+            c-c_0\in\mathcal{U}\implies p(c-c_0)<1.
+          \end{equation*}
+          Batas $\varphi\leq p$ dan nilai $\varphi(c_0)=-1$ memberikan
+          \begin{align*}
+            \varphi(c)
+             & =\varphi(c-c_0)+\varphi(c_0) \leq p(c-c_0)-1    <1-1=0.
+          \end{align*}
+          Substitusikan $c=u_1-u_2$ dan gunakan linearitas:
+          \begin{equation*}
+            \varphi(u_1)-\varphi(u_2)
+            =\varphi(u_1-u_2)=\varphi(c)<0.
+          \end{equation*}
+          Jadi, $\varphi(u_1)<\varphi(u_2)$ untuk setiap $u_1\in\mathcal{K}_1$ dan $u_2\in\mathcal{K}_2$. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+
+\subsection{Teorema 3.48}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{47}
+  \begin{teorema}\label{thm:3.48}
+    Misalkan $\mathcal{S}\subset\mathcal{F}$ adalah himpunan konveks yang tidak kosong dan $f\in\mathcal{F}\setminus\mathcal{S}$. Elemen $s^*\in\mathcal{S}$ merupakan aproksimasi terbaik terhadap $f$ jika dan hanya jika terdapat fungsional dual $\varphi\in\mathcal{F}'$ yang memenuhi
+    \setbeamertemplate{enumerate items}[default]
+    \begin{enumerate}[(a)]
+      \item $\|\varphi\|=1$,
+      \item $\varphi(s^*-f)=\|s^*-f\|$,
+      \item $\varphi(s-s^*)\geq 0$ untuk setiap $s\in\mathcal{S}$.
+    \end{enumerate}
+  \end{teorema}
+
+  \textit{Bukti.}
+  $(\Leftarrow)$ Jika terdapat $\varphi$ yang memenuhi $(a)$--$(c)$, maka $s^*$ merupakan aproksimasi terbaik berdasarkan \myref{thm:3.46}.
+
+  $(\Rightarrow)$ Misalkan $s^*$ merupakan aproksimasi terbaik. Karena $f\notin\mathcal{S}$ dan $s^*\in\mathcal{S}$, maka
+  \begin{equation*}
+    \eta:=\|s^*-f\|>0.
+  \end{equation*}
+  Kita bangun fungsional yang memenuhi ketiga syarat tersebut.
+  \begin{enumerate}
+    \item Tinjau bola terbuka
+          \begin{equation*}
+            \mathcal{B}_\eta(f)
+            :=\{u\in\mathcal{F}:\|u-f\|<\eta\}.
+          \end{equation*}
+          Bola ini tidak kosong karena $\|f-f\|=0<\eta$. Untuk $u\in\mathcal{B}_\eta(f)$, pilih $r:=\eta-\|u-f\|>0$. Jika $\|w-u\|<r$, maka
+          \begin{equation*}
+            \|w-f\|\leq\|w-u\|+\|u-f\|
+            <r+\|u-f\|=\eta.
+          \end{equation*}
+          Jadi, $\mathcal{B}_r(u)\subset\mathcal{B}_\eta(f)$ dan bola tersebut terbuka.
+
+          Untuk $u,v\in\mathcal{B}_\eta(f)$ dan $0<\lambda<1$,
+          \begin{align*}
+            \|\lambda u+(1-\lambda)v-f\|
+             & =\|\lambda(u-f)+(1-\lambda)(v-f)\|    \\
+             & \leq\lambda\|u-f\|+(1-\lambda)\|v-f\| \\
+             & <\lambda\eta+(1-\lambda)\eta=\eta.
+          \end{align*}
+          Untuk $\lambda=0,1$, kombinasinya adalah $v,u$. Jadi, bola tersebut konveks.
+
+          Optimalitas $s^*$ memberikan
+          \begin{equation*}
+            \|s-f\|\geq\|s^*-f\|=\eta
+            \qquad\text{untuk setiap }s\in\mathcal{S}.
+          \end{equation*}
+          Jadi, $\mathcal{B}_\eta(f)\cap\mathcal{S}=\varnothing$. Berdasarkan \myref{thm:3.47}, terdapat $\psi\in\mathcal{F}'\setminus\{\mathbf{0}_{\mathcal{F}'}\}$ sehingga
+          \begin{equation}\label{eq:3.30}
+            \psi(u)<\psi(s)
+            \qquad\text{untuk setiap }u\in\mathcal{B}_\eta(f),\ s\in\mathcal{S}.
+          \end{equation}
+
+    \item Untuk $n\geq 2$, pilih barisan
+          \begin{equation*}
+            u_n:=f+\left(1-\frac{1}{n}\right)(s^*-f).
+          \end{equation*}
+          Barisan ini berada di dalam bola dan mendekati $s^*$, sebab
+          \begin{align*}
+            \|u_n-f\|
+                        & =\left(1-\frac{1}{n}\right)\eta<\eta, \\
+            \|u_n-s^*\| & =\frac{\eta}{n}\longrightarrow 0.
+          \end{align*}
+          Untuk sebarang $s\in\mathcal{S}$, gunakan \eqref{eq:3.30} dan kekontinuan $\psi$ dari \myref{thm:3.45}:
+          \begin{equation*}
+            \psi(u_n)<\psi(s),\qquad
+            \psi(u_n)\longrightarrow\psi(s^*).
+          \end{equation*}
+          Dengan mengambil limit, diperoleh
+          \begin{equation*}
+            \psi(s^*)\leq\psi(s)
+            \implies\psi(s-s^*)\geq 0
+            \qquad(s\in\mathcal{S}).
+          \end{equation*}
+
+    \item Ambil $v\in\mathcal{F}$ dengan $\|v\|\leq 1$ dan $0<t<1$. Kedua titik
+          \begin{equation*}
+            u_\pm:=f\pm t\eta v
+          \end{equation*}
+          berada di dalam bola, karena
+          \begin{equation*}
+            \|u_\pm-f\|=t\eta\|v\|
+            \leq t\eta<\eta.
+          \end{equation*}
+          Terapkan \eqref{eq:3.30} pada $u_+,u_-$ dan $s=s^*$:
+          \begin{align*}
+            \psi(f)+t\eta\psi(v) & <\psi(s^*), \\
+            \psi(f)-t\eta\psi(v) & <\psi(s^*).
+          \end{align*}
+          Setelah mengurangkan $\psi(f)$, diperoleh
+          \begin{equation*}
+            t\eta\psi(v)<\psi(s^*-f),\qquad
+            -t\eta\psi(v)<\psi(s^*-f).
+          \end{equation*}
+          Karena $\max\{a,-a\}=|a|$, keduanya memberikan
+          \begin{equation*}
+            t\eta|\psi(v)|<\psi(s^*-f).
+          \end{equation*}
+          Untuk setiap $v$ yang tetap, ambil limit $t\uparrow 1$:
+          \begin{equation*}
+            \eta|\psi(v)|\leq\psi(s^*-f)
+            \qquad\text{untuk setiap }\|v\|\leq 1.
+          \end{equation*}
+          Ruas kanan tidak bergantung pada $v$, sehingga pengambilan supremum memberikan
+          \begin{equation*}
+            \eta\|\psi\|
+            =\eta\sup_{\|v\|\leq 1}|\psi(v)|
+            \leq\psi(s^*-f).
+          \end{equation*}
+          Sebaliknya, batas dari norma dual memberikan
+          \begin{equation*}
+            \psi(s^*-f)
+            \leq|\psi(s^*-f)|
+            \leq\|\psi\|\,\|s^*-f\|
+            =\eta\|\psi\|.
+          \end{equation*}
+          Jadi,
+          \begin{equation*}
+            \psi(s^*-f)=\|\psi\|\,\|s^*-f\|.
+          \end{equation*}
+
+    \item Karena $\psi\neq\mathbf{0}_{\mathcal{F}'}$, maka $\|\psi\|>0$. Definisikan
+          \begin{equation*}
+            \varphi:=\frac{\psi}{\|\psi\|}\in\mathcal{F}'.
+          \end{equation*}
+          Hasil dua butir sebelumnya memberikan
+          \begin{align*}
+            \|\varphi\|
+             & =\frac{\|\psi\|}{\|\psi\|}=1,       \\
+            \varphi(s^*-f)
+             & =\frac{\psi(s^*-f)}{\|\psi\|}
+            =\|s^*-f\|,                            \\
+            \varphi(s-s^*)
+             & =\frac{\psi(s-s^*)}{\|\psi\|}\geq 0
+            \qquad\text{untuk setiap }s\in\mathcal{S}.
+          \end{align*}
+          Jadi, $\varphi$ memenuhi syarat $(a)$, $(b)$, dan $(c)$. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\end{document}

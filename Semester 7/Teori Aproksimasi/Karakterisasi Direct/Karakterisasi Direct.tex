@@ -1,0 +1,984 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[style=ieee,backend=biber]{biblatex}
+\usepackage{colortbl,tabularx,mathrsfs,calligra}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{cancel}
+\usepackage{ragged2e}
+\usepackage[indonesian]{babel}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{pgfplots, tkz-euclide,calc}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage{ulem}
+\usepackage{hyperref}
+\usepackage[scaled]{uarial}
+\usepackage{dsfont}
+\usepackage[T1]{fontenc}
+
+\definecolor{HIMAmuda}{HTML}{01D1FD}
+\definecolor{HIMAtua}{HTML}{02016A}
+\definecolor{HIMAabu}{HTML}{CBCBCC}
+\definecolor{PastelGreen}{HTML}{77DD77}
+
+\usetheme{Madrid}
+
+\setbeamertemplate{frametitle continuation}{}
+
+\setbeamercolor{palette primary}{bg=HIMAtua,fg=white}
+\setbeamercolor{palette secondary}{bg=HIMAmuda,fg=black}
+\setbeamercolor{palette tertiary}{bg=HIMAabu,fg=black}
+\setbeamercolor{palette quaternary}{bg=HIMAmuda,fg=white}
+\setbeamercolor{structure}{fg=HIMAmuda} % itemize, enumerate, etc
+\setbeamercolor{section in toc}{fg=HIMAtua} % TOC sections
+\setbeamercolor{bibliography item}{parent=palette secondary}
+\setbeamercolor*{bibliography entry author}{parent=section in toc}
+
+\usetikzlibrary{shapes.geometric, arrows, calc, intersections}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\setbeamertemplate{theorems}[numbered]
+\setbeamertemplate{bibliography item}[book]
+
+\theoremstyle{definition}
+\newtheorem{definisi}{Definisi}
+\newtheorem{proposisi}{Proposisi}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{akibat}{Akibat}
+\newtheorem{contoh}{Contoh}
+\newtheorem{catatan}{Catatan}
+\newtheorem{latihan}{Latihan}
+
+% Ubah penomoran agar otomatis diawali dengan 3.
+\renewcommand{\thedefinisi}{3.\arabic{definisi}}
+\renewcommand{\theproposisi}{3.\arabic{proposisi}}
+\renewcommand{\theteorema}{3.\arabic{teorema}}
+\renewcommand{\thelema}{3.\arabic{lema}}
+\renewcommand{\theakibat}{3.\arabic{akibat}}
+\renewcommand{\thecontoh}{3.\arabic{contoh}}
+\renewcommand{\thecatatan}{3.\arabic{catatan}}
+\renewcommand{\thelatihan}{3.\arabic{latihan}}
+\renewcommand{\theequation}{3.\arabic{equation}}
+
+\usepackage[nameinlink]{cleveref}
+\crefname{teorema}{Teorema}{Teorema}
+\crefname{proposisi}{Proposisi}{Proposisi}
+\crefname{definisi}{Definisi}{Definisi}
+\crefname{lema}{Lema}{Lema}
+\crefname{akibat}{Akibat}{Akibat}
+\crefname{contoh}{Contoh}{Contoh}
+\crefname{catatan}{Catatan}{Catatan}
+\crefname{latihan}{Latihan}{Latihan}
+
+\newcommand{\myref}[1]{\hyperref[#1]{\nameCref{#1} \ref*{#1}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\AtBeginEnvironment{contoh}{%
+\setbeamercolor{block title}{use=example text,fg=white,bg=example text.fg!75!black}
+\setbeamercolor{block body}{parent=normal text,use=block title example,bg=block title example.bg!10!bg}
+\setbeamercolor{item}{fg=example text.fg}
+}
+\AtBeginEnvironment{definisi}{
+\setbeamercolor{block title}{fg=white,bg=HIMAtua}
+\setbeamercolor{block body}{parent=normal text,bg=HIMAtua!30!white}
+\setbeamercolor{item}{fg=HIMAtua}
+}
+\AtBeginEnvironment{latihan}{%
+  \setbeamercolor{block title}{fg=white,bg=yellow!30!orange}
+  \setbeamercolor{block body}{parent=normal text,bg=yellow!30!white}
+  \setbeamercolor{item}{fg=yellow!30!orange}
+}
+\AtBeginEnvironment{teorema}{
+    \setbeamercolor{block title}{bg=darkgray,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=HIMAabu!30!white}
+    \setbeamercolor{item}{fg=HIMAabu}
+}
+\AtBeginEnvironment{proposisi}{
+    \setbeamercolor{block title}{bg=teal,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=teal!30!white}
+    \setbeamercolor{item}{fg=teal}
+}
+\AtBeginEnvironment{lema}{
+    \setbeamercolor{block title}{bg=lime!70!black,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=lime!30!white}
+    \setbeamercolor{item}{fg=lime}
+}
+\AtBeginEnvironment{akibat}{
+    \setbeamercolor{block title}{bg=magenta,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=magenta!30!white}
+    \setbeamercolor{item}{fg=magenta}
+}
+\AtBeginEnvironment{catatan}{
+    \setbeamercolor{block title}{bg=orange!80!black,fg=white}
+    \setbeamercolor{block body}{parent=pallette tertiary,bg=orange!20!white}
+    \setbeamercolor{item}{fg=orange}
+}
+
+\date{1 November 2026}
+\title[Teori Aproksimasi]{Aproksimasi Terbaik (Karakterisasi Direct)}
+\author[Tetew]{Teosofi Hidayah Agung}
+\institute[Matematika ITS]{Matematika ITS}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Karakterisasi Direct}
+\subsection{Definisi 3.49}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  Dalam pembahasan ini, $\mathcal{F}$ adalah ruang linear real. Saat norma atau kekontinuan digunakan, $\mathcal{F}$ dilengkapi dengan normanya.
+  \setcounter{definisi}{48}
+  \begin{definisi}\label{def:3.49}
+    Untuk fungsional $\varphi:\mathcal{F}\to\R$, turunan G\^ateaux satu sisi di $u$ dalam arah $v$ didefinisikan oleh
+    \setcounter{equation}{30}
+    \begin{equation}\label{eq:3.31}
+      \varphi'_+(u,v):=\lim_{h\downarrow0}
+      \frac{\varphi(u+hv)-\varphi(u)}{h},
+      \qquad u,v\in\mathcal{F},
+    \end{equation}
+    apabila limit tersebut ada sebagai bilangan real.
+  \end{definisi}
+  Di sini $h\downarrow0$ berarti $h>0$ mendekati nol. Titik $u$ tetap, sedangkan $u+hv$ bergerak dari $u$ dalam arah $v$.
+\end{frame}
+
+\subsection{Teorema 3.50}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{49}
+  \begin{teorema}\label{thm:3.50}
+    Jika $\varphi:\mathcal{F}\to\R$ konveks, maka $\varphi'_+(u,v)$ ada untuk setiap $u,v\in\mathcal{F}$. Selain itu,
+    \begin{equation*}
+      -\varphi'_+(u,-v)\leq\varphi'_+(u,v).
+    \end{equation*}
+  \end{teorema}
+  \textit{Bukti.}
+  Untuk $u,v$ tetap, definisikan hasil bagi selisih
+  \begin{equation}\label{eq:3.32}
+    D_{u,v}(h):=\frac{\varphi(u+hv)-\varphi(u)}{h},\qquad h>0.
+  \end{equation}
+  \begin{enumerate}
+    \item Ambil $0<h_1<h_2$. Karena
+          \begin{equation*}
+            u+h_1v=\frac{h_2-h_1}{h_2}u
+                   +\frac{h_1}{h_2}(u+h_2v),
+          \end{equation*}
+          kekonveksan $\varphi$ memberikan
+          \begin{align*}
+            \varphi(u+h_1v)
+             &\leq\left(1-\frac{h_1}{h_2}\right)\varphi(u)
+                   +\frac{h_1}{h_2}\varphi(u+h_2v),\\
+            \varphi(u+h_1v)-\varphi(u)
+             &\leq\frac{h_1}{h_2}\bigl(\varphi(u+h_2v)-\varphi(u)\bigr),\\
+            \frac{\varphi(u+h_1v)-\varphi(u)}{h_1}
+             &\leq\frac{\varphi(u+h_2v)-\varphi(u)}{h_2}.
+          \end{align*}
+          Jadi, $D_{u,v}(h_1)\leq D_{u,v}(h_2)$: fungsi ini monoton tidak turun terhadap $h$.
+
+    \item Untuk $h_1,h_2>0$, tuliskan
+          \begin{equation*}
+            u=\frac{h_2}{h_1+h_2}(u-h_1v)
+              +\frac{h_1}{h_1+h_2}(u+h_2v).
+          \end{equation*}
+          Dari kekonveksan dan perkalian dengan $h_1+h_2>0$,
+          \begin{align*}
+            (h_1+h_2)\varphi(u)
+             &\leq h_2\varphi(u-h_1v)+h_1\varphi(u+h_2v),\\
+            h_2\bigl(\varphi(u)-\varphi(u-h_1v)\bigr)
+             &\leq h_1\bigl(\varphi(u+h_2v)-\varphi(u)\bigr).
+          \end{align*}
+          Setelah dibagi dengan $h_1h_2$,
+          \begin{equation}\label{eq:3.33}
+            -D_{u,-v}(h_1)
+            =\frac{\varphi(u)-\varphi(u-h_1v)}{h_1}
+            \leq D_{u,v}(h_2).
+          \end{equation}
+          Khususnya, $h_1=1$ memberikan batas bawah yang tidak bergantung pada $h$:
+          \begin{equation*}
+            -D_{u,-v}(1)\leq D_{u,v}(h)\qquad(h>0).
+          \end{equation*}
+
+    \item Tetapkan $L:=\inf_{h>0}D_{u,v}(h)$. Batas di atas menjamin
+          \begin{equation*}
+            -D_{u,-v}(1)\leq L\leq D_{u,v}(1),
+          \end{equation*}
+          sehingga $L$ berhingga. Untuk setiap $\varepsilon>0$, sifat infimum memberikan $h_\varepsilon>0$ dengan
+          \begin{equation*}
+            L\leq D_{u,v}(h_\varepsilon)<L+\varepsilon.
+          \end{equation*}
+          Jika $0<h<h_\varepsilon$, monotonisitas menghasilkan
+          \begin{equation*}
+            L\leq D_{u,v}(h)\leq D_{u,v}(h_\varepsilon)<L+\varepsilon.
+          \end{equation*}
+          Jadi, $\varphi'_+(u,v)=\lim_{h\downarrow0}D_{u,v}(h)=L$. Argumen yang sama berlaku untuk arah $-v$.
+
+    \item Ambil $h_1=h_2=h$ pada \eqref{eq:3.33}, lalu $h\downarrow0$:
+          \begin{equation*}
+            -D_{u,-v}(h)\leq D_{u,v}(h)
+            \implies -\varphi'_+(u,-v)\leq\varphi'_+(u,v).
+          \end{equation*}
+          Karena masing-masing turunan adalah infimum hasil bagi selisihnya, untuk setiap $h>0$ berlaku
+          \begin{equation*}
+            -D_{u,-v}(h)\leq-\varphi'_+(u,-v)
+            \leq\varphi'_+(u,v)\leq D_{u,v}(h).
+          \end{equation*}
+          Dengan demikian, pernyataan terbukti. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Teorema 3.51}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{50}
+  \begin{teorema}\label{thm:3.51}
+    Jika $\varphi:\mathcal{F}\to\R$ konveks, maka untuk setiap $u,v,w\in\mathcal{F}$ berlaku:
+    \setbeamertemplate{enumerate items}[default]
+    \begin{enumerate}[(a)]
+      \item $\varphi'_+(u,\alpha v)=\alpha\varphi'_+(u,v)$ untuk setiap $\alpha\geq0$.
+      \item $\varphi'_+(u,v+w)\leq\varphi'_+(u,v)+\varphi'_+(u,w)$.
+      \item $\varphi'_+(u,\cdot):\mathcal{F}\to\R$ merupakan fungsional konveks.
+    \end{enumerate}
+  \end{teorema}
+  \textit{Bukti.}
+  Semua limit yang digunakan ada menurut \myref{thm:3.50}.
+  \begin{enumerate}
+    \item Jika $\alpha=0$, maka
+          \begin{equation*}
+            \varphi'_+(u,0)=\lim_{h\downarrow0}\frac{\varphi(u)-\varphi(u)}h=0.
+          \end{equation*}
+          Jika $\alpha>0$, substitusi $t=\alpha h$ memberikan
+          \begin{align*}
+            \varphi'_+(u,\alpha v)
+             &=\lim_{h\downarrow0}\frac{\varphi(u+\alpha hv)-\varphi(u)}h\\
+             &=\alpha\lim_{t\downarrow0}\frac{\varphi(u+tv)-\varphi(u)}t
+              =\alpha\varphi'_+(u,v).
+          \end{align*}
+
+    \item Untuk $h>0$, gunakan
+          \begin{equation*}
+            u+h(v+w)=\tfrac12(u+2hv)+\tfrac12(u+2hw).
+          \end{equation*}
+          Kekonveksan $\varphi$ menghasilkan
+          \begin{align*}
+            \varphi(u+h(v+w))
+             &\leq\tfrac12\varphi(u+2hv)+\tfrac12\varphi(u+2hw),\\
+            \frac{\varphi(u+h(v+w))-\varphi(u)}h
+             &\leq\frac{\varphi(u+2hv)-\varphi(u)}{2h}
+                +\frac{\varphi(u+2hw)-\varphi(u)}{2h}.
+          \end{align*}
+          Dengan mengambil limit $h\downarrow0$, diperoleh pernyataan $(b)$.
+
+    \item Untuk $\lambda\in[0,1]$, gunakan $(b)$ lalu $(a)$:
+          \begin{align*}
+            \varphi'_+(u,\lambda v+(1-\lambda)w)
+             &\leq\varphi'_+(u,\lambda v)+\varphi'_+(u,(1-\lambda)w)\\
+             &=\lambda\varphi'_+(u,v)+(1-\lambda)\varphi'_+(u,w).
+          \end{align*}
+          Ini adalah definisi kekonveksan terhadap argumen arah. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Teorema 3.53}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{52}
+  \begin{teorema}[Aturan rantai]\label{thm:3.53}
+    Misalkan $\varphi:\mathcal{F}\to\R$ kontinu, $\varphi'_+(u,v)$ ada, dan $F\in\mathcal{C}^1(\R)$. Maka turunan komposisinya ada dan memenuhi
+    \begin{equation}\label{eq:3.34}
+      (F\circ\varphi)'_+(u,v)
+      =F'(\varphi(u))\,\varphi'_+(u,v).
+    \end{equation}
+  \end{teorema}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item Tetapkan $x:=\varphi(u)$ dan $x_h:=\varphi(u+hv)$. Karena
+          \begin{equation*}
+            \|u+hv-u\|=h\|v\|\longrightarrow0,
+          \end{equation*}
+          kekontinuan $\varphi$ memberikan $x_h\to x$.
+          Definisikan
+          \begin{equation*}
+            G(t):=\begin{cases}
+              \dfrac{F(t)-F(x)}{t-x},&t\neq x,\\[4pt]
+              F'(x),&t=x.
+            \end{cases}
+          \end{equation*}
+          Definisi turunan $F'(x)$ menjamin $G(t)\to F'(x)$ saat $t\to x$. Jadi, $G(x_h)\to F'(x)$.
+
+    \item Untuk $x_h\neq x$, definisi $G$ memberikan $F(x_h)-F(x)=G(x_h)(x_h-x)$. Jika $x_h=x$, kedua ruas sama-sama nol. Maka untuk semua $h>0$,
+          \begin{equation*}
+            \frac{F(\varphi(u+hv))-F(\varphi(u))}{h}
+            =G(x_h)\frac{\varphi(u+hv)-\varphi(u)}h.
+          \end{equation*}
+          Kedua faktor di ruas kanan memiliki limit berhingga, sehingga
+          \begin{align*}
+            (F\circ\varphi)'_+(u,v)
+             &=\left(\lim_{h\downarrow0}G(x_h)\right)
+               \left(\lim_{h\downarrow0}\frac{\varphi(u+hv)-\varphi(u)}h\right)\\
+             &=F'(\varphi(u))\,\varphi'_+(u,v).
+          \end{align*}
+          Ini membuktikan keberadaan turunan sekaligus rumusnya. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Teorema 3.54}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{53}
+  \begin{teorema}\label{thm:3.54}
+    Misalkan $\varphi:\mathcal{F}\to\R$ konveks, $K\subset\mathcal{F}$ konveks, dan $u_0\in K$. Pernyataan berikut ekuivalen.
+    \setbeamertemplate{enumerate items}[default]
+    \begin{enumerate}[(a)]
+      \item $\varphi(u_0)=\inf_{u\in K}\varphi(u)$.
+      \item $\varphi'_+(u_0,u-u_0)\geq0$ untuk setiap $u\in K$.
+    \end{enumerate}
+  \end{teorema}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item $(a)\implies(b)$\\
+          Ambil $u\in K$. Untuk $0<h\leq1$, kekonveksan $K$ memberikan
+          \begin{equation*}
+            u_0+h(u-u_0)=(1-h)u_0+hu\in K.
+          \end{equation*}
+          Karena $u_0$ meminimumkan $\varphi$ pada $K$,
+          \begin{equation*}
+            \varphi(u_0+h(u-u_0))\geq\varphi(u_0)
+            \implies D_{u_0,u-u_0}(h)\geq0.
+          \end{equation*}
+          Ambil limit $h\downarrow0$ untuk memperoleh $\varphi'_+(u_0,u-u_0)\geq0$.
+
+    \item $(b)\implies(a)$\\
+          Berdasarkan \myref{thm:3.50}, turunan adalah infimum hasil bagi selisih. Untuk setiap $u\in K$,
+          \begin{align*}
+            0\leq\varphi'_+(u_0,u-u_0)
+             &\leq D_{u_0,u-u_0}(1)\\
+             &=\varphi(u_0+(u-u_0))-\varphi(u_0)\\
+             &=\varphi(u)-\varphi(u_0).
+          \end{align*}
+          Jadi, $\varphi(u_0)\leq\varphi(u)$ untuk semua $u\in K$. Karena $u_0\in K$, diperoleh $\varphi(u_0)=\inf_{u\in K}\varphi(u)$. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Akibat 3.55}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  Untuk $f\in\mathcal{F}$ tetap, definisikan fungsional jarak
+  \begin{equation*}
+    \varphi_f(v):=\|v-f\|.
+  \end{equation*}
+  Fungsional ini kontinu, sebab ketaksamaan segitiga memberikan
+  \begin{equation*}
+    |\varphi_f(v_1)-\varphi_f(v_2)|
+    =\bigl|\|v_1-f\|-\|v_2-f\|\bigr|
+    \leq\|v_1-v_2\|.
+  \end{equation*}
+  Untuk $\lambda\in[0,1]$,
+  \begin{align*}
+    \varphi_f(\lambda v_1+(1-\lambda)v_2)
+     &=\|\lambda(v_1-f)+(1-\lambda)(v_2-f)\|\\
+     &\leq\lambda\|v_1-f\|+(1-\lambda)\|v_2-f\|\\
+     &=\lambda\varphi_f(v_1)+(1-\lambda)\varphi_f(v_2).
+  \end{align*}
+  Jadi, $\varphi_f$ juga konveks. Untuk turunan fungsional norma, gunakan notasi
+  \begin{equation*}
+    \|\cdot\|'_+(u,v):=\lim_{h\downarrow0}\frac{\|u+hv\|-\|u\|}{h}.
+  \end{equation*}
+\end{frame}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{akibat}{54}
+  \begin{akibat}[Kriteria Kolmogorov]\label{cor:3.55}
+    Misalkan $f\in\mathcal{F}$, $\mathcal{S}\subset\mathcal{F}$ konveks, dan $s^*\in\mathcal{S}$. Pernyataan berikut ekuivalen.
+    \setbeamertemplate{enumerate items}[default]
+    \begin{enumerate}[(a)]
+      \item $s^*$ merupakan aproksimasi terbaik terhadap $f$ dari $\mathcal{S}$.
+      \item $\|\cdot\|'_+(s^*-f,s-s^*)\geq0$ untuk setiap $s\in\mathcal{S}$.
+    \end{enumerate}
+  \end{akibat}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item Untuk $\varphi_f(v)=\|v-f\|$, definisi aproksimasi terbaik memberikan
+          \begin{equation*}
+            s^*\text{ aproksimasi terbaik}
+            \iff \varphi_f(s^*)=\inf_{s\in\mathcal{S}}\varphi_f(s).
+          \end{equation*}
+          Karena $\varphi_f$ dan $\mathcal{S}$ konveks, \myref{thm:3.54} mengubah kondisi ini menjadi
+          \begin{equation*}
+            (\varphi_f)'_+(s^*,s-s^*)\geq0
+            \qquad(s\in\mathcal{S}).
+          \end{equation*}
+    \item Untuk setiap $s\in\mathcal{S}$,
+          \begin{align*}
+            (\varphi_f)'_+(s^*,s-s^*)
+             &=\lim_{h\downarrow0}
+               \frac{\|s^*+h(s-s^*)-f\|-\|s^*-f\|}{h}\\
+             &=\lim_{h\downarrow0}
+               \frac{\|(s^*-f)+h(s-s^*)\|-\|s^*-f\|}{h}\\
+             &=\|\cdot\|'_+(s^*-f,s-s^*).
+          \end{align*}
+          Substitusi ini membuktikan kedua arah ekuivalensi. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Definisi 3.57}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{definisi}{56}
+  \begin{definisi}\label{def:3.57}
+    Misalkan $\mathcal{S}\subset\mathcal{F}$ dan $f\in\mathcal{F}$. Elemen $s^*\in\mathcal{S}$ disebut aproksimasi terbaik yang tunggal secara kuat terhadap $f$ jika terdapat satu konstanta $\alpha>0$ sehingga
+    \begin{equation*}
+      \|s-f\|-\|s^*-f\|\geq\alpha\|s-s^*\|
+      \qquad\text{untuk setiap }s\in\mathcal{S}.
+    \end{equation*}
+  \end{definisi}
+  Syarat ini memang menjamin aproksimasi terbaik dan ketunggalannya:
+  \begin{enumerate}
+    \item Untuk setiap $s\in\mathcal{S}$,
+          \begin{equation*}
+            \|s-f\|-\|s^*-f\|\geq\alpha\|s-s^*\|\geq0.
+          \end{equation*}
+          Maka $\|s^*-f\|=\inf_{s\in\mathcal{S}}\|s-f\|$.
+    \item Jika $t^*\in\mathcal{S}$ juga aproksimasi terbaik, maka
+          \begin{equation*}
+            0=\|t^*-f\|-\|s^*-f\|
+            \geq\alpha\|t^*-s^*\|\geq0.
+          \end{equation*}
+          Karena $\alpha>0$, diperoleh $\|t^*-s^*\|=0$, sehingga $t^*=s^*$.
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Teorema 3.58}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{57}
+  \begin{teorema}\label{thm:3.58}
+    Misalkan $\mathcal{S}\subset\mathcal{F}$ konveks, $f\in\mathcal{F}$, dan $s^*\in\mathcal{S}$. Pernyataan berikut ekuivalen.
+    \setbeamertemplate{enumerate items}[default]
+    \begin{enumerate}[(a)]
+      \item $s^*$ merupakan aproksimasi terbaik yang tunggal secara kuat terhadap $f$.
+      \item Terdapat satu $\alpha>0$ sehingga
+            \begin{equation*}
+              \|\cdot\|'_+(s^*-f,s-s^*)\geq\alpha\|s-s^*\|
+              \qquad(s\in\mathcal{S}).
+            \end{equation*}
+    \end{enumerate}
+  \end{teorema}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item $(a)\implies(b)$\\
+          Misalkan konstanta dalam \myref{def:3.57} adalah $\alpha>0$. Untuk $s\in\mathcal{S}$ dan $0<h\leq1$, ambil
+          \begin{equation*}
+            s_h:=s^*+h(s-s^*)=(1-h)s^*+hs\in\mathcal{S}.
+          \end{equation*}
+          Terapkan ketunggalan kuat pada $s_h$:
+          \begin{align*}
+            \|s_h-f\|-\|s^*-f\|
+             &\geq\alpha\|s_h-s^*\|
+              =\alpha h\|s-s^*\|,\\
+            \frac{\|(s^*-f)+h(s-s^*)\|-\|s^*-f\|}{h}
+             &\geq\alpha\|s-s^*\|.
+          \end{align*}
+          Ambil limit $h\downarrow0$ untuk memperoleh $(b)$ dengan konstanta $\alpha$ yang sama.
+
+    \item $(b)\implies(a)$\\
+          Norma merupakan fungsional konveks. Berdasarkan \myref{thm:3.50}, untuk setiap $s\in\mathcal{S}$,
+          \begin{align*}
+            \alpha\|s-s^*\|
+             &\leq\|\cdot\|'_+(s^*-f,s-s^*)\\
+             &\leq\|(s^*-f)+(s-s^*)\|-\|s^*-f\|\\
+             &=\|s-f\|-\|s^*-f\|.
+          \end{align*}
+          Ini tepat syarat pada \myref{def:3.57}. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Teorema 3.59}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{58}
+  \begin{teorema}[Freud]\label{thm:3.59}
+    Misalkan $\mathcal{S}\subset\mathcal{F}$ dan $s_f^*\in\mathcal{S}$ merupakan aproksimasi terbaik yang tunggal secara kuat terhadap $f$ dengan konstanta $\alpha>0$. Jika $s_g^*\in\mathcal{S}$ merupakan aproksimasi terbaik terhadap $g$, maka
+    \begin{equation*}
+      \|s_g^*-s_f^*\|\leq\frac{2}{\alpha}\|g-f\|.
+    \end{equation*}
+  \end{teorema}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item Ketunggalan kuat untuk $f$, dengan $s=s_g^*$, memberikan
+          \begin{equation*}
+            \alpha\|s_g^*-s_f^*\|
+            \leq\|s_g^*-f\|-\|s_f^*-f\|.
+          \end{equation*}
+    \item Karena $s_g^*$ terbaik terhadap $g$ dan $s_f^*\in\mathcal{S}$,
+          \begin{equation*}
+            \|s_g^*-g\|\leq\|s_f^*-g\|.
+          \end{equation*}
+          Dua penggunaan ketaksamaan segitiga menghasilkan
+          \begin{align*}
+            \|s_g^*-f\|
+             &\leq\|s_g^*-g\|+\|g-f\|\\
+             &\leq\|s_f^*-g\|+\|g-f\|\\
+             &\leq\|s_f^*-f\|+\|f-g\|+\|g-f\|\\
+             &=\|s_f^*-f\|+2\|g-f\|.
+          \end{align*}
+    \item Substitusikan batas ini pada butir pertama:
+          \begin{equation*}
+            \alpha\|s_g^*-s_f^*\|
+            \leq\|s_g^*-f\|-\|s_f^*-f\|
+            \leq2\|g-f\|.
+          \end{equation*}
+          Pembagian dengan $\alpha>0$ membuktikan hasilnya. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Teorema 3.62}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{61}
+  \begin{teorema}\label{thm:3.62}
+    Untuk norma Euclidean $\|u\|=\sqrt{(u,u)}$ pada ruang hasil kali dalam real $\mathcal{F}$,
+    \begin{equation*}
+      \|\cdot\|'_+(u,v)=\left(\frac{u}{\|u\|},v\right)
+      \qquad(u\neq0,\ v\in\mathcal{F}).
+    \end{equation*}
+  \end{teorema}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item Norma kontinu dan konveks, sehingga turunannya ada menurut \myref{thm:3.50}. Terapkan \myref{thm:3.53} pada $\varphi(u)=\|u\|$ dan $F(t)=t^2$:
+          \begin{equation}\label{eq:3.35}
+            (\|\cdot\|^2)'_+(u,v)=2\|u\|\,\|\cdot\|'_+(u,v).
+          \end{equation}
+    \item Sifat hasil kali dalam memberikan
+          \begin{align*}
+            \|u+hv\|^2
+             &=(u+hv,u+hv)\\
+             &=(u,u)+h(u,v)+h(v,u)+h^2(v,v)\\
+             &=\|u\|^2+2h(u,v)+h^2\|v\|^2.
+          \end{align*}
+          Oleh karena itu,
+          \begin{align*}
+            (\|\cdot\|^2)'_+(u,v)
+             &=\lim_{h\downarrow0}\frac{\|u+hv\|^2-\|u\|^2}{h}\\
+             &=\lim_{h\downarrow0}\bigl(2(u,v)+h\|v\|^2\bigr)
+              =2(u,v).
+          \end{align*}
+    \item Karena $u\neq0$, maka $\|u\|>0$. Substitusi ke \eqref{eq:3.35} memberikan
+          \begin{equation*}
+            2\|u\|\,\|\cdot\|'_+(u,v)=2(u,v)
+            \implies\|\cdot\|'_+(u,v)=\frac{(u,v)}{\|u\|}
+            =\left(\frac{u}{\|u\|},v\right).
+          \end{equation*}
+          Dengan demikian, rumus terbukti. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Lema 3.63}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{lema}{62}
+  \begin{lema}\label{lem:3.63}
+    Untuk fungsi nilai mutlak $|\cdot|:\R\to[0,\infty)$,
+    \begin{equation*}
+      |\cdot|'_+(x,y)=y\sgn(x)
+      \qquad(x\neq0,\ y\in\R),
+    \end{equation*}
+    dengan $\sgn(x)=1$ jika $x>0$, $\sgn(x)=-1$ jika $x<0$, dan $\sgn(0)=0$.
+  \end{lema}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item Untuk $x\neq0$, pilih $0<h<|x|/(|y|+1)$, sehingga $h|y|<|x|$.
+          Jika $x>0$, maka
+          \begin{equation*}
+            x+hy\geq x-h|y|>x-|x|=0.
+          \end{equation*}
+          Jika $x<0$, maka
+          \begin{equation*}
+            x+hy\leq x+h|y|<x+|x|=0.
+          \end{equation*}
+          Jadi, $x+hy$ bertanda sama dengan $x$, sehingga
+          \begin{equation}\label{eq:3.36}
+            |x+hy|=(x+hy)\sgn(x)=|x|+hy\sgn(x).
+          \end{equation}
+    \item Untuk semua $h>0$ yang cukup kecil,
+          \begin{equation*}
+            \frac{|x+hy|-|x|}{h}
+            =\frac{|x|+hy\sgn(x)-|x|}{h}=y\sgn(x).
+          \end{equation*}
+          Ambil limit $h\downarrow0$ untuk memperoleh hasilnya. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Teorema 3.64}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  Untuk himpunan kompak tak-kosong $\Omega\subset\R^d$, gunakan ruang fungsi kontinu real
+  \begin{equation*}
+    \mathcal{C}(\Omega):=\{u:\Omega\to\R:u\text{ kontinu}\},
+    \qquad\|u\|_\infty:=\max_{x\in\Omega}|u(x)|.
+  \end{equation*}
+  \setcounter{teorema}{63}
+  \begin{teorema}\label{thm:3.64}
+    Untuk $u,v\in\mathcal{C}(\Omega)$ dengan $u\not\equiv0$, turunan norma maksimum adalah
+    \begin{equation*}
+      \|\cdot\|'_{\infty,+}(u,v)
+      =\max_{\substack{x\in\Omega\\|u(x)|=\|u\|_\infty}}
+       v(x)\sgn(u(x)).
+    \end{equation*}
+  \end{teorema}
+  \textit{Bukti.}
+  Tuliskan
+  \begin{equation*}
+    M:=\|u\|_\infty>0,\quad V:=\|v\|_\infty,\quad
+    E:=\{x\in\Omega:|u(x)|=M\}.
+  \end{equation*}
+  \begin{enumerate}
+    \item Kekompakan $\Omega$ dan kekontinuan $|u|$ menjamin $E$ tidak kosong. Himpunan $E$ tertutup dalam $\Omega$, sehingga kompak. Pada $E$,
+          \begin{equation*}
+            v(x)\sgn(u(x))=\frac{v(x)u(x)}{M}.
+          \end{equation*}
+          Ruas kanan kontinu, sehingga maksimum pada $E$ tercapai. Tuliskan maksimum ini sebagai $A$.
+
+          Norma maksimum konveks, sehingga menurut \myref{thm:3.50}, limit
+          \begin{equation*}
+            L:=\lim_{h\downarrow0}D(h),\qquad
+            D(h):=\frac{\|u+hv\|_\infty-M}{h},
+          \end{equation*}
+          ada. Kita buktikan $L\geq A$ dan $L\leq A$.
+
+    \item Ambil $x\in E$ dan $h>0$ dengan $hV<M$. Karena $h|v(x)|<|u(x)|$, \eqref{eq:3.36} memberikan
+          \begin{align*}
+            D(h)
+             &\geq\frac{|u(x)+hv(x)|-|u(x)|}{h}\\
+             &=\frac{|u(x)|+hv(x)\sgn(u(x))-|u(x)|}{h}\\
+             &=v(x)\sgn(u(x)).
+          \end{align*}
+          Ambil limit $h\downarrow0$. Karena $x\in E$ sebarang,
+          \begin{equation*}
+            L\geq\max_{x\in E}v(x)\sgn(u(x))=A.
+          \end{equation*}
+
+    \item Pilih $h_n:=1/n$. Untuk setiap $n$, fungsi $|u+h_nv|$ kontinu pada himpunan kompak, sehingga terdapat $x_n\in\Omega$ dengan
+          \begin{equation*}
+            \|u+h_nv\|_\infty=|u(x_n)+h_nv(x_n)|.
+          \end{equation*}
+          Kekompakan memberikan subsekuens $x_{n_k}\to x^*\in\Omega$. Selain itu,
+          \begin{align*}
+            M-h_nV&\leq\|u+h_nv\|_\infty,\\
+            |u(x_n)|
+             &\geq|u(x_n)+h_nv(x_n)|-h_n|v(x_n)|\\
+             &\geq M-2h_nV.
+          \end{align*}
+          Karena $|u(x_n)|\leq M$, diperoleh
+          \begin{equation*}
+            M-2h_nV\leq|u(x_n)|\leq M
+            \implies|u(x_n)|\to M.
+          \end{equation*}
+          Kekontinuan $u$ memberikan $|u(x^*)|=M$, yaitu $x^*\in E$.
+
+          Untuk $k$ cukup besar, $|u(x_{n_k})|>M/2$ dan $h_{n_k}V<M/2$. Maka \eqref{eq:3.36} dapat digunakan di $x_{n_k}$:
+          \begin{align*}
+            D(h_{n_k})
+             &=\frac{|u(x_{n_k})+h_{n_k}v(x_{n_k})|-M}{h_{n_k}}\\
+             &\leq\frac{|u(x_{n_k})+h_{n_k}v(x_{n_k})|-|u(x_{n_k})|}{h_{n_k}}\\
+             &=v(x_{n_k})\sgn(u(x_{n_k})).
+          \end{align*}
+          Karena $u(x_{n_k})\to u(x^*)\neq0$, tandanya akhirnya sama dengan tanda $u(x^*)$. Dengan mengambil limit,
+          \begin{equation*}
+            L\leq v(x^*)\sgn(u(x^*))\leq A.
+          \end{equation*}
+          Bersama batas $L\geq A$, diperoleh $L=A$. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Teorema 3.65}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  Untuk integral pada $\Omega$, gunakan ukuran Lebesgue $\mu$. Karena $\Omega$ kompak, $\mu(\Omega)<\infty$ dan setiap fungsi kontinu pada $\Omega$ terbatas. Gunakan notasi
+  \begin{equation*}
+    \|u\|_1:=\int_\Omega|u(x)|\,dx.
+  \end{equation*}
+  \setcounter{teorema}{64}
+  \begin{teorema}\label{thm:3.65}
+    Misalkan $\Omega\subset\R^d$ kompak dan $u,v\in\mathcal{C}(\Omega)$. Tetapkan
+    \begin{equation*}
+      \Omega_0:=\{x\in\Omega:u(x)=0\},\qquad
+      \Omega_+:=\Omega\setminus\Omega_0.
+    \end{equation*}
+    Turunan fungsional $\|\cdot\|_1$ memenuhi
+    \begin{equation}\label{eq:3.37}
+      \|\cdot\|'_{1,+}(u,v)
+      =\int_{\Omega_+}v(x)\sgn(u(x))\,dx
+       +\int_{\Omega_0}|v(x)|\,dx.
+    \end{equation}
+  \end{teorema}
+\end{frame}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \textit{Bukti.}
+  Tuliskan $V:=\|v\|_\infty$ dan
+  \begin{equation*}
+    q_h(x):=\frac{|u(x)+hv(x)|-|u(x)|}{h},\qquad h>0.
+  \end{equation*}
+  \begin{enumerate}
+    \item Jika $x\in\Omega_0$, maka $q_h(x)=|v(x)|$. Pemisahan integral memberikan
+          \begin{align}
+            \frac{\|u+hv\|_1-\|u\|_1}{h}
+             &=\int_\Omega q_h(x)\,dx\nonumber\\
+             &=\frac1h\int_{\Omega_+}\bigl(|u+hv|-|u|\bigr)\,dx
+               +\int_{\Omega_0}|v|\,dx.\label{eq:3.38}
+          \end{align}
+
+    \item Definisikan
+          \begin{equation*}
+            \Omega_h:=\{x\in\Omega_+:h|v(x)|<|u(x)|\},\qquad
+            E_h:=\Omega_+\setminus\Omega_h.
+          \end{equation*}
+          Pada $\Omega_h$, \eqref{eq:3.36} memberikan $q_h(x)=v(x)\sgn(u(x))$. Dengan fungsi indikator
+          \begin{equation*}
+            \chi_A(x):=\begin{cases}1,&x\in A,\\0,&x\notin A,\end{cases}
+          \end{equation*}
+          pemisahan $\Omega_+=\Omega_h\cup E_h$ menghasilkan
+          \begin{align}
+            \int_{\Omega_+}q_h(x)\,dx
+             &=\int_\Omega\chi_{\Omega_h}(x)v(x)\sgn(u(x))\,dx\nonumber\\
+             &\quad+\frac1h\int_\Omega\chi_{E_h}(x)
+                  \bigl(|u(x)+hv(x)|-|u(x)|\bigr)\,dx.\label{eq:3.39}
+          \end{align}
+
+    \item Dua arah ketaksamaan segitiga memberikan
+          \begin{gather*}
+            |u+hv|-|u|\leq h|v|,\qquad
+            |u|-|u+hv|\leq h|v|,\\
+            \bigl||u+hv|-|u|\bigr|\leq h|v|.
+          \end{gather*}
+          Jadi, suku sisa pada $E_h$ memenuhi
+          \begin{align}
+            \left|\int_{E_h}(|u+hv|-|u|)\,dx\right|
+             &\leq\int_{E_h}\bigl||u+hv|-|u|\bigr|\,dx\nonumber\\
+             &\leq h\int_{E_h}|v|\,dx
+              \leq hV\mu(E_h).\label{eq:3.40}
+          \end{align}
+
+    \item Himpunan $E_h$ dapat ditulis sebagai
+          \begin{equation*}
+            E_h=\{x\in\Omega:0<|u(x)|\leq h|v(x)|\}.
+          \end{equation*}
+          Jika $0<h_1<h_2$, maka $E_{h_1}\subset E_{h_2}$. Selain itu,
+          \begin{equation*}
+            \bigcap_{n=1}^{\infty}E_{1/n}=\varnothing,
+          \end{equation*}
+          sebab $0<|u(x)|\leq |v(x)|/n$ tidak mungkin berlaku untuk seluruh $n$.
+
+          Untuk memperlihatkan bahwa ukurannya menuju nol, tetapkan
+          \begin{equation*}
+            A_n:=E_{1/n}\setminus E_{1/(n+1)}.
+          \end{equation*}
+          Himpunan $A_n$ saling lepas dan $E_{1/n}=\bigcup_{k=n}^{\infty}A_k$. Aditivitas terhitung ukuran memberikan
+          \begin{equation*}
+            \sum_{k=1}^{\infty}\mu(A_k)=\mu(E_1)\leq\mu(\Omega)<\infty.
+          \end{equation*}
+          Karena sisa deret konvergen menuju nol,
+          \begin{equation*}
+            \mu(E_{1/n})=\sum_{k=n}^{\infty}\mu(A_k)\longrightarrow0.
+          \end{equation*}
+          Untuk $0<h\leq1/n$, berlaku $0\leq\mu(E_h)\leq\mu(E_{1/n})$. Jadi, $\mu(E_h)\to0$ ketika $h\downarrow0$.
+
+    \item Dari \eqref{eq:3.40},
+          \begin{equation*}
+            \left|\frac1h\int_{E_h}(|u+hv|-|u|)\,dx\right|
+            \leq V\mu(E_h)\longrightarrow0.
+          \end{equation*}
+          Sementara itu,
+          \begin{align*}
+            \left|\int_{\Omega_+}v\sgn(u)\,dx
+                  -\int_{\Omega_h}v\sgn(u)\,dx\right|
+             &=\left|\int_{E_h}v\sgn(u)\,dx\right|\\
+             &\leq V\mu(E_h)\longrightarrow0.
+          \end{align*}
+          Ambil limit pada \eqref{eq:3.38} dan \eqref{eq:3.39}. Suku pada $\Omega_0$ tidak bergantung pada $h$, sehingga diperoleh \eqref{eq:3.37}. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Lema 3.66}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  Untuk $1<p<\infty$, gunakan
+  \begin{equation*}
+    \varphi(u):=\|u\|_p=\left(\int_\Omega|u(x)|^p\,dx\right)^{1/p},
+    \qquad \varphi^p(u):=(\varphi(u))^p.
+  \end{equation*}
+  \setcounter{lema}{65}
+  \begin{lema}\label{lem:3.66}
+    Jika $\Omega\subset\R^d$ kompak, $1<p<\infty$, dan $u,v\in\mathcal{C}(\Omega)$, maka
+    \begin{equation}\label{eq:3.41}
+      (\varphi^p)'_+(u,v)
+      =p\int_\Omega|u(x)|^{p-1}v(x)\sgn(u(x))\,dx.
+    \end{equation}
+  \end{lema}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item Dengan $\Omega_0=\{u=0\}$ dan $\Omega_+=\Omega\setminus\Omega_0$, untuk $h>0$ berlaku
+          \begin{align}
+            \frac{\varphi^p(u+hv)-\varphi^p(u)}h
+             &=\frac1h\int_\Omega\bigl(|u+hv|^p-|u|^p\bigr)\,dx\nonumber\\
+             &=\frac1h\int_{\Omega_+}\bigl(|u+hv|^p-|u|^p\bigr)\,dx
+               +h^{p-1}\int_{\Omega_0}|v|^p\,dx.\label{eq:3.42}
+          \end{align}
+          Karena $p-1>0$ dan integral terakhir berhingga, suku pada $\Omega_0$ menuju nol.
+
+    \item Untuk fungsi skalar $F(t):=|t|^p$, perhitungan pada $t>0$ dan $t<0$ memberikan
+          \begin{equation*}
+            F'(t)=p|t|^{p-1}\sgn(t)\qquad(t\neq0).
+          \end{equation*}
+          Di nol,
+          \begin{equation*}
+            F'(0)=\lim_{t\to0}\frac{|t|^p}{t}
+            =\lim_{t\to0}|t|^{p-1}\sgn(t)=0.
+          \end{equation*}
+          Karena $|F'(t)|=p|t|^{p-1}\to0$ saat $t\to0$, diperoleh $F\in\mathcal{C}^1(\R)$.
+
+    \item Tuliskan $U:=\|u\|_\infty$, $V:=\|v\|_\infty$, dan $M:=U+V+1$. Untuk $0<h\leq1$, semua nilai $u(x)$ dan $u(x)+hv(x)$ berada dalam $[-M,M]$.
+
+          Karena $F'$ kontinu pada interval kompak ini, $F'$ kontinu seragam. Dengan
+          \begin{equation*}
+            \omega(\delta):=sup_{\substack{a,b\in[-M,M]\\|a-b|\leq\delta}}
+                            |F'(a)-F'(b)|,
+          \end{equation*}
+          berlaku $\omega(\delta)\to0$ saat $\delta\downarrow0$.
+
+          Teorema nilai rata-rata memberikan suatu $\xi_h(x)$ di antara $u(x)$ dan $u(x)+hv(x)$ sehingga
+          \begin{equation*}
+            q_{p,h}(x):=\frac{|u(x)+hv(x)|^p-|u(x)|^p}{h}
+            =F'(\xi_h(x))v(x).
+          \end{equation*}
+          Jika $v(x)=0$, kesamaan ini tetap berlaku dengan $\xi_h(x)=u(x)$. Karena $|\xi_h(x)-u(x)|\leq hV$,
+          \begin{align*}
+            q_{p,h}(x)&=p|u(x)|^{p-1}v(x)\sgn(u(x))+r_h(x),\\
+            |r_h(x)|
+             &=|F'(\xi_h(x))-F'(u(x))|\,|v(x)|\\
+             &\leq V\omega(hV)\longrightarrow0.
+          \end{align*}
+          Batas ini tidak bergantung pada $x$, sehingga sisanya menuju nol secara seragam.
+
+    \item Kembali tetapkan $\Omega_h:=\{x\in\Omega_+:h|v(x)|<|u(x)|\}$ dan $E_h:=\Omega_+\setminus\Omega_h$. Integrasikan penguraian sebelumnya pada $\Omega_h$:
+          \begin{equation}\label{eq:3.43}
+            \int_{\Omega_+}q_{p,h}\,dx
+            =p\int_{\Omega_h}|u|^{p-1}v\sgn(u)\,dx+\varepsilon_h+R_h,
+          \end{equation}
+          dengan $\varepsilon_h:=\int_{\Omega_h}r_h\,dx$ dan
+          \begin{equation}\label{eq:3.44}
+            R_h:=\frac1h\int_{E_h}\bigl(|u+hv|^p-|u|^p\bigr)\,dx.
+          \end{equation}
+          Batas seragam pada $r_h$ memberikan
+          \begin{equation*}
+            |\varepsilon_h|\leq\mu(\Omega)V\omega(hV)\longrightarrow0.
+          \end{equation*}
+
+    \item Dari rumus nilai rata-rata pada butir ketiga,
+          \begin{equation*}
+            |q_{p,h}(x)|\leq pM^{p-1}V.
+          \end{equation*}
+          Maka suku pada $E_h$ memenuhi
+          \begin{equation}\label{eq:3.45}
+            |R_h|\leq\int_{E_h}|q_{p,h}(x)|\,dx
+            \leq pM^{p-1}V\mu(E_h)\longrightarrow0.
+          \end{equation}
+          Di sini $\mu(E_h)\to0$ telah dibuktikan pada \myref{thm:3.65}. Untuk suku utama,
+          \begin{align*}
+            \left|p\int_{\Omega_+}|u|^{p-1}v\sgn(u)\,dx
+                  -p\int_{\Omega_h}|u|^{p-1}v\sgn(u)\,dx\right|
+             &\leq pU^{p-1}V\mu(E_h)\longrightarrow0.
+          \end{align*}
+          Dengan mengambil limit pada \eqref{eq:3.42}--\eqref{eq:3.45}, diperoleh
+          \begin{equation*}
+            (\varphi^p)'_+(u,v)=p\int_{\Omega_+}|u|^{p-1}v\sgn(u)\,dx.
+          \end{equation*}
+          Integrannya nol pada $\Omega_0$, sehingga integral dapat ditulis atas seluruh $\Omega$. Ini membuktikan \eqref{eq:3.41}. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Teorema 3.67}
+
+\begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
+  \setcounter{teorema}{66}
+  \begin{teorema}\label{thm:3.67}
+    Misalkan $\Omega\subset\R^d$ kompak, $1<p<\infty$, dan $u,v\in\mathcal{C}(\Omega)$ dengan $\|u\|_p>0$. Maka
+    \begin{equation*}
+      \|\cdot\|'_{p,+}(u,v)
+      =\frac{1}{\|u\|_p^{p-1}}
+       \int_\Omega|u(x)|^{p-1}v(x)\sgn(u(x))\,dx.
+    \end{equation*}
+  \end{teorema}
+  \textit{Bukti.}
+  \begin{enumerate}
+    \item Tetapkan $\varphi(w):=\|w\|_p$. Ketaksamaan Minkowski memberikan, untuk $\lambda\in[0,1]$,
+          \begin{equation*}
+            \varphi(\lambda a+(1-\lambda)b)
+            \leq\lambda\varphi(a)+(1-\lambda)\varphi(b).
+          \end{equation*}
+          Jadi, $\varphi$ konveks dan $\varphi'_+(u,v)$ ada menurut \myref{thm:3.50}. Selain itu,
+          \begin{equation*}
+            |\varphi(a)-\varphi(b)|
+            \leq\|a-b\|_p
+            \leq\mu(\Omega)^{1/p}\|a-b\|_\infty,
+          \end{equation*}
+          sehingga $\varphi$ kontinu pada $\mathcal{C}(\Omega)$ dengan norma maksimum.
+
+    \item Gunakan $F(t)=|t|^p\in\mathcal{C}^1(\R)$ sebagaimana dibuktikan pada \myref{lem:3.66}. Karena $\varphi\geq0$, berlaku $F\circ\varphi=\varphi^p$. Aturan rantai \eqref{eq:3.34} memberikan
+          \begin{equation*}
+            (\varphi^p)'_+(u,v)
+            =p\varphi(u)^{p-1}\varphi'_+(u,v).
+          \end{equation*}
+
+    \item Syarat $\|u\|_p>0$ memungkinkan pembagian dengan $p\varphi(u)^{p-1}$. Dengan \myref{lem:3.66},
+          \begin{align*}
+            \varphi'_+(u,v)
+             &=\frac{(\varphi^p)'_+(u,v)}{p\varphi(u)^{p-1}}\\
+             &=\frac{p\displaystyle\int_\Omega|u|^{p-1}v\sgn(u)\,dx}
+                     {p\|u\|_p^{p-1}}\\
+             &=\frac1{\|u\|_p^{p-1}}\int_\Omega|u|^{p-1}v\sgn(u)\,dx.
+          \end{align*}
+          Karena $\varphi'_+(u,v)=\|\cdot\|'_{p,+}(u,v)$, teorema terbukti. \qed
+  \end{enumerate}
+  \par\unskip
+\end{frame}
+
+\subsection{Sumber}
+
+\begin{frame}{\insertsection}{\insertsubsection}
+  Armin Iske, \textit{Approximation Theory and Algorithms for Data Analysis}, Springer, 2018.
+
+  Bagian 3.4: \textit{Direct Characterization}, halaman buku 87--99 (halaman PDF 96--108).
+\end{frame}
+
+\end{document}
