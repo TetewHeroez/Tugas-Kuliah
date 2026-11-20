@@ -1,0 +1,2630 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+
+\usepackage[table,svgnames,dvipsnames]{xcolor}
+\usepackage[bahasa]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=2cm,
+    bottom=2cm,
+    left=2.5cm,
+    right=2cm]{geometry}
+\usepackage{caption}
+\usepackage{mathpazo}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{tikz,pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{eso-pic}
+\usepackage{tabularx}
+\usepackage{transparent}
+
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage[version=3]{mhchem}
+\usepackage{derivative}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{etoolbox}
+\usepackage{answers}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage{listings} % tambahan: untuk lampiran kode Python
+\lstdefinestyle{pythonstyle}{language=Python, basicstyle=\ttfamily\small, numbers=left, numberstyle=\tiny, stepnumber=1, numbersep=5pt, showstringspaces=false, tabsize=4, breaklines=true, frame=single, keywordstyle=\color{blue}\bfseries, commentstyle=\color{gray}\itshape, stringstyle=\color{red}}
+
+\definecolor{utama}{HTML}{17476A}
+\definecolor{aksen}{HTML}{C56228}
+\definecolor{muda}{HTML}{EAF3F8}
+\definecolor{lembut}{HTML}{FFF3E8}
+\newcommand{\sen}[1]{\textcolor{aksen}{\textbf{#1}}}
+\hypersetup{colorlinks=true,linkcolor=utama,urlcolor=utama,
+  pdftitle={Analisis Perubahan Lokal dengan DWT Haar},
+  pdfauthor={Laporan Case-Based 2}}
+% ============================================================
+% SECTION FORMAT
+% ============================================================
+\newcommand{\rt}{\sqrt{2}}
+\makeatletter
+\def\@seccntformat#1{%
+    \color{purple}\S\csname the#1\endcsname\space
+}
+\makeatother
+
+% ============================================================
+% COUNTERS FOR HINTS
+% ============================================================
+
+\newcounter{hindex}
+\setcounter{hindex}{0}
+
+\newcounter{hintcounter}
+\setcounter{hintcounter}{0}
+
+\newcommand{\addhint}[1]{%
+    \stepcounter{hintcounter}%
+    \ref{hint:\thehintcounter}%
+    \expandafter\gdef
+    \csname hintlist\thehintcounter\endcsname{#1}%
+}
+
+\newcommand{\gethint}[1]{%
+    \item \csname hintlist#1\endcsname
+    \label{hint:#1}%
+}
+
+\newenvironment{hint}
+{\footnotesize\normalfont\textbf{Petunjuk}:}
+{\hspace{-0.5ex}}
+
+% ============================================================
+% MISCELLANEOUS COMMANDS
+% ============================================================
+
+\providecommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\providecommand{\ceiling}[1]{\left\lceil #1\right\rceil}
+\providecommand{\ol}{\overline}
+\providecommand{\abs}[1]{\left\lvert #1\right\rvert}
+\providecommand{\sfracpart}[1]{\{#1\}}
+
+% ============================================================
+% OPERATORS
+% ============================================================
+
+\providecommand{\cis}{\operatorname{cis}}
+\providecommand{\lcm}{\operatorname{lcm}}
+\providecommand{\ord}{\operatorname{ord}}
+
+% ============================================================
+% INEQUALITIES
+% ============================================================
+
+\newcommand{\sym}[1]{\displaystyle{\sum_{\mathrm{sym}} #1}}
+\newcommand{\cyc}[1]{\displaystyle{\sum_{\mathrm{cyc}} #1}}
+\newcommand{\cycprod}{\prod_{\mathrm{cyc}}}
+\newcommand{\symprod}{\prod_{\mathrm{sym}}}
+
+% ============================================================
+% MATH SYMBOLS
+% ============================================================
+
+\providecommand{\ZZ}{\mathbb{Z}}
+\providecommand{\NN}{\mathbb{N}}
+\providecommand{\QQ}{\mathbb{Q}}
+\providecommand{\RR}{\mathbb{R}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\dg}{^{\circ}}
+\providecommand{\dang}{\measuredangle}
+\providecommand{\then}{\Longrightarrow}
+
+\providecommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\providecommand{\fracpart}[1]{\left\{ #1 \right\}}
+
+% ============================================================
+% ADDITIONAL ENVIRONMENTS
+% ============================================================
+
+\newenvironment{soln}
+{\begin{proof}[Solusi.]}
+{\end{proof}}
+
+\newlist{walk}{enumerate}{3}
+\setlist[walk]{label=\bfseries (\alph*)}
+
+\newenvironment{walkthrough}
+{\noindent\textbf{\color{green!40!black}Alur.}}
+{}
+
+% ============================================================
+% THEOREM BOX STYLES
+% ============================================================
+
+\mdfdefinestyle{mdbluebox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=teal,
+    backgroundcolor=TealBlue!5
+}
+
+\mdfdefinestyle{mdredbox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=RawSienna,
+    backgroundcolor=Salmon!5
+}
+
+\mdfdefinestyle{mdgreenbox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=ForestGreen,
+    backgroundcolor=ForestGreen!5
+}
+
+\mdfdefinestyle{mdblackbox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=3pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=black,
+    backgroundcolor=RedViolet!5!gray!5
+}
+
+% ============================================================
+% THEOREM STYLES
+% ============================================================
+
+\newtheoremstyle{bluehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\sffamily\bfseries\color{MidnightBlue}}
+{\\[3pt]}{0pt}{}
+
+\newtheoremstyle{redhead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\color{RawSienna}}
+{\\[3pt]}{0pt}{}
+
+\newtheoremstyle{greenhead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\sffamily\color{ForestGreen!70!black}}
+{ --- }{0pt}{}
+
+\newtheoremstyle{blackhead}
+{8pt}{0pt}
+{\normalfont\small}{0pt}
+{\bfseries}
+{.}{0.5em}{}
+
+\newtheoremstyle{basehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries}
+{.}{0.5em}{}
+
+% ============================================================
+% NUMBERED THEOREM ENVIRONMENTS
+% ============================================================
+
+\theoremstyle{bluehead}
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Akibat}
+
+\theoremstyle{redhead}
+\newtheorem{definition}[theorem]{Definisi}
+\newtheorem{example}[theorem]{Contoh}
+
+\theoremstyle{greenhead}
+\newtheorem{algorithm}[theorem]{Algoritma}
+\newtheorem{claim}[theorem]{Klaim}
+
+\theoremstyle{blackhead}
+\newtheorem{remark}[theorem]{Catatan}
+
+\theoremstyle{basehead}
+\newtheorem{answer}[theorem]{Jawaban}
+\newtheorem{problem}[theorem]{Soal}
+
+% ============================================================
+% UNNUMBERED THEOREM ENVIRONMENTS
+% ============================================================
+
+\theoremstyle{bluehead}
+\newtheorem*{theorem*}{Teorema}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{corollary*}{Akibat}
+
+\theoremstyle{redhead}
+\newtheorem*{definition*}{Definisi}
+\newtheorem*{example*}{Contoh}
+
+\theoremstyle{greenhead}
+\newtheorem*{algorithm*}{Algoritma}
+\newtheorem*{claim*}{Klaim}
+\newtheorem*{intuisi}{Intuisi}
+
+\theoremstyle{blackhead}
+\newtheorem*{remark*}{Catatan}
+\newtheorem*{waspada}{Hati-hati}
+
+\theoremstyle{basehead}
+\newtheorem*{answer*}{Jawaban}
+\newtheorem*{problem*}{Soal}
+
+% ============================================================
+% APPLY BOXES TO THEOREM ENVIRONMENTS
+% ============================================================
+
+\surroundwithmdframed[style=mdbluebox]{theorem}
+\surroundwithmdframed[style=mdbluebox]{lemma}
+\surroundwithmdframed[style=mdbluebox]{corollary}
+
+\surroundwithmdframed[style=mdredbox]{definition}
+\surroundwithmdframed[style=mdredbox]{example}
+
+\surroundwithmdframed[style=mdgreenbox]{algorithm}
+\surroundwithmdframed[style=mdgreenbox]{claim}
+\surroundwithmdframed[style=mdgreenbox]{intuisi}
+
+\surroundwithmdframed[style=mdblackbox]{remark}
+\surroundwithmdframed[style=mdblackbox]{waspada}
+
+% ============================================================
+% ANSWER SWITCH
+% ============================================================
+
+\newif\ifkunci
+\kuncitrue
+
+% ============================================================
+% TIKZ STYLES
+% ============================================================
+
+\tikzset{
+    dot/.style={
+        circle,
+        fill,
+        inner sep=1.5pt
+    }
+}
+
+% ============================================================
+% CODE LISTING STYLE (tambahan)
+% ============================================================
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{MidnightBlue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{ForestGreen},
+    backgroundcolor=\color{gray!8},
+    frame=single,
+    rulecolor=\color{gray!40},
+    breaklines=true,
+    showstringspaces=false,
+    xleftmargin=2pt,
+    xrightmargin=2pt
+}
+
+% ============================================================
+% TITLE AND AUTHOR
+% ============================================================
+
+\title{
+    \LARGE\textbf{
+        Analisis Perubahan Lokal pada Data
+        Menggunakan Transformasi Wavelet Diskret Haar
+    }\\
+    \small{Tugas \textit{Case-Based} 2}
+}
+
+\author{Teosofi Hidayah Agung (6002261009)\\
+Junika Irdia Indi Astudin (6002261013)}
+\date{}
+
+% ============================================================
+% HEADER AND FOOTER
+% ============================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\headheight}{14.5pt}
+
+\fancyhead[L]{\footnotesize
+    \textcolor{gray}{Analisis Fourier Wavelet}}
+\fancyhead[R]{}
+\fancyfoot[R]{
+    \footnotesize
+    \textcolor{gray}{
+    Case-Based 2 AFW
+    }
+}
+\fancyfoot[C]{\footnotesize\thepage}
+
+% ============================================================
+% PARAGRAPH SETTINGS
+% ============================================================
+
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{4pt}
+\emergencystretch=2em
+
+% ============================================================
+% REPEATED TEXT WATERMARK
+% ============================================================
+
+% ============================================================
+% SHORTCUTS UNTUK LAPORAN INI
+% ============================================================
+
+\newcommand{\sq}{\sqrt{2}}
+\renewcommand{\arraystretch}{1.25}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+
+\begin{document}
+\maketitle
+\vspace{4pt}
+\begin{abstract}
+\noindent
+Laporan ini membandingkan dua barisan dengan 16 pengamatan menggunakan transformasi
+wavelet diskret (DWT) Haar tiga level. Data B mengalami kenaikan sebesar enam satuan
+pada pengamatan ke-11 dan ke-12, sedangkan pengamatan lainnya sama dengan Data A.
+Perhitungan menunjukkan bahwa seluruh koefisien detail $d_3$ tetap identik karena
+kenaikan yang sama dalam satu pasangan tidak mengubah selisihnya. Perbedaan detail
+baru muncul pada $d_2$, yaitu $\Delta d_{2,2}=-6$, lalu pada $d_1$, yaitu
+$\Delta d_{1,1}=3\sqrt2$. Hasil ini memperlihatkan bahwa respons koefisien Haar
+bergantung pada skala dan posisi perubahan terhadap pembagian blok. Rekonstruksi
+memulihkan kedua barisan awal dan memenuhi kekekalan energi.
+\end{abstract}
+\noindent\textbf{Kata kunci:} wavelet Haar, DWT, analisis multiresolusi,
+koefisien detail, perubahan lokal.
+
+% ============================================================
+\section{Pendahuluan}
+% ============================================================
+Data pengamatan dapat memperlihatkan fluktuasi yang relatif biasa, tetapi pada
+beberapa posisi dapat terjadi perubahan lokal yang lebih menonjol. Perubahan
+semacam ini perlu dikaji berdasarkan besar perubahan, letaknya, dan skala
+pengamatan yang digunakan. Informasi yang jelas pada suatu skala belum tentu
+langsung terlihat pada skala lain.
+
+Transformasi wavelet diskret Haar menguraikan data menjadi koefisien aproksimasi
+dan detail. Aproksimasi menyatakan informasi gabungan pada suatu kelompok,
+sedangkan detail membandingkan dua bagian kelompok tersebut. Dengan
+menerapkan penguraian secara bertingkat, perbedaan antardata dapat ditelusuri
+berdasarkan posisi dan ukuran blok pengamatan.
+
+Laporan ini bertujuan (1) membandingkan pola Data A dan B, (2) menghitung DWT
+Haar tiga level secara sistematis, (3) menjelaskan kapan dan mengapa perbedaan
+koefisien detail muncul, serta (4) membuktikan bahwa seluruh koefisien dapat
+digunakan untuk merekonstruksi data awal.
+
+% ============================================================
+
+\section{Landasan Teori}
+Analisis perubahan lokal pada data menggunakan DWT Haar
+didasarkan pada konsep analisis multiresolusi,
+ruang aproksimasi dan ruang detail, serta
+transformasi ortonormal. Bagian ini membahas
+fungsi Haar, representasi sinyal diskret,
+proses dekomposisi dan rekonstruksi, serta
+hubungan tingkat resolusi dengan ukuran blok
+pengamatan dan perubahan koefisien detail.
+% ============================================================
+\subsection{Representasi Multiskala dan Fungsi Haar}
+\label{subsec:multiskala-haar}
+
+Analisis multiresolusi merupakan representasi
+sinyal melalui keluarga ruang aproksimasi yang
+bersarang. Pada sistem Haar, representasi tersebut
+dibangun menggunakan fungsi skala $\phi$ dan
+fungsi wavelet $\psi$ yang didefinisikan oleh
+\begin{equation}\label{eq:haar-functions}
+\phi(t)=
+\begin{cases}
+1, & 0\leq t<1,\\
+0, & \text{lainnya},
+\end{cases}
+\qquad
+\psi(t)=
+\begin{cases}
+1, & 0\leq t<\frac12,\\
+-1, & \frac12\leq t<1,\\
+0, & \text{lainnya}.
+\end{cases}
+\end{equation}
+
+Kedua fungsi tersebut merupakan elemen
+$L^2(\mathbb R)$ dan memenuhi
+\[
+\|\phi\|_{L^2}=\|\psi\|_{L^2}=1,
+\qquad
+\langle\phi,\psi\rangle=0.
+\]
+Selain itu,
+\[
+\int_{\mathbb R}\psi(t)\,dt=0.
+\]
+
+Untuk $j,k\in\mathbb Z$, keluarga fungsi Haar
+dibentuk melalui dilatasi dan translasi,
+\begin{equation}\label{eq:haar-dilatasi}
+\phi_{j,k}(t)=2^{j/2}\phi(2^jt-k),
+\qquad
+\psi_{j,k}(t)=2^{j/2}\psi(2^jt-k).
+\end{equation}
+
+Indeks $j$ menyatakan tingkat resolusi,
+sedangkan $k$ menyatakan posisi. Kedua fungsi
+bernilai nol di luar interval diadik
+\[
+I_{j,k}=
+\left[
+\frac{k}{2^j},
+\frac{k+1}{2^j}
+\right].
+\]
+Peningkatan $j$ memperkecil panjang interval
+tersebut sebesar faktor dua.
+
+Keluarga $\{\phi_{j,k}\}_{k\in\mathbb Z}$
+membentuk basis ortonormal ruang aproksimasi
+pada resolusi $j$, sedangkan
+$\{\psi_{j,k}\}_{k\in\mathbb Z}$ membentuk
+basis ortonormal ruang detail yang
+bersesuaian (Kuliah 7, Subbab 7.2--7.3).
+
+Pada $L^2(\mathbb R)$, kedua ruang tersebut
+berdimensi tak hingga karena indeks translasi
+$k$ mencakup seluruh bilangan bulat.
+Untuk membangun representasi berdimensi hingga,
+konstruksi Haar dibatasi pada interval $[0,1]$.
+
+Untuk $j\geq0$, interval tersebut terbagi
+menjadi $2^j$ subinterval diadik
+\[
+I_{j,k}=
+\left[
+\frac{k}{2^j},
+\frac{k+1}{2^j}
+\right),
+\qquad k=0,\ldots,2^j-1.
+\]
+
+Sebagai contoh, untuk $j=2$ diperoleh
+\[
+\left[0,\frac14\right),\quad
+\left[\frac14,\frac12\right),\quad
+\left[\frac12,\frac34\right),\quad
+\left[\frac34,1\right).
+\]
+
+Dengan pembatasan tersebut, didefinisikan
+ruang aproksimasi dan ruang detail
+\begin{equation}\label{eq:ruang-haar-finite}
+\begin{aligned}
+V_j^{[0,1]}
+&=\operatorname{span}
+\{\phi_{j,k}:0\leq k<2^j\},\\
+W_j^{[0,1]}
+&=\operatorname{span}
+\{\psi_{j,k}:0\leq k<2^j\}.
+\end{aligned}
+\end{equation}
+
+Karena masing-masing keluarga merupakan
+himpunan ortonormal yang terdiri atas
+$2^j$ fungsi, diperoleh
+\begin{equation}\label{eq:dimensi-haar}
+\boxed{
+\dim V_j^{[0,1]}
+=\dim W_j^{[0,1]}=2^j.
+}
+\end{equation}
+
+Kedua ruang memenuhi dekomposisi ortogonal
+\begin{equation}\label{eq:amr-finite}
+\boxed{
+V_{j+1}^{[0,1]}
+=V_j^{[0,1]}\oplus W_j^{[0,1]}.
+}
+\end{equation}
+
+Pemilihan interval $[0,1]$ menentukan
+domain fungsi Haar, bukan membatasi nilai
+koefisien maupun nilai sinyal diskret.
+
+
+% ============================================================
+\subsection{Ruang Aproksimasi dan Ruang Detail}
+\label{subsec:ruang}
+
+Misalkan $H$ merupakan ruang Hilbert dan
+$M\subseteq H$ suatu subruang tertutup.
+Proyeksi ortogonal $P_M:H\to M$ memenuhi
+\[
+P_Mf=
+\underset{u\in M}{\operatorname{arg\,min}}
+\|f-u\|,
+\qquad
+f-P_Mf\in M^\perp.
+\]
+
+Pada konstruksi Haar di interval $[0,1]$,
+ruang aproksimasi $V_j^{[0,1]}$ dan
+ruang detail $W_j^{[0,1]}$ telah
+didefinisikan pada
+Persamaan~\eqref{eq:ruang-haar-finite}.
+
+Berdasarkan dekomposisi ortogonal pada
+Persamaan~\eqref{eq:amr-finite}, berlaku
+\[
+V_j^{[0,1]}\subset V_{j+1}^{[0,1]},
+\qquad
+W_j^{[0,1]}
+=V_{j+1}^{[0,1]}
+\cap (V_j^{[0,1]})^\perp.
+\]
+
+Untuk $f\in L^2([0,1])$, komponen
+aproksimasi dan detail didefinisikan oleh
+\[
+a_j=P_{V_j^{[0,1]}}f,
+\qquad
+q_j=P_{W_j^{[0,1]}}f.
+\]
+
+Karena
+Persamaan~\eqref{eq:amr-finite}
+merupakan jumlah langsung ortogonal,
+diperoleh
+\begin{equation}\label{eq:rekonstruksi-ruang}
+\boxed{
+a_{j+1}=a_j+q_j.
+}
+\end{equation}
+
+Dengan menggunakan basis ortonormal
+masing-masing ruang, diperoleh
+\[
+a_j=\sum_{k=0}^{2^j-1}
+c_{j,k}\phi_{j,k},
+\qquad
+q_j=\sum_{k=0}^{2^j-1}
+d_{j,k}\psi_{j,k},
+\]
+dengan koefisien
+\begin{equation}\label{eq:koefisien-haar}
+\boxed{
+\begin{aligned}
+c_{j,k}
+&=\langle f,\phi_{j,k}\rangle_{L^2},\\
+d_{j,k}
+&=\langle f,\psi_{j,k}\rangle_{L^2}.
+\end{aligned}
+}
+\end{equation}
+
+Koefisien $c_{j,k}$ merupakan koordinat
+proyeksi $f$ pada ruang aproksimasi,
+sedangkan $d_{j,k}$ merupakan koordinat
+proyeksi pada ruang detail.
+
+Dengan menerapkan
+Persamaan~\eqref{eq:amr-finite}
+secara berulang, untuk $0\leq r<J$
+diperoleh
+\begin{equation}\label{eq:dekomposisi-VJ}
+\boxed{
+V_J^{[0,1]}
+=
+V_r^{[0,1]}
+\oplus
+\bigoplus_{j=r}^{J-1}
+W_j^{[0,1]}.
+}
+\end{equation}
+
+Dekomposisi tersebut menjadi dasar
+representasi sinyal melalui koefisien
+aproksimasi dan detail pada beberapa
+tingkat resolusi
+(Kuliah 8, Subbab 8.4--8.5).
+
+
+% ============================================================
+\subsection{Representasi Diskret dan Transformasi
+Wavelet Haar}
+\label{subsec:dwt-haar}
+
+Keluarga fungsi Haar
+\[
+\mathcal H=
+\{\phi_{0,0}\}
+\cup
+\{\psi_{j,k}:j\geq0,\ 0\leq k<2^j\}
+\]
+merupakan basis ortonormal lengkap bagi
+$L^2([0,1])$. Berdasarkan identitas
+Parseval, untuk setiap $f\in L^2([0,1])$
+berlaku
+\begin{equation}\label{eq:parseval-haar}
+\|f\|_{L^2}^2
+=
+|\langle f,\phi_{0,0}\rangle|^2
++
+\sum_{j=0}^{\infty}
+\sum_{k=0}^{2^j-1}
+|\langle f,\psi_{j,k}\rangle|^2.
+\end{equation}
+
+Karena $\mathcal H$ lengkap, pemetaan
+koefisien Haar merupakan isomorfisme
+isometrik
+$
+L^2([0,1])\cong\ell^2.
+$
+
+Untuk memperoleh transformasi diskret
+berhingga, misalkan $N=2^J$.
+Berdasarkan dimensi pada
+Persamaan~\eqref{eq:dimensi-haar},
+ruang $V_J^{[0,1]}$ memiliki dimensi
+$N$.
+
+Definisikan pemetaan
+\begin{equation}\label{eq:identifikasi-diskret}
+\begin{aligned}
+U:\mathbb R^N
+&\longrightarrow V_J^{[0,1]},\quad
+U(x)
+=\sum_{k=0}^{N-1}
+x_{k+1}\phi_{J,k}.
+\end{aligned}
+\end{equation}
+
+Karena $\{\phi_{J,k}\}_{k=0}^{N-1}$
+merupakan basis ortonormal, untuk setiap
+$x,y\in\mathbb R^N$ diperoleh
+\[
+\begin{aligned}
+\langle U(x),U(y)\rangle_{L^2}
+&=\sum_{k=0}^{N-1}x_{k+1}y_{k+1}\\
+&=\langle x,y\rangle_{\mathbb R^N}.
+\end{aligned}
+\]
+
+Selain mempertahankan hasil kali dalam,
+$U$ juga bijektif. Dengan demikian,
+\begin{equation}\label{eq:isomorfisme-diskret}
+\boxed{
+\mathbb R^N\cong V_J^{[0,1]}
+}
+\end{equation}
+merupakan isomorfisme isometrik.
+
+Melalui pemetaan $U$, ruang aproksimasi
+diskret dapat didefinisikan sebagai
+\[
+V_j^{(N)}=
+\left\{
+x\in\mathbb R^N:
+x\text{ konstan pada setiap blok }
+2^{J-j}\text{ komponen}
+\right\},
+\]
+untuk $0\leq j\leq J$.
+
+Sementara itu, untuk $0\leq j<J$,
+ruang detail diskret didefinisikan oleh
+\[
+W_j^{(N)}
+=
+V_{j+1}^{(N)}
+\cap (V_j^{(N)})^\perp.
+\]
+
+Kedua konstruksi tersebut memenuhi
+\[
+\boxed{
+\begin{aligned}
+U(V_j^{(N)})&=V_j^{[0,1]},\\
+U(W_j^{(N)})&=W_j^{[0,1]},
+\end{aligned}
+}
+\]
+dengan hubungan kedua berlaku untuk
+$0\leq j<J$.
+
+Karena $U$ merupakan isomorfisme,
+Persamaan~\eqref{eq:dimensi-haar}
+memberikan
+\[
+\dim V_j^{(N)}=2^j,
+\qquad
+\dim W_j^{(N)}=2^j.
+\]
+
+Selanjutnya, misalkan $f=U(x)$.
+Koefisien aproksimasi dan detail
+diberikan oleh
+Persamaan~\eqref{eq:koefisien-haar}.
+
+Dari definisi fungsi Haar pada
+Persamaan~\eqref{eq:haar-functions}
+dan~\eqref{eq:haar-dilatasi}, diperoleh
+identitas
+\[
+\begin{aligned}
+\phi_{j,k}
+&=\frac{
+\phi_{j+1,2k}+\phi_{j+1,2k+1}
+}{\sqrt2},\\
+\psi_{j,k}
+&=\frac{
+\phi_{j+1,2k}-\phi_{j+1,2k+1}
+}{\sqrt2}.
+\end{aligned}
+\]
+
+Dengan mengambil hasil kali dalam
+terhadap $f$ dan menggunakan
+linearitas, diperoleh
+\begin{equation}\label{eq:dwt-haar}
+\boxed{
+\begin{aligned}
+c_{j,k}
+&=\frac{
+c_{j+1,2k}+c_{j+1,2k+1}
+}{\sqrt2},\\
+d_{j,k}
+&=\frac{
+c_{j+1,2k}-c_{j+1,2k+1}
+}{\sqrt2}.
+\end{aligned}
+}
+\end{equation}
+Hubungan ini berlaku untuk
+$j=0,\ldots,J-1$ dan
+$k=0,\ldots,2^j-1$.
+
+Berdasarkan
+Persamaan~\eqref{eq:identifikasi-diskret},
+koefisien pada resolusi awal memenuhi
+\[
+c_{J,k}
+=\langle U(x),\phi_{J,k}\rangle_{L^2}
+=x_{k+1}.
+\]
+
+Transformasi Wavelet Diskret Haar
+(\textit{Discrete Wavelet Transform},
+DWT Haar) merupakan pemetaan yang
+menyusun koefisien aproksimasi dan detail
+melalui penerapan berulang
+Persamaan~\eqref{eq:dwt-haar}.
+
+Untuk dekomposisi hingga resolusi $r$,
+dengan $0\leq r<J$, didefinisikan
+\begin{equation}\label{eq:representasi-dwt}
+\boxed{
+T_r(x)=
+(c_r,d_r,d_{r+1},\ldots,d_{J-1}),
+}
+\end{equation}
+dengan
+\[
+c_j=(c_{j,k})_{k=0}^{2^j-1},
+\qquad
+d_j=(d_{j,k})_{k=0}^{2^j-1}.
+\]
+
+Berdasarkan
+Persamaan~\eqref{eq:dekomposisi-VJ},
+representasi tersebut memuat seluruh
+koefisien terhadap basis ortonormal
+$V_J^{[0,1]}$. Jumlah koefisiennya adalah
+\[
+2^r+\sum_{j=r}^{J-1}2^j
+=2^J=N.
+\]
+
+Dengan demikian,
+$T_r:\mathbb R^N\to\mathbb R^N$
+merupakan transformasi linear ortogonal,
+sehingga bersifat invertibel.
+
+Secara khusus, vektor basis detail Haar
+diskret didefinisikan oleh
+\[
+w_{j,k}=U^{-1}(\psi_{j,k})
+\in\mathbb R^N,
+\qquad 0\leq j<J.
+\]
+Karena $U$ mempertahankan hasil kali
+dalam, diperoleh
+\begin{equation}\label{eq:koefisien-detail-diskret}
+\boxed{
+d_{j,k}(x)
+=\langle x,w_{j,k}\rangle_{\mathbb R^N}.
+}
+\end{equation}
+
+Sebagai contoh, untuk sinyal sepanjang
+$N=8$ diperoleh $J=3$. Jika dekomposisi
+dilakukan hingga resolusi $r=1$, maka
+berdasarkan
+Persamaan~\eqref{eq:dekomposisi-VJ},
+\[
+V_3^{[0,1]}
+=
+V_1^{[0,1]}
+\oplus W_1^{[0,1]}
+\oplus W_2^{[0,1]}.
+\]
+
+Dengan demikian, hasil transformasi adalah
+\[
+\boxed{
+T_1(x)=(c_1,d_1,d_2),
+}
+\]
+dengan
+\[
+c_1,d_1\in\mathbb R^2,
+\qquad
+d_2\in\mathbb R^4.
+\]
+Jumlah komponen memenuhi
+\[
+2+2+4=8=N.
+\]
+
+
+% ============================================================
+\subsection{Dekomposisi, Rekonstruksi, dan Energi}
+\label{subsec:rekonstruksi-energi}
+
+Transformasi wavelet diskret Haar menggunakan
+filter lolos-rendah dan lolos-tinggi dengan
+koefisien
+\[
+h_0=h_1=\frac1{\sqrt2},
+\qquad
+g_0=\frac1{\sqrt2},
+\qquad
+g_1=-\frac1{\sqrt2}.
+\]
+
+Untuk setiap pasangan koefisien pada
+resolusi $j+1$, dekomposisi Haar
+ortonormal yang telah diturunkan pada
+Persamaan~\eqref{eq:dwt-haar} diberikan oleh
+\begin{equation}\label{eq:dekomposisi}
+\boxed{
+\begin{aligned}
+c_{j,k}
+&=\frac{
+c_{j+1,2k}+c_{j+1,2k+1}
+}{\sqrt2},\\
+d_{j,k}
+&=\frac{
+c_{j+1,2k}-c_{j+1,2k+1}
+}{\sqrt2}.
+\end{aligned}
+}
+\end{equation}
+
+Transformasi satu pasangan dapat dinyatakan
+dalam bentuk matriks
+\[
+\begin{pmatrix}
+c_{j,k}\\d_{j,k}
+\end{pmatrix}
+=
+\underbrace{\frac1{\sqrt2}
+\begin{pmatrix}
+1&1\\
+1&-1
+\end{pmatrix}}_{H_2}
+\begin{pmatrix}
+c_{j+1,2k}\\c_{j+1,2k+1}
+\end{pmatrix},
+\]
+Karena
+$
+H_2^\mathsf{T}H_2=I_2,
+$
+matriks $H_2$ bersifat ortogonal
+dan memenuhi
+\[
+H_2^{-1}=H_2^\mathsf{T}=H_2.
+\]
+
+Dengan demikian, rumus rekonstruksi
+diperoleh sebagai
+\begin{equation}\label{eq:inverse}
+\boxed{
+\begin{aligned}
+c_{j+1,2k}
+&=\frac{c_{j,k}+d_{j,k}}{\sqrt2},\\
+c_{j+1,2k+1}
+&=\frac{c_{j,k}-d_{j,k}}{\sqrt2}.
+\end{aligned}
+}
+\end{equation}
+
+
+\subsubsection{Transformasi Invers Haar}
+
+Pada dekomposisi bertingkat, rekonstruksi
+dilakukan dari resolusi paling kasar menuju
+resolusi yang lebih halus. Berdasarkan
+Persamaan~\eqref{eq:inverse}, proses tersebut
+mengikuti urutan
+\[
+(c_j,d_j)\longrightarrow c_{j+1},
+\]
+hingga diperoleh kembali seluruh koefisien
+pada resolusi awal.
+
+Untuk memperlihatkan representasi matriksnya,
+misalkan
+\[
+x=
+\begin{pmatrix}
+x_1&x_2&x_3&x_4
+\end{pmatrix}^{\mathsf T}
+\in\mathbb R^4.
+\]
+
+Transformasi Haar dua tingkat menghasilkan
+koefisien
+\[
+y=
+\begin{pmatrix}
+c_{0,0}&
+d_{0,0}&
+d_{1,0}&
+d_{1,1}
+\end{pmatrix}^{\mathsf T}
+=H_4x,
+\]
+dengan matriks Haar ortonormal
+\begin{equation}\label{eq:haar-matrix4}
+\boxed{
+H_4=
+\begin{pmatrix}
+\frac12&\frac12&\frac12&\frac12\\[2pt]
+\frac12&\frac12&-\frac12&-\frac12\\[2pt]
+\frac1{\sqrt2}&-\frac1{\sqrt2}&0&0\\[2pt]
+0&0&\frac1{\sqrt2}&-\frac1{\sqrt2}
+\end{pmatrix}.
+}
+\end{equation}
+
+Baris pertama matriks $H_4$ merupakan
+basis aproksimasi pada resolusi paling
+kasar, sedangkan tiga baris berikutnya
+merupakan basis detail pada dua tingkat
+resolusi.
+
+Karena baris-baris $H_4$ membentuk
+basis ortonormal $\mathbb R^4$, diperoleh
+\[
+H_4^{\mathsf T}H_4=I_4.
+\]
+
+Akibatnya,
+\[
+H_4^{-1}=H_4^{\mathsf T},
+\]
+sehingga transformasi invers Haar adalah
+\begin{equation}\label{eq:inverse-matrix4}
+\boxed{
+x=H_4^{\mathsf T}y.
+}
+\end{equation}
+
+Secara eksplisit,
+\[
+\begin{pmatrix}
+x_1\\x_2\\x_3\\x_4
+\end{pmatrix}
+=
+\begin{pmatrix}
+\frac12&\frac12&\frac1{\sqrt2}&0\\[2pt]
+\frac12&\frac12&-\frac1{\sqrt2}&0\\[2pt]
+\frac12&-\frac12&0&\frac1{\sqrt2}\\[2pt]
+\frac12&-\frac12&0&-\frac1{\sqrt2}
+\end{pmatrix}
+\begin{pmatrix}
+c_{0,0}\\d_{0,0}\\d_{1,0}\\d_{1,1}
+\end{pmatrix}.
+\]
+
+Sebagai ilustrasi, misalkan
+\[
+x=(2,4,6,8)^{\mathsf T}.
+\]
+
+Berdasarkan Persamaan~\eqref{eq:haar-matrix4},
+transformasi maju menghasilkan
+\[
+y=H_4x
+=
+(10,-4,-\sqrt2,-\sqrt2)^{\mathsf T}.
+\]
+
+Rekonstruksi bertahap dimulai dari
+koefisien pada resolusi paling kasar:
+\[
+\begin{aligned}
+c_{1,0}
+&=\frac{10+(-4)}{\sqrt2}
+=3\sqrt2,\quad
+c_{1,1}
+=\frac{10-(-4)}{\sqrt2}
+=7\sqrt2.
+\end{aligned}
+\]
+
+Selanjutnya, dengan menggunakan
+koefisien detail pada resolusi berikutnya,
+diperoleh
+\[
+\begin{aligned}
+x_1&=\frac{3\sqrt2-\sqrt2}{\sqrt2}=2,\quad
+x_2=\frac{3\sqrt2+\sqrt2}{\sqrt2}=4,\\
+x_3&=\frac{7\sqrt2-\sqrt2}{\sqrt2}=6,\quad
+x_4=\frac{7\sqrt2+\sqrt2}{\sqrt2}=8.
+\end{aligned}
+\]
+
+Dengan demikian,
+\[
+\boxed{
+H_4^{\mathsf T}H_4x=x.
+}
+\]
+
+Hasil tersebut menunjukkan bahwa
+rekonstruksi bertahap dan perkalian
+matriks invers memberikan hasil
+yang identik.
+
+
+\subsubsection{Kekekalan Energi}
+
+Ortogonalitas transformasi Haar menjamin
+kekekalan norma Euclidean. Untuk setiap
+$a,b\in\mathbb R$ berlaku identitas
+\[
+\frac{(a+b)^2}{2}
++\frac{(a-b)^2}{2}
+=a^2+b^2.
+\]
+
+Akibatnya, pada satu tahap dekomposisi,
+\[
+\|c_{j+1}\|_2^2
+=
+\|c_j\|_2^2+\|d_j\|_2^2.
+\]
+
+Secara umum, untuk dekomposisi dari
+resolusi $J$ hingga resolusi $r<J$,
+diperoleh
+\begin{equation}\label{eq:energi-haar}
+\boxed{
+\|c_J\|_2^2
+=
+\|c_r\|_2^2+
+\sum_{j=r}^{J-1}\|d_j\|_2^2.
+}
+\end{equation}
+
+Identitas tersebut merupakan bentuk
+diskret dari identitas Parseval pada
+Persamaan~\eqref{eq:parseval-haar}.
+Ortogonalitas juga menjamin rekonstruksi
+sempurna apabila seluruh koefisien
+dipertahankan
+(Kuliah 9, Subbab 9.4--9.6).
+
+
+% ============================================================
+\subsection{Hubungan Koefisien dengan Ukuran Blok}
+\label{subsec:ukuran-blok}
+
+Misalkan
+\[
+x=(x_1,\ldots,x_N)\in\mathbb R^N,
+\qquad N=2^J,
+\]
+dengan koefisien awal
+\[
+c_{J,k}=x_{k+1},
+\qquad k=0,\ldots,N-1.
+\]
+
+Setelah $m$ tahap dekomposisi Haar,
+setiap koefisien pada resolusi $J-m$
+berkaitan dengan blok diadik berukuran
+$2^m$ pengamatan.
+
+Secara eksplisit, dari penerapan berulang
+Persamaan~\eqref{eq:dekomposisi},
+diperoleh
+\begin{equation}\label{eq:blockformula}
+\begin{aligned}
+c_{J-m,k}
+&=\frac1{2^{m/2}}
+\sum_{i=2^mk+1}^{2^m(k+1)}x_i,\\
+d_{J-m,k}
+&=\frac1{2^{m/2}}
+\left(
+\sum_{i=2^mk+1}^{2^mk+2^{m-1}}x_i
+-
+\sum_{i=2^mk+2^{m-1}+1}^{2^m(k+1)}x_i
+\right),
+\end{aligned}
+\end{equation}
+untuk
+\[
+1\leq m\leq J,
+\qquad
+0\leq k<2^{J-m}.
+\]
+
+Dengan demikian, koefisien aproksimasi
+merupakan jumlah ternormalisasi pada
+suatu blok, sedangkan koefisien detail
+merupakan selisih ternormalisasi antara
+dua separuh blok tersebut.
+
+Untuk memperjelas pembagian blok,
+definisikan himpunan indeks separuh kiri
+dan separuh kanan sebagai
+\[
+\begin{aligned}
+L_{m,k}
+&=\{2^mk+1,\ldots,
+2^mk+2^{m-1}\},\\
+R_{m,k}
+&=\{2^mk+2^{m-1}+1,\ldots,
+2^m(k+1)\}.
+\end{aligned}
+\]
+
+Untuk $m=1,2,3$, ukuran blok berturut-turut
+adalah $2$, $4$, dan $8$, dengan
+masing-masing koefisien detail
+membandingkan kelompok berukuran
+$1$ terhadap $1$, $2$ terhadap $2$,
+dan $4$ terhadap $4$.
+
+Vektor basis detail diskret $w_{j,k}$
+telah didefinisikan pada
+Subbab~\ref{subsec:dwt-haar}.
+Untuk $j=J-m$, bentuk eksplisitnya adalah
+\[
+(w_{J-m,k})_i=
+\begin{cases}
+2^{-m/2}, & i\in L_{m,k},\\
+-2^{-m/2}, & i\in R_{m,k},\\
+0, & \text{lainnya}.
+\end{cases}
+\]
+
+Dengan demikian, rumus detail pada
+Persamaan~\eqref{eq:blockformula}
+bersesuaian dengan
+Persamaan~\eqref{eq:koefisien-detail-diskret},
+yaitu
+\[
+d_{j,k}(x)
+=\langle x,w_{j,k}\rangle.
+\]
+
+Misalkan $x,y\in\mathbb R^N$ merupakan dua
+sinyal diskret. Vektor perubahan didefinisikan
+sebagai
+\[
+\Delta=y-x,
+\]
+dengan support
+\[
+\operatorname{supp}(\Delta)
+=\{i:\Delta_i\neq0\}.
+\]
+
+Perubahan dikatakan lokal apabila support-nya
+terkonsentrasi pada bagian terbatas yang relatif
+kecil terhadap panjang sinyal.
+
+Respons koefisien detail Haar terhadap perubahan
+tersebut didefinisikan sebagai
+\[
+\Delta d_{j,k}
+:=d_{j,k}(y)-d_{j,k}(x).
+\]
+
+Berdasarkan linearitas hasil kali dalam
+dan Persamaan~\eqref{eq:koefisien-detail-diskret},
+diperoleh
+\[
+\begin{aligned}
+\Delta d_{j,k}
+&=\langle y,w_{j,k}\rangle
+-\langle x,w_{j,k}\rangle\\
+&=\langle\Delta,w_{j,k}\rangle.
+\end{aligned}
+\]
+
+Untuk $j=J-m$, hubungan tersebut juga
+dapat dinyatakan berdasarkan pembagian
+blok pada Persamaan~\eqref{eq:blockformula}
+sebagai
+\begin{equation}\label{eq:respons-detail}
+\boxed{
+\Delta d_{J-m,k}
+=
+\frac1{2^{m/2}}
+\left(
+\sum_{i\in L_{m,k}}\Delta_i
+-
+\sum_{i\in R_{m,k}}\Delta_i
+\right).
+}
+\end{equation}
+
+Akibatnya,
+\[
+\boxed{
+\Delta d_{j,k}=0
+\iff
+\Delta\perp w_{j,k}.
+}
+\]
+
+Dengan demikian, respons koefisien detail
+terhadap perubahan lokal ditentukan oleh
+proyeksi vektor perubahan pada basis detail
+yang bersesuaian, sehingga bergantung pada
+skala, posisi, dan pola perubahan.
+
+
+% ============================================================
+\section{Permasalahan}
+\label{sec:permasalahan}
+Dalam suatu proses pengamatan, data yang diperoleh
+dapat memperlihatkan variasi naik-turun yang relatif
+biasa, tetapi pada bagian tertentu dapat terjadi
+perubahan lokal yang lebih menonjol. Transformasi wavelet diskret (DWT) memungkinkan
+data tersebut diuraikan menjadi koefisien
+aproksimasi dan detail pada beberapa level
+resolusi. Melalui koefisien tersebut, karakter
+perubahan data dapat dianalisis berdasarkan
+skala dan posisi pengamatan.
+
+Perhatikan dua barisan data berikut, masing-masing
+terdiri atas 16 pengamatan:
+\[
+A=(5,7,6,8,9,7,8,6,7,9,8,10,9,7,8,6),
+\]
+dan
+\[
+B=(5,7,6,8,9,7,8,6,7,9,14,16,9,7,8,6).
+\]
+
+Kedua barisan mempunyai pola dasar yang sama.
+Namun, pada pengamatan ke-11 dan ke-12,
+Data B mengalami kenaikan nilai dibandingkan
+Data A, sedangkan pengamatan lainnya tetap sama.
+Dalam tugas ini, setiap kelompok diminta
+menganalisis bagaimana perbedaan tersebut
+tercermin pada koefisien wavelet di berbagai
+level dekomposisi.
+% ============================================================
+\section{Pembahasan}
+Untuk menyelesaikan permasalahan pada
+Bagian~\ref{sec:permasalahan}, kedua barisan
+dianalisis menggunakan DWT Haar ortonormal
+sebagaimana didefinisikan pada
+Subbab~\ref{subsec:dwt-haar}.
+Analisis diawali dengan pengamatan pola data,
+dilanjutkan dengan dekomposisi tiga tingkat,
+perbandingan koefisien aproksimasi dan detail,
+serta rekonstruksi untuk memverifikasi hasil
+transformasi.
+% ============================================================
+
+
+
+\subsection{Data dan Pengamatan Awal}
+DBerdasarkan kedua barisan pada
+Bagian~\ref{sec:permasalahan}, kedua data hanya berbeda pada pengamatan ke-11 dan ke-12:
+\[ \begin{array}{c|ccc}  & A & B & \text{Selisih }\\\hline x_{11}&8&14&+6\\ x_{12}&10&16&+6 \end{array} \]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{grafik_data_AB.png}
+\caption{Perbandingan Data A dan Data B.}
+\label{fig:data}
+\end{figure}
+
+Pada Data A, selisih antar-pengamatan berturutan paling besar 2 dalam
+nilai mutlak. Pada Data B, terlihat kenaikan 9 ke 14 dari pengamatan ke-10
+ke-11, lalu penurunan 16 ke 9 dari ke-12 ke-13. Perubahan di posisi 11--12
+menjadi bagian paling menonjol pada grafik.
+
+\begin{mdframed}[style=infobox]
+\textbf{Dugaan Awal} 
+
+Pada data B terdapat perubahan dari data A yaitu pada nilai ke-11 dan ke-12, namun selisih nilai ke-11 dan nilai ke-12 pada data A dan B sama. Oleh sebab itu,
+detail tahap pertama $d_3$ diduga tidak berubah pada pasangan ini,
+sedangkan aproksimasi $c_3$ berubah. Perbedaan detail diperkirakan baru
+terlihat pada tahap berikutnya ketika pasangan tersebut dibandingkan
+dengan pasangan lain.
+\end{mdframed}
+
+% ============================================================
+\subsection{Dekomposisi DWT Haar Tiga Level}
+% ============================================================
+
+Dekomposisi DWT Haar dilakukan terhadap
+kedua barisan sepanjang $N=16=2^4$ pengamatan.
+Dengan $J=4$ sebagai resolusi awal,
+data direpresentasikan oleh koefisien
+$c_4$. Dekomposisi tiga tingkat dilakukan
+hingga resolusi $r=1$, sesuai dengan
+Persamaan~\eqref{eq:representasi-dwt},
+melalui urutan
+\[
+c_4\longrightarrow(c_3,d_3),\qquad
+c_3\longrightarrow(c_2,d_2),\qquad
+c_2\longrightarrow(c_1,d_1).
+\]
+
+Koefisien awal ditetapkan sebagai
+$c_{4,k}=x_{k+1}$, dengan indeks pengamatan
+dimulai dari $i=1$ dan indeks koefisien
+dari $k=0$. Perhitungan setiap tahap
+menggunakan Persamaan~\eqref{eq:dekomposisi}.
+
+\subsubsection{Tahap pertama: resolusi-4 ke resolusi-3}
+Pada tahap ini pasangan $(x_{2k+1},x_{2k+2})$ diproses secara berurutan.
+Misalnya , pada pasangan pertama Data A
+\[
+c_{3,0}^{(A)}=\frac{5+7}{\rt}=6\rt,\qquad
+d_{3,0}^{(A)}=\frac{5-7}{\rt}=-\rt.
+\]
+Pada pasangan yang berubah, yakni $i=11,12$ ($k=5$), diperoleh
+\begin{align*}
+c_{3,5}^{(A)}&=\frac{8+10}{\rt}=9\rt,&
+d_{3,5}^{(A)}&=\frac{8-10}{\rt}=-\rt,\\
+c_{3,5}^{(B)}&=\frac{14+16}{\rt}=15\rt,&
+d_{3,5}^{(B)}&=\frac{14-16}{\rt}=-\rt.
+\end{align*}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Seluruh koefisien tahap pertama}
+\label{tab:c3}
+\begin{tabular}{@{}cclrrrr@{}}
+\toprule
+$k$&Blok&Pasangan Data A&$c_3^{(A)}$&$d_3^{(A)}$&$c_3^{(B)}$&$d_3^{(B)}$\\\midrule
+0&1--2&$(5,7)$&6$\rt$ &$-\rt$&6$\rt$&$-\rt$\\
+1&3--4&$(6,8)$&7$\rt$&$-\rt$&7$\rt$&$-\rt$\\
+2&5--6&$(9,7)$&8$\rt$&$\rt$&8$\rt$&$\rt$\\
+3&7--8&$(8,6)$&7$\rt$&$\rt$&7$\rt$&$\rt$\\
+4&9--10&$(7,9)$&8$\rt$&$-\rt$&8$\rt$&$-\rt$\\
+\rowcolor{aksen!12}5&11--12&$(8,10)$&9$\rt$&$-\rt$&\textbf{15$\rt$}&$-\rt$\\
+6&13--14&$(9,7)$&8$\rt$&$\rt$&8$\rt$&$\rt$\\
+7&15--16&$(8,6)$&7$\rt$&$\rt$&7$\rt$&$\rt$\\\bottomrule
+\end{tabular}
+\end{table}
+Dengan demikian,
+\begin{align}
+c_3^{(A)}&=\rt(6,7,8,7,8,9,8,7), \notag\\
+c_3^{(B)}&=\rt(6,7,8,7,8,15,8,7),\notag\\
+d_3^{(A)}=d_3^{(B)}&=\rt(-1,-1,1,1,-1,-1,1,1). \notag
+\end{align}
+
+\subsubsection{Tahap kedua: resolusi-3 ke resolusi-2}
+Pada tahap kedua, pasangan koefisien $c_3$ dibandingkan. Pasangan tersebut
+bersesuaian dengan blok pengamatan 1--4, 5--8, 9--12, dan 13--16.
+Perubahan hanya terjadi pada blok 9--12, yaitu $k=2$:
+\begin{align*}
+c_{2,2}^{(A)}&=\frac{8\sq+9\sq}\sq=17,&
+d_{2,2}^{(A)}&=\frac{8\sq-9\sq}\sq=-1,\\
+c_{2,2}^{(B)}&=\frac{8\sq+15\sq}\sq=23,&
+d_{2,2}^{(B)}&=\frac{8\sq-15\sq}\sq=-7.
+\end{align*}
+\begin{table}[H]
+\centering
+\caption{Koefisien tahap kedua}
+\label{tab:c2}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$k$&Blok&$c_{2,k}^{(A)}$&$d_{2,k}^{(A)}$&$c_{2,k}^{(B)}$&$d_{2,k}^{(B)}$\\\midrule
+0&1--4&13&$-1$&13&$-1$\\
+1&5--8&15&1&15&1\\
+\rowcolor{aksen!12}2&9--12&17&$-1$&\textbf{23}&\textbf{$-7$}\\
+3&13--16&15&1&15&1\\\bottomrule
+\end{tabular}
+\end{table}
+Hasil tahap kedua adalah
+\begin{align}
+c_2^{(A)}&=(13,15,17,15),&d_2^{(A)}&=(-1,1,-1,1),\notag\\
+c_2^{(B)}&=(13,15,23,15),&d_2^{(B)}&=(-1,1,-7,1). \notag
+\end{align}
+Perbedaan \emph{pertama} pada koefisien detail muncul di $d_{2,2}$.
+
+\subsubsection{Tahap ketiga: resolusi-2 ke resolusi-1}
+Pada tahap ketiga setiap koefisien mencakup delapan pengamatan awal.
+Untuk blok 9--16 pada Data B,
+\[
+c_{1,1}^{(B)}=\frac{23+15}{\rt}=19\rt,\qquad
+d_{1,1}^{(B)}=\frac{23-15}{\rt}=4\rt.
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Koefisien tahap ketiga.}
+\label{tab:c1}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$k$&Blok&$c_{1,k}^{(A)}$&$d_{1,k}^{(A)}$&$c_{1,k}^{(B)}$&$d_{1,k}^{(B)}$\\\midrule
+0&1--8&$14\rt$&$-\rt$&$14\rt$&$-\rt$\\
+\rowcolor{aksen!12}1&9--16&$16\rt$&$\rt$&$19\rt$&$4\rt$\\\bottomrule
+\end{tabular}
+\end{table}
+Jadi,
+\begin{align}
+c_1^{(A)}&=(14\rt,16\rt),&d_1^{(A)}&=(-\rt,\rt),\notag\\
+c_1^{(B)}&=(14\rt,19\rt),&d_1^{(B)}&=(-\rt,4\rt). \notag
+\end{align}
+
+\subsection{Representasi lengkap hasil tiga tahap}
+Hasil uraian di atas dapat ditulis dalam rangkuman berikut.
+\begin{mdframed}
+    \textbf{Data A:}
+\[
+\begin{aligned}
+c_1&=(14\rt,16\rt),&d_1&=(-\rt,\rt),\\
+d_2&=(-1,1,-1,1),&
+d_3&=\rt(-1,-1,1,1,-1,-1,1,1).
+\end{aligned}
+\]
+\textbf{Data B:}
+\[
+\begin{aligned}
+c_1&=(14\rt,19\rt),&d_1&=(-\rt,4\rt),\\
+d_2&=(-1,1,-7,1),&
+d_3&=\rt(-1,-1,1,1,-1,-1,1,1).
+\end{aligned}
+\]
+\end{mdframed}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\textwidth,
+    height=5cm,
+    ymajorgrids=true,
+    grid style={gray!25},
+    axis lines=box,
+    every axis plot/.append style={mark=none},
+    tick label style={font=\small},
+    label style={font=\small},
+    title style={font=\normalsize},
+    legend style={
+        font=\small,
+        draw=gray!40,
+        fill=white,
+        fill opacity=0.85,
+        text opacity=1,
+        at={(0.99,0.98)},
+        anchor=north east
+    },
+    legend cell align=left,
+    title={Detail $d_3$ --- blok 2 pengamatan},
+    ylabel={$d_{3,k}$},
+    xmin=-0.75,
+    xmax=7.75,
+    ymin=-1.7,
+    ymax=1.7,
+    xtick={0,1,2,3,4,5,6,7},
+    ytick={-1,0,1},
+]
+
+\addplot[
+    ybar,
+    bar width=15pt,
+    bar shift=-8pt,
+    fill=blue!80,
+    draw=none,
+]
+coordinates {
+    (0,-1.41421356)
+    (1,-1.41421356)
+    (2, 1.41421356)
+    (3, 1.41421356)
+    (4,-1.41421356)
+    (5,-1.41421356)
+    (6, 1.41421356)
+    (7, 1.41421356)
+};
+\addlegendentry{Data A}
+
+\addplot[
+    ybar,
+    bar width=15pt,
+    bar shift=8pt,
+    fill=red!75,
+    draw=none,
+]
+coordinates {
+    (0,-1.41421356)
+    (1,-1.41421356)
+    (2, 1.41421356)
+    (3, 1.41421356)
+    (4,-1.41421356)
+    (5,-1.41421356)
+    (6, 1.41421356)
+    (7, 1.41421356)
+};
+\addlegendentry{Data B}
+
+\draw[black!65, thin]
+    (axis cs:-0.75,0) -- (axis cs:7.75,0);
+
+\end{axis}
+\end{tikzpicture}
+\caption{Perbandingan koefisien detail Data A dan B: detail $d_3$.}
+\label{fig:detail-d3}
+\end{figure}
+
+\begin{figure}[H]
+\ContinuedFloat
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\textwidth,
+    height=5cm,
+    ymajorgrids=true,
+    grid style={gray!25},
+    axis lines=box,
+    every axis plot/.append style={mark=none},
+    tick label style={font=\small},
+    label style={font=\small},
+    title style={font=\normalsize},
+    legend style={
+        font=\small,
+        draw=gray!40,
+        fill=white,
+        fill opacity=0.85,
+        text opacity=1,
+        at={(0.99,0.98)},
+        anchor=north east
+    },
+    legend cell align=left,
+    title={Detail $d_2$ --- blok 4 pengamatan},
+    ylabel={$d_{2,k}$},
+    xmin=-0.55,
+    xmax=3.55,
+    ymin=-7.5,
+    ymax=1.4,
+    xtick={0,1,2,3},
+    ytick={-6,-4,-2,0},
+]
+
+\addplot[
+    ybar,
+    bar width=28pt,
+    bar shift=-15pt,
+    fill=blue!80,
+    draw=none,
+]
+coordinates {
+    (0,-1)
+    (1, 1)
+    (2,-1)
+    (3, 1)
+};
+\addlegendentry{Data A}
+
+\addplot[
+    ybar,
+    bar width=28pt,
+    bar shift=15pt,
+    fill=red!75,
+    draw=none,
+]
+coordinates {
+    (0,-1)
+    (1, 1)
+    (2,-7)
+    (3, 1)
+};
+\addlegendentry{Data B}
+
+\draw[black!65, thin]
+    (axis cs:-0.55,0) -- (axis cs:3.55,0);
+
+\end{axis}
+\end{tikzpicture}
+\caption{Perbandingan koefisien detail Data A dan B: detail $d_2$.}
+\label{fig:detail-d2}
+\end{figure}
+
+\begin{figure}[H]
+\ContinuedFloat
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\textwidth,
+    height=5cm,
+    ymajorgrids=true,
+    grid style={gray!25},
+    axis lines=box,
+    every axis plot/.append style={mark=none},
+    tick label style={font=\small},
+    label style={font=\small},
+    title style={font=\normalsize},
+    legend style={
+        font=\small,
+        draw=gray!40,
+        fill=white,
+        fill opacity=0.85,
+        text opacity=1,
+        at={(0.99,0.98)},
+        anchor=north east
+    },
+    legend cell align=left,
+    title={Detail $d_1$ --- blok 8 pengamatan},
+    ylabel={$d_{1,k}$},
+    xmin=-0.55,
+    xmax=1.55,
+    ymin=-1.9,
+    ymax=6.1,
+    xtick={0,1},
+    ytick={0,2,4,6},
+]
+
+\addplot[
+    ybar,
+    bar width=55pt,
+    bar shift=-29pt,
+    fill=blue!80,
+    draw=none,
+]
+coordinates {
+    (0,-1.41421356)
+    (1, 1.41421356)
+};
+\addlegendentry{Data A}
+
+\addplot[
+    ybar,
+    bar width=55pt,
+    bar shift=29pt,
+    fill=red!75,
+    draw=none,
+]
+coordinates {
+    (0,-1.41421356)
+    (1, 5.65685425)
+};
+\addlegendentry{Data B}
+
+\draw[black!65, thin]
+    (axis cs:-0.55,0) -- (axis cs:1.55,0);
+
+\end{axis}
+\end{tikzpicture}
+\caption{Perbandingan koefisien detail Data A dan B: detail $d_1$.}
+\label{fig:detail-d1}
+\end{figure}
+
+\subsection{Analisis Koefisien dan Perubahan Lokal}\label{sec:analisis}
+% ============================================================
+
+Misalkan $\Delta c_j=c_j^{(B)}-c_j^{(A)}$ dan
+$\Delta d_j=d_j^{(B)}-d_j^{(A)}$, sehingga hasil perhitungan,
+\begin{equation}\label{eq:delta}
+\begin{array}{ll}
+\Delta c_3=\rt(0,0,0,0,0,6,0,0),&
+\Delta d_3=(0,0,0,0,0,0,0,0),\\[3pt]
+\Delta c_2=(0,0,6,0),&\Delta d_2=(0,0,-6,0),\\[3pt]
+\Delta c_1=(0,3\rt),&\Delta d_1=(0,3\rt).
+\end{array}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=0.98cm,font=\small]
+% Tiap baris memiliki panjang total 8 satuan dan merepresentasikan 16 titik.
+\node[anchor=east] at (-0.22,2.75) {$\Delta d_3$};
+\node[anchor=east] at (-0.22,1.7) {$\Delta d_2$};
+\node[anchor=east] at (-0.22,0.65) {$\Delta d_1$};
+\foreach \k in {0,...,7}{
+  \draw[draw=utama!50,fill=muda] (\k,2.35) rectangle (\k+1,3.15);
+  \node at (\k+0.5,2.75) {$0$};
+}
+\foreach \k in {0,...,3}{
+  \draw[draw=utama!50,fill=muda] (2*\k,1.3) rectangle (2*\k+2,2.1);
+}
+\filldraw[draw=aksen,fill=aksen!22] (4,1.3) rectangle (6,2.1);
+\foreach \k/\nilai in {0/0,1/0,2/{-6},3/0}{
+  \node at (2*\k+1,1.7) {$\nilai$};
+}
+\draw[draw=utama!50,fill=muda] (0,0.25) rectangle (4,1.05);
+\filldraw[draw=aksen,fill=aksen!22] (4,0.25) rectangle (8,1.05);
+\node at (2,0.65) {$0$};
+\node at (6,0.65) {$+3\rt$};
+\node[anchor=north] at (0,0.08) {1};
+\node[anchor=north] at (4,0.08) {9};
+\node[anchor=north] at (8,0.08) {16};
+\node[anchor=north,font=\footnotesize] at (4,-0.33)
+   {Posisi pada 16 pengamatan awal};
+\end{tikzpicture}
+\caption{Perbedaan detail $\Delta d_j$.}
+\label{fig:detail}
+\end{figure}
+
+\subsubsection{(a) Pada tahap mana perbedaan detail mulai terlihat?}
+Pada tahap pertama, semua koefisien $d_3$ identik (Gambar \ref{fig:detail}).
+Pada tahap kedua, $d_{2,2}^{(A)}=-1$ dan $d_{2,2}^{(B)}=-7$ sehingga
+$\Delta d_{2,2}=-6$. Pada tahap ketiga, perbedaan tetap teramati pada
+koefisien $d_{1,1}$, yaitu $\Delta d_{1,1}=3\sq$.
+\begin{mdframed}[style=resultbox]
+Perbedaan detail mulai tampak pada
+\textbf{tahap dekomposisi kedua}, yaitu koefisien $d_2$ pada resolusi 2.
+\end{mdframed}
+
+\subsubsection{(b) Mengapa perubahan tidak langsung tampak pada detail tahap pertama?}
+Perhatikan koefisien detail pertama berikut.
+\[
+d_{3,5}^{(B)}=\frac{14-16}{\rt}=\frac{(8+6)-(10+6)}{\rt}
+=\frac{8-10}{\rt}=d_{3,5}^{(A)}=-\rt.
+\]
+Pada data B yang tidak mengalami perubahan dari data A, akan memiliki koefisien detail yang sama.
+\begin{mdframed}[style=infobox]
+Naiknya dua nilai tidak otomatis mengubah detail
+Haar, yang menentukan adalah perbedaan kenaikan di dalam pasangan.
+Kenaikan bersama pada pengamatan 11--12 tercatat di $c_{3,5}$, bukan
+di $d_{3,5}$. Kenaikan bersama pada pasangan tercatat dalam
+koefisien aproksimasi, bukan dalam koefisien detail pasangan tersebut.
+\end{mdframed}
+
+\subsubsection{(c) Bagaimana posisi perubahan memengaruhi koefisien?}
+Posisi pengamatan ke-11 dan ke-12 terhadap blok-blok Haar adalah
+\begin{table}[H]
+\centering\small
+\caption{Posisi perubahan pada tiga tingkat pengelompokan.}
+\begin{tabular}{@{}llp{7cm}@{}}
+\toprule
+Detail & Blok yang memuat perubahan & Posisi pengamatan 11--12\\\midrule
+$d_3$&$[11,12]$&Kedua anggota dalam satu pasangan\\
+$d_2$&$[9,10\mid11,12]$&Seluruh perubahan di separuh kanan\\
+$d_1$&$[9,10,11,12\mid13,14,15,16]$&Seluruh perubahan di separuh kiri\\
+\bottomrule
+\end{tabular}
+\end{table}
+Pada blok 9--12, rumus detailnya menjadi
+\[
+d_{2,2}=\frac{(x_9+x_{10})-(x_{11}+x_{12})}{2}=\frac{0-12}{2}=-6.
+\]
+Sebaliknya, pada blok 9--16 perubahan berada pada separuh kiri.
+Koefisien detail pada tingkat ini adalah
+\[
+d_{1,1}=\frac{(x_9+x_{10}+x_{11}+x_{12})-
+(x_{13}+x_{14}+x_{15}+x_{16})}{2\sq}=\frac{12-0}{2\sq}=3\sq.
+\]
+Perbedaan tanda terjadi karena orientasi separuh kiri dan kanan berubah
+ketika blok diperbesar.
+
+\subsubsection{(d) Bagaimana resolusi memengaruhi informasi lokal?}
+Sebagaimana dijelaskan pada
+Subbab~\ref{subsec:ukuran-blok},
+koefisien detail Haar membandingkan dua separuh
+blok pengamatan, dengan ukuran blok yang
+ditentukan oleh tingkat resolusinya.
+Oleh karena itu, perubahan pada suatu bagian
+sinyal dapat menghasilkan respons koefisien
+yang berbeda pada setiap tingkat resolusi.
+
+Pada bagian ini, hubungan tersebut diamati
+melalui perubahan lokal pada dua pengamatan
+berturutan, yaitu pengamatan ke-11 dan ke-12.
+Analisis dilakukan untuk melihat bagaimana
+perubahan yang sama direpresentasikan oleh
+koefisien detail pada blok berukuran 2, 4,
+dan 8 pengamatan.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Hubungan resolusi dengan informasi yang ditangkap.}
+\begin{tabularx}{\textwidth}{@{}p{1cm}p{2.7cm}XX@{}}
+\toprule
+Detail & Perbandingan & Informasi yang diperoleh & Keterbatasan\\\midrule
+$d_3$&1 pengamatan vs. 1&Perbedaan di dalam pasangan yang sangat lokal&Tidak menangkap kenaikan yang sama pada kedua anggota pasangan\\
+$d_2$&2 pengamatan vs. 2&Kontras antara dua pasangan dalam satu blok-4&Tidak menentukan posisi tepat perubahan di dalam setiap pasangan\\
+$d_1$&4 pengamatan vs. 4&Kontras antara dua separuh blok-8&Tidak menentukan posisi tepat perubahan di dalam setiap separuh blok\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Berdasarkan Persamaan~\eqref{eq:blockformula},
+koefisien detail pada resolusi $j=4-m$
+membandingkan dua separuh blok yang
+masing-masing terdiri atas $2^{m-1}$
+pengamatan. Pembagian blok untuk perubahan
+pada pengamatan ke-11 dan ke-12
+ditunjukkan pada Gambar~\ref{fig:blok-haar}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    x=0.95cm,
+    y=0.9cm,
+    font=\small
+]
+
+% Sel: x, y, indeks, nilai, warna
+\newcommand{\haarcell}[5]{%
+    \fill[#5] (#1,#2) rectangle ++(0.9,0.9);
+    \draw[gray!65] (#1,#2) rectangle ++(0.9,0.9);
+    \node at ({#1+0.45},{#2+0.60}) {$#4$};
+    \node[font=\scriptsize,gray]
+        at ({#1+0.45},{#2+0.19}) {$#3$};
+}
+
+% Level d3: blok 11--12
+\node[left] at (0,4.45) {$d_{3,5}$};
+\haarcell{3}{4}{11}{6}{blue!12}
+\haarcell{4}{4}{12}{6}{orange!18}
+
+% Level d2: blok 9--12
+\node[left] at (0,2.45) {$d_{2,2}$};
+\haarcell{2}{2}{9}{0}{blue!12}
+\haarcell{3}{2}{10}{0}{blue!12}
+\haarcell{4}{2}{11}{6}{orange!18}
+\haarcell{5}{2}{12}{6}{orange!18}
+
+% Level d1: blok 9--16
+\node[left] at (0,0.45) {$d_{1,1}$};
+\haarcell{0}{0}{9}{0}{blue!12}
+\haarcell{1}{0}{10}{0}{blue!12}
+\haarcell{2}{0}{11}{6}{blue!12}
+\haarcell{3}{0}{12}{6}{blue!12}
+\haarcell{4}{0}{13}{0}{orange!18}
+\haarcell{5}{0}{14}{0}{orange!18}
+\haarcell{6}{0}{15}{0}{orange!18}
+\haarcell{7}{0}{16}{0}{orange!18}
+
+% Garis pembatas separuh blok
+\foreach \y in {0,2,4}{
+    \draw[very thick,dashed]
+        (3.95,\y-0.1) -- (3.95,\y+1);
+}
+
+% Tandai posisi perubahan
+\foreach \x/\y in {
+    3/4,4/4,
+    4/2,5/2,
+    2/0,3/0
+}{
+    \draw[red!75!black,line width=1.1pt]
+        (\x,\y) rectangle ++(0.9,0.9);
+}
+
+% Legenda
+\fill[blue!12] (0,-0.8) rectangle ++(0.25,0.25);
+\node[right,font=\scriptsize] at (0.3,-0.675)
+    {Separuh kiri};
+
+\fill[orange!18] (2.7,-0.8) rectangle ++(0.25,0.25);
+\node[right,font=\scriptsize] at (3,-0.675)
+    {Separuh kanan};
+
+\draw[red!75!black,thick]
+    (5.5,-0.8) rectangle ++(0.25,0.25);
+\node[right,font=\scriptsize] at (5.8,-0.675)
+    {Perubahan};
+
+\end{tikzpicture}
+\caption{Pembagian blok Haar pada tiga tingkat
+resolusi.}
+\label{fig:blok-haar}
+\end{figure}
+
+Secara matematis, vektor perubahan kedua
+data adalah
+\[
+\Delta=B-A
+=(0,0,0,0,0,0,0,0,0,0,6,6,0,0,0,0).
+\]
+
+Berdasarkan definisi ruang aproksimasi
+diskret pada Subbab~\ref{subsec:dwt-haar},
+diperoleh
+\[
+\Delta\in V_3^{(16)},
+\qquad
+\Delta\notin V_2^{(16)}.
+\]
+
+Karena ruang detail merupakan komplemen
+ortogonal ruang aproksimasi, berlaku
+\[
+\begin{aligned}
+\Delta\in V_3^{(16)}
+&\implies P_{W_3^{(16)}}\Delta=0,\\
+\Delta\in V_3^{(16)}\setminus V_2^{(16)}
+&\implies P_{W_2^{(16)}}\Delta\neq0.
+\end{aligned}
+\]
+
+Dengan demikian,
+\[
+\Delta d_3=0,
+\qquad
+\Delta d_2\neq0,
+\]
+sesuai dengan hasil pada
+Persamaan~\eqref{eq:delta}.
+
+Selanjutnya, berdasarkan
+Persamaan~\eqref{eq:koefisien-detail-diskret},
+perubahan setiap koefisien detail memenuhi
+\[
+\Delta d_{j,k}
+=\langle\Delta,w_{j,k}\rangle.
+\]
+Akibatnya,
+\[
+\boxed{
+\Delta d_{j,k}=0
+\iff \Delta\perp w_{j,k}.
+}
+\]
+
+Oleh karena itu, tingkat resolusi menentukan
+ukuran blok dan cakupan posisi yang
+direpresentasikan oleh basis Haar,
+sedangkan respons koefisien detail
+ditentukan oleh proyeksi vektor perubahan
+terhadap basis tersebut.
+
+
+
+% ============================================================
+
+% ============================================================
+\subsection{Rekonstruksi, Verifikasi, dan Evaluasi Hasil}
+\label{subsec:rekonstruksi-kasus}
+Setelah diperoleh representasi koefisien Haar
+kedua barisan pada Subbab sebelumnya, dilakukan
+rekonstruksi untuk memeriksa apakah seluruh
+koefisien tersebut dapat mengembalikan data awal.
+Ketepatan hasil rekonstruksi selanjutnya
+diverifikasi melalui identitas kekekalan energi.
+Berdasarkan hasil dekomposisi dan verifikasi
+tersebut, dievaluasi kemampuan DWT Haar dalam
+merepresentasikan perubahan lokal beserta
+keterbatasan interpretasinya pada berbagai
+tingkat resolusi dan posisi pengamatan.
+
+\subsubsection{Rekonstruksi Tiga Tingkat}
+
+Rekonstruksi kedua barisan dilakukan menggunakan
+seluruh koefisien hasil dekomposisi tiga tingkat.
+Berdasarkan Persamaan~\eqref{eq:inverse},
+proses rekonstruksi dilakukan dengan membalik
+urutan dekomposisi sebagai berikut.
+
+\begin{enumerate}[label=\textbf{Tahap \arabic*.},leftmargin=2.2cm]
+\item \textbf{$(c_1,d_1)\rightarrow c_2$.}
+
+\begin{enumerate}
+    \item Data A
+
+Untuk $k=0$,
+\begin{align*}
+c_{2,0}^{(A)}
+=\frac{14\rt-\rt}{\rt}
+=\frac{13\rt}{\rt}
+=13,\qquad
+c_{2,1}^{(A)}
+=\frac{14\rt+\rt}{\rt}
+=\frac{15\rt}{\rt}
+=15.
+\end{align*}
+
+Untuk $k=1$,
+\begin{align*}
+c_{2,2}^{(A)}
+=\frac{16\rt+\rt}{\rt}
+=\frac{17\rt}{\rt}
+=17,\qquad
+c_{2,3}^{(A)}
+=\frac{16\rt-\rt}{\rt}
+=\frac{15\rt}{\rt}
+=15.
+\end{align*}
+
+Dengan demikian,
+\begin{equation}
+c_2^{(A)}=(13,15,17,15). \notag
+\end{equation}
+
+\item Data B
+
+Untuk $k=0$,
+\begin{align*}
+c_{2,0}^{(B)}
+=\frac{14\rt-\rt}{\rt}
+=13,\qquad
+c_{2,1}^{(B)}
+=\frac{14\rt+\rt}{\rt}
+=15.
+\end{align*}
+
+Untuk $k=1$,
+\begin{align*}
+c_{2,2}^{(B)}
+=\frac{19\rt+4\rt}{\rt}
+=23,\qquad
+c_{2,3}^{(B)}
+=\frac{19\rt-4\rt}{\rt}
+=15.
+\end{align*}
+
+Dengan demikian,
+\begin{equation}
+c_2^{(B)}=(13,15,23,15). \notag
+\end{equation}
+\end{enumerate}
+
+\item \textbf{$(c_2,d_2)\rightarrow c_3$.}
+
+\begin{enumerate}
+    \item Data A
+
+Untuk $k=0$,
+\begin{align*}
+c_{3,0}^{(A)}
+=\frac{13+(-1)}{\rt}
+=\frac{12}{\rt}
+=6\rt,\qquad
+c_{3,1}^{(A)}
+=\frac{13-(-1)}{\rt}
+=\frac{14}{\rt}
+=7\rt.
+\end{align*}
+
+Untuk $k=1$,
+\begin{align*}
+c_{3,2}^{(A)}
+=\frac{15+1}{\rt}
+=\frac{16}{\rt}
+=8\rt,\qquad
+c_{3,3}^{(A)}
+=\frac{15-1}{\rt}
+=\frac{14}{\rt}
+=7\rt.
+\end{align*}
+
+Untuk $k=2$,
+\begin{align*}
+c_{3,4}^{(A)}
+=\frac{17+(-1)}{\rt}
+=\frac{16}{\rt}
+=8\rt,\qquad
+c_{3,5}^{(A)}
+=\frac{17-(-1)}{\rt}
+=\frac{18}{\rt}
+=9\rt.
+\end{align*}
+
+Untuk $k=3$,
+\begin{align*}
+c_{3,6}^{(A)}
+=\frac{15+1}{\rt}
+=\frac{16}{\rt}
+=8\rt,\qquad
+c_{3,7}^{(A)}
+=\frac{15-1}{\rt}
+=\frac{14}{\rt}
+=7\rt.
+\end{align*}
+
+Jadi,
+\begin{equation}
+c_3^{(A)}
+=\rt(6,7,8,7,8,9,8,7). \notag
+\end{equation}
+
+\item Data B
+
+Untuk $k=0$,
+\begin{align*}
+c_{3,0}^{(B)}
+=\frac{13+(-1)}{\rt}
+=6\rt,\qquad
+c_{3,1}^{(B)}
+=\frac{13-(-1)}{\rt}
+=7\rt.
+\end{align*}
+
+Untuk $k=1$,
+\begin{align*}
+c_{3,2}^{(B)}
+=\frac{15+1}{\rt}
+=8\rt,\qquad
+c_{3,3}^{(B)}
+=\frac{15-1}{\rt}
+=7\rt.
+\end{align*}
+
+Untuk $k=2$,
+\begin{align*}
+c_{3,4}^{(B)}
+=\frac{23+(-7)}{\rt}
+=\frac{16}{\rt}
+=8\rt,\qquad
+c_{3,5}^{(B)}
+=\frac{23-(-7)}{\rt}
+=\frac{30}{\rt}
+=15\rt.
+\end{align*}
+
+Untuk $k=3$,
+\begin{align*}
+c_{3,6}^{(B)}
+=\frac{15+1}{\rt}
+=8\rt,\qquad
+c_{3,7}^{(B)}
+=\frac{15-1}{\rt}
+=7\rt.
+\end{align*}
+
+Dengan demikian,
+\begin{equation}
+c_3^{(B)}
+=\rt(6,7,8,7,8,15,8,7). \notag
+\end{equation}
+\end{enumerate}
+
+
+\item \textbf{$(c_3,d_3)\rightarrow c_4$.}
+
+\begin{enumerate}
+    \item Data A
+
+Untuk $k=0$, diperoleh pengamatan ke-1 dan ke-2:
+\begin{align*}
+x_1^{(A)}
+=\frac{6\rt-\rt}{\rt}
+=5,\qquad
+x_2^{(A)}
+=\frac{6\rt+\rt}{\rt}
+=7.
+\end{align*}
+
+Untuk $k=1$, diperoleh pengamatan ke-3 dan ke-4:
+\begin{align*}
+x_3^{(A)}
+=\frac{7\rt-\rt}{\rt}
+=6,\qquad
+x_4^{(A)}
+=\frac{7\rt+\rt}{\rt}
+=8.
+\end{align*}
+
+Untuk $k=2$, diperoleh pengamatan ke-5 dan ke-6:
+\begin{align*}
+x_5^{(A)}
+=\frac{8\rt+\rt}{\rt}
+=9,\qquad
+x_6^{(A)}
+=\frac{8\rt-\rt}{\rt}
+=7.
+\end{align*}
+
+Untuk $k=3$, diperoleh pengamatan ke-7 dan ke-8:
+\begin{align*}
+x_7^{(A)}
+=\frac{7\rt+\rt}{\rt}
+=8,\qquad
+x_8^{(A)}
+=\frac{7\rt-\rt}{\rt}
+=6.
+\end{align*}
+
+Untuk $k=4$, diperoleh pengamatan ke-9 dan ke-10:
+\begin{align*}
+x_9^{(A)}
+=\frac{8\rt-\rt}{\rt}
+=7,\qquad
+x_{10}^{(A)}
+=\frac{8\rt+\rt}{\rt}
+=9.
+\end{align*}
+
+Untuk $k=5$, diperoleh pengamatan ke-11 dan ke-12:
+\begin{align*}
+x_{11}^{(A)}
+=\frac{9\rt-\rt}{\rt}
+=8,\qquad
+x_{12}^{(A)}
+=\frac{9\rt+\rt}{\rt}
+=10.
+\end{align*}
+
+Untuk $k=6$, diperoleh pengamatan ke-13 dan ke-14:
+\begin{align*}
+x_{13}^{(A)}
+=\frac{8\rt+\rt}{\rt}
+=9,\qquad
+x_{14}^{(A)}
+=\frac{8\rt-\rt}{\rt}
+=7.
+\end{align*}
+
+Untuk $k=7$, diperoleh pengamatan ke-15 dan ke-16:
+\begin{align*}
+x_{15}^{(A)}
+=\frac{7\rt+\rt}{\rt}
+=8,\qquad
+x_{16}^{(A)}
+=\frac{7\rt-\rt}{\rt}
+=6.
+\end{align*}
+
+Jadi, hasil rekonstruksi Data A adalah
+\begin{equation}
+A_{\mathrm{rek}}
+=(5,7,6,8,9,7,8,6,7,9,8,10,9,7,8,6).\notag
+\end{equation}
+
+\item Data B
+
+Untuk $k=0$, diperoleh
+\begin{align*}
+x_1^{(B)}
+=\frac{6\rt-\rt}{\rt}
+=5,\qquad
+x_2^{(B)}
+=\frac{6\rt+\rt}{\rt}
+=7.
+\end{align*}
+
+Untuk $k=1$, diperoleh
+\begin{align*}
+x_3^{(B)}
+=\frac{7\rt-\rt}{\rt}
+=6,\qquad
+x_4^{(B)}
+=\frac{7\rt+\rt}{\rt}
+=8.
+\end{align*}
+
+Untuk $k=2$, diperoleh
+\begin{align*}
+x_5^{(B)}
+=\frac{8\rt+\rt}{\rt}
+=9,\qquad
+x_6^{(B)}
+=\frac{8\rt-\rt}{\rt}
+=7.
+\end{align*}
+
+Untuk $k=3$, diperoleh
+\begin{align*}
+x_7^{(B)}
+=\frac{7\rt+\rt}{\rt}
+=8,\qquad
+x_8^{(B)}
+=\frac{7\rt-\rt}{\rt}
+=6.
+\end{align*}
+
+Untuk $k=4$, diperoleh
+\begin{align*}
+x_9^{(B)}
+=\frac{8\rt-\rt}{\rt}
+=7,\qquad
+x_{10}^{(B)}
+&=\frac{8\rt+\rt}{\rt}
+=9.
+\end{align*}
+
+Untuk $k=5$, diperoleh
+\begin{align*}
+x_{11}^{(B)}
+=\frac{15\rt-\rt}{\rt}
+=14,\qquad
+x_{12}^{(B)}
+=\frac{15\rt+\rt}{\rt}
+=16.
+\end{align*}
+
+Untuk $k=6$, diperoleh
+\begin{align*}
+x_{13}^{(B)}
+=\frac{8\rt+\rt}{\rt}
+=9,\qquad
+x_{14}^{(B)}
+=\frac{8\rt-\rt}{\rt}
+=7.
+\end{align*}
+
+Untuk $k=7$, diperoleh
+\begin{align*}
+x_{15}^{(B)}
+=\frac{7\rt+\rt}{\rt}
+=8,\qquad
+x_{16}^{(B)}
+=\frac{7\rt-\rt}{\rt}
+=6.
+\end{align*}
+
+Jadi, hasil rekonstruksi Data B adalah
+\begin{equation}
+B_{\mathrm{rek}}
+=(5,7,6,8,9,7,8,6,7,9,14,16,9,7,8,6).\notag
+\end{equation}
+\end{enumerate}
+
+Hasil tersebut menunjukkan bahwa seluruh
+informasi kedua barisan tetap dipertahankan
+dalam representasi koefisien Haar.
+\end{enumerate}
+
+\subsubsection{Pemeriksaan Energi}
+
+Selain melalui rekonstruksi, sifat ortonormal
+transformasi Haar dapat diverifikasi
+menggunakan identitas energi pada
+Persamaan~\eqref{eq:energi-haar}.
+Untuk dekomposisi tiga tingkat dengan
+$J=4$ dan $r=1$, berlaku
+\begin{equation}\label{eq:energi}
+\sum_{i=1}^{16}x_i^2
+=\|c_1\|_2^2+\|d_1\|_2^2+\|d_2\|_2^2+\|d_3\|_2^2.
+\end{equation}
+
+\begin{table}[H]
+\centering\small
+\caption{Verifikasi kekekalan energi pada kedua data.}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Data & $\|c_1\|_2^2$&$\|d_1\|_2^2$&$\|d_2\|_2^2$&$\|d_3\|_2^2$&Total\\
+\midrule
+A&904&4&4&16&928\\
+B&1114&34&52&16&1216\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Jumlah tersebut sama dengan energi
+masing-masing barisan awal, yaitu
+$\sum (x_i^{(A)})^2=928$ dan
+$\sum (x_i^{(B)})^2=1216$.
+
+
+\subsubsection{Kemampuan dan Keterbatasan DWT Haar}
+
+Berdasarkan Persamaan~\eqref{eq:delta},
+koefisien detail $d_3$ kedua data sama,
+sedangkan koefisien $d_2$ dan $d_1$
+menunjukkan perbedaan.
+
+Untuk menjelaskan hasil tersebut,
+perhatikan vektor perubahan $\Delta=B-A$.
+Berdasarkan definisi ruang aproksimasi
+diskret, diperoleh
+\[
+\Delta\in V_3^{(16)}
+\setminus V_2^{(16)}.
+\]
+Karena
+$V_3^{(16)}=V_2^{(16)}\oplus W_2^{(16)}$
+dan $W_3^{(16)}\perp V_3^{(16)}$,
+berlaku
+\[
+P_{W_3^{(16)}}\Delta=0,
+\qquad
+P_{W_2^{(16)}}\Delta\neq0.
+\]
+
+Artinya, perubahan tidak muncul pada
+koefisien detail $d_3$, tetapi mulai
+terlihat pada $d_2$. Perbedaan juga
+muncul pada $d_1$ karena jumlah perubahan
+pada dua separuh blok yang dibandingkan
+tidak sama.
+
+Pada Data A, selisih mutlak antara dua
+pengamatan berurutan paling besar adalah
+$2$. Pada Data B, perubahan yang lebih
+besar terjadi di sekitar pengamatan
+ke-11 dan ke-12. Hal ini terlihat dari
+koefisien $d_{2,2}$ yang berubah
+dari $-1$ menjadi $-7$.
+
+Hasil tersebut menunjukkan bahwa DWT Haar
+dapat memperlihatkan perubahan lokal
+melalui perbandingan koefisien detail
+pada beberapa resolusi. Namun, besar
+koefisien saja belum cukup untuk
+menentukan apakah suatu perubahan
+tergolong menonjol.
+
+\begin{mdframed}[style=cautionbox]
+\textbf{Keterbatasan.}
+Koefisien detail Haar menyatakan selisih
+ternormalisasi antara dua separuh blok.
+Jika jumlah perubahan pada kedua separuh
+sama, perubahan koefisien detail bernilai
+nol.
+
+Selain itu, posisi perubahan menentukan
+koefisien detail yang terpengaruh.
+Semakin rendah resolusi, semakin besar
+blok yang dibandingkan, sehingga satu
+koefisien tidak dapat menunjukkan posisi
+perubahan secara tepat di dalam blok.
+\end{mdframed}
+
+Dengan demikian, analisis perubahan lokal
+perlu mempertimbangkan koefisien aproksimasi
+dan detail pada seluruh resolusi.
+Pembedaan antara variasi biasa dan
+perubahan yang menonjol juga memerlukan
+konteks data, karena tidak terdapat
+ambang universal untuk koefisien detail.
+% ============================================================
+\section{Kesimpulan}
+\label{sec:kesimpulan}
+
+Berdasarkan hasil dekomposisi, analisis
+koefisien, dan rekonstruksi kedua barisan,
+diperoleh kesimpulan sebagai berikut.
+
+\begin{enumerate}
+\item Kedua data hanya berbeda pada
+pengamatan ke-11 dan ke-12, masing-masing
+mengalami kenaikan sebesar $6$ satuan.
+Seluruh koefisien $d_3$ tetap sama
+karena kenaikan tersebut terjadi
+bersama-sama dalam satu pasangan.
+
+\item Perbedaan koefisien detail pertama
+kali muncul pada tahap kedua, yaitu
+$\Delta d_{2,2}=-6$. Pada tahap ketiga,
+diperoleh $\Delta d_{1,1}=3\sq$.
+Hasil tersebut menunjukkan bahwa
+respons koefisien detail bergantung
+pada ukuran dan posisi blok Haar.
+
+\item DWT Haar mampu merepresentasikan
+variasi sinyal dan perubahan lokal
+pada berbagai tingkat resolusi.
+Namun, koefisien detail dapat tetap
+tidak berubah meskipun terdapat
+perubahan pada data awal. Oleh karena
+itu, interpretasi perlu melibatkan
+koefisien aproksimasi dan detail
+secara bersama-sama.
+
+\item Rekonstruksi menggunakan seluruh
+koefisien menghasilkan kembali kedua
+barisan awal secara tepat. Pemeriksaan
+energi memberikan nilai $928$ untuk
+Data A dan $1216$ untuk Data B,
+sesuai dengan sifat ortonormal
+transformasi Haar.
+\end{enumerate}
+
+% ============================================================
+\section*{Daftar Pustaka}
+\addcontentsline{toc}{section}{Daftar Pustaka}
+\begin{enumerate}[label={[\arabic*]},leftmargin=*]
+\item \emph{Kuliah AFW 07: Wavelet Haar dan Representasi Multiskala},
+hlm. 105--121, khususnya Subbab 7.2--7.5.
+\item \emph{Kuliah AFW 08: Analisis Multiresolusi},
+hlm. 123--133, khususnya Subbab 8.2--8.5.
+\item \emph{Kuliah AFW 09: AMR dan Transformasi Wavelet Diskret},
+hlm. 135--154, khususnya Subbab 9.4--9.6 dan tugas pada Subbab 9.8.
+\end{enumerate}
+
+\appendix
+% \section{Petunjuk Reproduksi Komputasi}
+% Seluruh grafik, koefisien, energi, dan galat rekonstruksi dapat diperiksa
+% secara mandiri menggunakan berkas \texttt{analisis\_haar.py} yang disertakan
+% dalam paket sumber. Jalankan skrip tersebut setelah memasang
+% \texttt{numpy} dan \texttt{matplotlib}:
+% \begin{lstlisting}[style=pythonstyle]
+% python3 analisis_haar.py
+% \end{lstlisting}
+% Skrip menghasilkan \texttt{grafik\_data\_AB.png} dan
+% \texttt{grafik\_koefisien\_detail.png}, lalu memeriksa ulang selisih
+% koefisien, kekekalan energi, dan hasil rekonstruksi.
+
+% \section{Panduan Singkat Presentasi}
+% \begin{enumerate}
+% \item \textbf{Masalah:} tampilkan grafik Data A dan B serta perbedaan pada
+% pengamatan ke-11 dan ke-12.
+% \item \textbf{Dasar teori:} jelaskan rumus aproksimasi dan detail Haar serta
+% pengelompokan blok 2, 4, dan 8.
+% \item \textbf{Hasil dekomposisi:} tunjukkan tabel koefisien dan grafik detail.
+% \item \textbf{Analisis utama:} jelaskan mengapa $d_3$ sama, kemudian hitung
+% perubahan $d_{2,2}$ dan $d_{1,1}$.
+% \item \textbf{Posisi dan skala:} gunakan Tabel~\ref{tab:posisi} untuk
+% menunjukkan sensitivitas terhadap batas blok.
+% \item \textbf{Penutup:} tunjukkan hasil rekonstruksi, kekekalan energi,
+% serta kemampuan dan keterbatasan Haar.
+% \end{enumerate}
+
+% \subsection*{Pertanyaan yang mungkin muncul saat diskusi}
+% \begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=1.6cm]
+% \item \textbf{Apa yang terjadi jika hanya pengamatan ke-11 naik enam satuan?}
+% Pada pasangan 11--12 akan berlaku
+% $\Delta d_{3,5}=6/\sq=3\sq\ne0$. Artinya, perubahan
+% langsung terlihat pada koefisien detail tahap pertama karena selisih
+% di dalam pasangan berubah.
+% \item \textbf{Apakah kesamaan seluruh $d_3$ membuktikan kedua data identik?}
+% Tidak. Koefisien $d_3$ hanya mencatat selisih di dalam pasangan. Perubahan
+% bersama pada pasangan 11--12 tercatat pada
+% $\Delta c_{3,5}=6\sq$, meskipun $\Delta d_{3,5}=0$.
+% \item \textbf{Bagaimana memeriksa hasil tanpa mengandalkan grafik?}
+% Hitung koefisien dengan rumus Haar, lakukan rekonstruksi untuk setiap
+% pasangan, lalu periksa Persamaan~\eqref{eq:energi}. Kedua data harus
+% memberikan koefisien awal dan energi yang sama sebelum dan sesudah
+% transformasi.
+% \end{enumerate}
+
+
+\end{document}

@@ -130,7 +130,7 @@
 }
 
 \date{1 November 2026}
-\title[Teori Aproksimasi]{Aproksimasi Terbaik (Karakterisasi Direct)}
+\title[Teori Aproksimasi]{Aproksimasi Terbaik (Karakterisasi Langsung)}
 \author[Tetew]{Teosofi Hidayah Agung}
 \institute[Matematika ITS]{Matematika ITS}
 
@@ -140,7 +140,7 @@
   \titlepage
 \end{frame}
 
-\section{Karakterisasi Direct}
+\section{Karakterisasi Langsung}
 \subsection{Definisi 3.49}
 
 \begin{frame}[allowframebreaks=1]{\insertsection}{\insertsubsection}
@@ -178,31 +178,31 @@
     \item Ambil $0<h_1<h_2$. Karena
           \begin{equation*}
             u+h_1v=\frac{h_2-h_1}{h_2}u
-                   +\frac{h_1}{h_2}(u+h_2v),
+            +\frac{h_1}{h_2}(u+h_2v),
           \end{equation*}
           kekonveksan $\varphi$ memberikan
           \begin{align*}
             \varphi(u+h_1v)
-             &\leq\left(1-\frac{h_1}{h_2}\right)\varphi(u)
-                   +\frac{h_1}{h_2}\varphi(u+h_2v),\\
+             & \leq\left(1-\frac{h_1}{h_2}\right)\varphi(u)
+            +\frac{h_1}{h_2}\varphi(u+h_2v),                              \\
             \varphi(u+h_1v)-\varphi(u)
-             &\leq\frac{h_1}{h_2}\bigl(\varphi(u+h_2v)-\varphi(u)\bigr),\\
+             & \leq\frac{h_1}{h_2}\bigl(\varphi(u+h_2v)-\varphi(u)\bigr), \\
             \frac{\varphi(u+h_1v)-\varphi(u)}{h_1}
-             &\leq\frac{\varphi(u+h_2v)-\varphi(u)}{h_2}.
+             & \leq\frac{\varphi(u+h_2v)-\varphi(u)}{h_2}.
           \end{align*}
           Jadi, $D_{u,v}(h_1)\leq D_{u,v}(h_2)$: fungsi ini monoton tidak turun terhadap $h$.
 
     \item Untuk $h_1,h_2>0$, tuliskan
           \begin{equation*}
             u=\frac{h_2}{h_1+h_2}(u-h_1v)
-              +\frac{h_1}{h_1+h_2}(u+h_2v).
+            +\frac{h_1}{h_1+h_2}(u+h_2v).
           \end{equation*}
           Dari kekonveksan dan perkalian dengan $h_1+h_2>0$,
           \begin{align*}
             (h_1+h_2)\varphi(u)
-             &\leq h_2\varphi(u-h_1v)+h_1\varphi(u+h_2v),\\
+             & \leq h_2\varphi(u-h_1v)+h_1\varphi(u+h_2v),     \\
             h_2\bigl(\varphi(u)-\varphi(u-h_1v)\bigr)
-             &\leq h_1\bigl(\varphi(u+h_2v)-\varphi(u)\bigr).
+             & \leq h_1\bigl(\varphi(u+h_2v)-\varphi(u)\bigr).
           \end{align*}
           Setelah dibagi dengan $h_1h_2$,
           \begin{equation}\label{eq:3.33}
@@ -267,9 +267,9 @@
           Jika $\alpha>0$, substitusi $t=\alpha h$ memberikan
           \begin{align*}
             \varphi'_+(u,\alpha v)
-             &=\lim_{h\downarrow0}\frac{\varphi(u+\alpha hv)-\varphi(u)}h\\
-             &=\alpha\lim_{t\downarrow0}\frac{\varphi(u+tv)-\varphi(u)}t
-              =\alpha\varphi'_+(u,v).
+             & =\lim_{h\downarrow0}\frac{\varphi(u+\alpha hv)-\varphi(u)}h \\
+             & =\alpha\lim_{t\downarrow0}\frac{\varphi(u+tv)-\varphi(u)}t
+            =\alpha\varphi'_+(u,v).
           \end{align*}
 
     \item Untuk $h>0$, gunakan
@@ -279,18 +279,18 @@
           Kekonveksan $\varphi$ menghasilkan
           \begin{align*}
             \varphi(u+h(v+w))
-             &\leq\tfrac12\varphi(u+2hv)+\tfrac12\varphi(u+2hw),\\
+             & \leq\tfrac12\varphi(u+2hv)+\tfrac12\varphi(u+2hw), \\
             \frac{\varphi(u+h(v+w))-\varphi(u)}h
-             &\leq\frac{\varphi(u+2hv)-\varphi(u)}{2h}
-                +\frac{\varphi(u+2hw)-\varphi(u)}{2h}.
+             & \leq\frac{\varphi(u+2hv)-\varphi(u)}{2h}
+            +\frac{\varphi(u+2hw)-\varphi(u)}{2h}.
           \end{align*}
           Dengan mengambil limit $h\downarrow0$, diperoleh pernyataan $(b)$.
 
     \item Untuk $\lambda\in[0,1]$, gunakan $(b)$ lalu $(a)$:
           \begin{align*}
             \varphi'_+(u,\lambda v+(1-\lambda)w)
-             &\leq\varphi'_+(u,\lambda v)+\varphi'_+(u,(1-\lambda)w)\\
-             &=\lambda\varphi'_+(u,v)+(1-\lambda)\varphi'_+(u,w).
+             & \leq\varphi'_+(u,\lambda v)+\varphi'_+(u,(1-\lambda)w) \\
+             & =\lambda\varphi'_+(u,v)+(1-\lambda)\varphi'_+(u,w).
           \end{align*}
           Ini adalah definisi kekonveksan terhadap argumen arah. \qed
   \end{enumerate}
@@ -318,8 +318,8 @@
           Definisikan
           \begin{equation*}
             G(t):=\begin{cases}
-              \dfrac{F(t)-F(x)}{t-x},&t\neq x,\\[4pt]
-              F'(x),&t=x.
+              \dfrac{F(t)-F(x)}{t-x}, & t\neq x, \\[4pt]
+              F'(x),                  & t=x.
             \end{cases}
           \end{equation*}
           Definisi turunan $F'(x)$ menjamin $G(t)\to F'(x)$ saat $t\to x$. Jadi, $G(x_h)\to F'(x)$.
@@ -332,9 +332,9 @@
           Kedua faktor di ruas kanan memiliki limit berhingga, sehingga
           \begin{align*}
             (F\circ\varphi)'_+(u,v)
-             &=\left(\lim_{h\downarrow0}G(x_h)\right)
-               \left(\lim_{h\downarrow0}\frac{\varphi(u+hv)-\varphi(u)}h\right)\\
-             &=F'(\varphi(u))\,\varphi'_+(u,v).
+             & =\left(\lim_{h\downarrow0}G(x_h)\right)
+            \left(\lim_{h\downarrow0}\frac{\varphi(u+hv)-\varphi(u)}h\right) \\
+             & =F'(\varphi(u))\,\varphi'_+(u,v).
           \end{align*}
           Ini membuktikan keberadaan turunan sekaligus rumusnya. \qed
   \end{enumerate}
@@ -371,9 +371,9 @@
           Berdasarkan \myref{thm:3.50}, turunan adalah infimum hasil bagi selisih. Untuk setiap $u\in K$,
           \begin{align*}
             0\leq\varphi'_+(u_0,u-u_0)
-             &\leq D_{u_0,u-u_0}(1)\\
-             &=\varphi(u_0+(u-u_0))-\varphi(u_0)\\
-             &=\varphi(u)-\varphi(u_0).
+             & \leq D_{u_0,u-u_0}(1)              \\
+             & =\varphi(u_0+(u-u_0))-\varphi(u_0) \\
+             & =\varphi(u)-\varphi(u_0).
           \end{align*}
           Jadi, $\varphi(u_0)\leq\varphi(u)$ untuk semua $u\in K$. Karena $u_0\in K$, diperoleh $\varphi(u_0)=\inf_{u\in K}\varphi(u)$. \qed
   \end{enumerate}
@@ -396,9 +396,9 @@
   Untuk $\lambda\in[0,1]$,
   \begin{align*}
     \varphi_f(\lambda v_1+(1-\lambda)v_2)
-     &=\|\lambda(v_1-f)+(1-\lambda)(v_2-f)\|\\
-     &\leq\lambda\|v_1-f\|+(1-\lambda)\|v_2-f\|\\
-     &=\lambda\varphi_f(v_1)+(1-\lambda)\varphi_f(v_2).
+     & =\|\lambda(v_1-f)+(1-\lambda)(v_2-f)\|            \\
+     & \leq\lambda\|v_1-f\|+(1-\lambda)\|v_2-f\|         \\
+     & =\lambda\varphi_f(v_1)+(1-\lambda)\varphi_f(v_2).
   \end{align*}
   Jadi, $\varphi_f$ juga konveks. Untuk turunan fungsional norma, gunakan notasi
   \begin{equation*}
@@ -431,11 +431,11 @@
     \item Untuk setiap $s\in\mathcal{S}$,
           \begin{align*}
             (\varphi_f)'_+(s^*,s-s^*)
-             &=\lim_{h\downarrow0}
-               \frac{\|s^*+h(s-s^*)-f\|-\|s^*-f\|}{h}\\
-             &=\lim_{h\downarrow0}
-               \frac{\|(s^*-f)+h(s-s^*)\|-\|s^*-f\|}{h}\\
-             &=\|\cdot\|'_+(s^*-f,s-s^*).
+             & =\lim_{h\downarrow0}
+            \frac{\|s^*+h(s-s^*)-f\|-\|s^*-f\|}{h}   \\
+             & =\lim_{h\downarrow0}
+            \frac{\|(s^*-f)+h(s-s^*)\|-\|s^*-f\|}{h} \\
+             & =\|\cdot\|'_+(s^*-f,s-s^*).
           \end{align*}
           Substitusi ini membuktikan kedua arah ekuivalensi. \qed
   \end{enumerate}
@@ -496,10 +496,10 @@
           Terapkan ketunggalan kuat pada $s_h$:
           \begin{align*}
             \|s_h-f\|-\|s^*-f\|
-             &\geq\alpha\|s_h-s^*\|
-              =\alpha h\|s-s^*\|,\\
+             & \geq\alpha\|s_h-s^*\|
+            =\alpha h\|s-s^*\|,      \\
             \frac{\|(s^*-f)+h(s-s^*)\|-\|s^*-f\|}{h}
-             &\geq\alpha\|s-s^*\|.
+             & \geq\alpha\|s-s^*\|.
           \end{align*}
           Ambil limit $h\downarrow0$ untuk memperoleh $(b)$ dengan konstanta $\alpha$ yang sama.
 
@@ -507,9 +507,9 @@
           Norma merupakan fungsional konveks. Berdasarkan \myref{thm:3.50}, untuk setiap $s\in\mathcal{S}$,
           \begin{align*}
             \alpha\|s-s^*\|
-             &\leq\|\cdot\|'_+(s^*-f,s-s^*)\\
-             &\leq\|(s^*-f)+(s-s^*)\|-\|s^*-f\|\\
-             &=\|s-f\|-\|s^*-f\|.
+             & \leq\|\cdot\|'_+(s^*-f,s-s^*)     \\
+             & \leq\|(s^*-f)+(s-s^*)\|-\|s^*-f\| \\
+             & =\|s-f\|-\|s^*-f\|.
           \end{align*}
           Ini tepat syarat pada \myref{def:3.57}. \qed
   \end{enumerate}
@@ -540,10 +540,10 @@
           Dua penggunaan ketaksamaan segitiga menghasilkan
           \begin{align*}
             \|s_g^*-f\|
-             &\leq\|s_g^*-g\|+\|g-f\|\\
-             &\leq\|s_f^*-g\|+\|g-f\|\\
-             &\leq\|s_f^*-f\|+\|f-g\|+\|g-f\|\\
-             &=\|s_f^*-f\|+2\|g-f\|.
+             & \leq\|s_g^*-g\|+\|g-f\|         \\
+             & \leq\|s_f^*-g\|+\|g-f\|         \\
+             & \leq\|s_f^*-f\|+\|f-g\|+\|g-f\| \\
+             & =\|s_f^*-f\|+2\|g-f\|.
           \end{align*}
     \item Substitusikan batas ini pada butir pertama:
           \begin{equation*}
@@ -576,16 +576,16 @@
     \item Sifat hasil kali dalam memberikan
           \begin{align*}
             \|u+hv\|^2
-             &=(u+hv,u+hv)\\
-             &=(u,u)+h(u,v)+h(v,u)+h^2(v,v)\\
-             &=\|u\|^2+2h(u,v)+h^2\|v\|^2.
+             & =(u+hv,u+hv)                  \\
+             & =(u,u)+h(u,v)+h(v,u)+h^2(v,v) \\
+             & =\|u\|^2+2h(u,v)+h^2\|v\|^2.
           \end{align*}
           Oleh karena itu,
           \begin{align*}
             (\|\cdot\|^2)'_+(u,v)
-             &=\lim_{h\downarrow0}\frac{\|u+hv\|^2-\|u\|^2}{h}\\
-             &=\lim_{h\downarrow0}\bigl(2(u,v)+h\|v\|^2\bigr)
-              =2(u,v).
+             & =\lim_{h\downarrow0}\frac{\|u+hv\|^2-\|u\|^2}{h} \\
+             & =\lim_{h\downarrow0}\bigl(2(u,v)+h\|v\|^2\bigr)
+            =2(u,v).
           \end{align*}
     \item Karena $u\neq0$, maka $\|u\|>0$. Substitusi ke \eqref{eq:3.35} memberikan
           \begin{equation*}
@@ -649,7 +649,7 @@
     \begin{equation*}
       \|\cdot\|'_{\infty,+}(u,v)
       =\max_{\substack{x\in\Omega\\|u(x)|=\|u\|_\infty}}
-       v(x)\sgn(u(x)).
+      v(x)\sgn(u(x)).
     \end{equation*}
   \end{teorema}
   \textit{Bukti.}
@@ -675,9 +675,9 @@
     \item Ambil $x\in E$ dan $h>0$ dengan $hV<M$. Karena $h|v(x)|<|u(x)|$, \eqref{eq:3.36} memberikan
           \begin{align*}
             D(h)
-             &\geq\frac{|u(x)+hv(x)|-|u(x)|}{h}\\
-             &=\frac{|u(x)|+hv(x)\sgn(u(x))-|u(x)|}{h}\\
-             &=v(x)\sgn(u(x)).
+             & \geq\frac{|u(x)+hv(x)|-|u(x)|}{h}        \\
+             & =\frac{|u(x)|+hv(x)\sgn(u(x))-|u(x)|}{h} \\
+             & =v(x)\sgn(u(x)).
           \end{align*}
           Ambil limit $h\downarrow0$. Karena $x\in E$ sebarang,
           \begin{equation*}
@@ -690,10 +690,10 @@
           \end{equation*}
           Kekompakan memberikan subsekuens $x_{n_k}\to x^*\in\Omega$. Selain itu,
           \begin{align*}
-            M-h_nV&\leq\|u+h_nv\|_\infty,\\
+            M-h_nV & \leq\|u+h_nv\|_\infty,             \\
             |u(x_n)|
-             &\geq|u(x_n)+h_nv(x_n)|-h_n|v(x_n)|\\
-             &\geq M-2h_nV.
+                   & \geq|u(x_n)+h_nv(x_n)|-h_n|v(x_n)| \\
+                   & \geq M-2h_nV.
           \end{align*}
           Karena $|u(x_n)|\leq M$, diperoleh
           \begin{equation*}
@@ -705,9 +705,9 @@
           Untuk $k$ cukup besar, $|u(x_{n_k})|>M/2$ dan $h_{n_k}V<M/2$. Maka \eqref{eq:3.36} dapat digunakan di $x_{n_k}$:
           \begin{align*}
             D(h_{n_k})
-             &=\frac{|u(x_{n_k})+h_{n_k}v(x_{n_k})|-M}{h_{n_k}}\\
-             &\leq\frac{|u(x_{n_k})+h_{n_k}v(x_{n_k})|-|u(x_{n_k})|}{h_{n_k}}\\
-             &=v(x_{n_k})\sgn(u(x_{n_k})).
+             & =\frac{|u(x_{n_k})+h_{n_k}v(x_{n_k})|-M}{h_{n_k}}               \\
+             & \leq\frac{|u(x_{n_k})+h_{n_k}v(x_{n_k})|-|u(x_{n_k})|}{h_{n_k}} \\
+             & =v(x_{n_k})\sgn(u(x_{n_k})).
           \end{align*}
           Karena $u(x_{n_k})\to u(x^*)\neq0$, tandanya akhirnya sama dengan tanda $u(x^*)$. Dengan mengambil limit,
           \begin{equation*}
@@ -736,7 +736,7 @@
     \begin{equation}\label{eq:3.37}
       \|\cdot\|'_{1,+}(u,v)
       =\int_{\Omega_+}v(x)\sgn(u(x))\,dx
-       +\int_{\Omega_0}|v(x)|\,dx.
+      +\int_{\Omega_0}|v(x)|\,dx.
     \end{equation}
   \end{teorema}
 \end{frame}
@@ -751,9 +751,9 @@
     \item Jika $x\in\Omega_0$, maka $q_h(x)=|v(x)|$. Pemisahan integral memberikan
           \begin{align}
             \frac{\|u+hv\|_1-\|u\|_1}{h}
-             &=\int_\Omega q_h(x)\,dx\nonumber\\
-             &=\frac1h\int_{\Omega_+}\bigl(|u+hv|-|u|\bigr)\,dx
-               +\int_{\Omega_0}|v|\,dx.\label{eq:3.38}
+             & =\int_\Omega q_h(x)\,dx\nonumber                  \\
+             & =\frac1h\int_{\Omega_+}\bigl(|u+hv|-|u|\bigr)\,dx
+            +\int_{\Omega_0}|v|\,dx.\label{eq:3.38}
           \end{align}
 
     \item Definisikan
@@ -768,9 +768,9 @@
           pemisahan $\Omega_+=\Omega_h\cup E_h$ menghasilkan
           \begin{align}
             \int_{\Omega_+}q_h(x)\,dx
-             &=\int_\Omega\chi_{\Omega_h}(x)v(x)\sgn(u(x))\,dx\nonumber\\
-             &\quad+\frac1h\int_\Omega\chi_{E_h}(x)
-                  \bigl(|u(x)+hv(x)|-|u(x)|\bigr)\,dx.\label{eq:3.39}
+             & =\int_\Omega\chi_{\Omega_h}(x)v(x)\sgn(u(x))\,dx\nonumber \\
+             & \quad+\frac1h\int_\Omega\chi_{E_h}(x)
+            \bigl(|u(x)+hv(x)|-|u(x)|\bigr)\,dx.\label{eq:3.39}
           \end{align}
 
     \item Dua arah ketaksamaan segitiga memberikan
@@ -782,9 +782,9 @@
           Jadi, suku sisa pada $E_h$ memenuhi
           \begin{align}
             \left|\int_{E_h}(|u+hv|-|u|)\,dx\right|
-             &\leq\int_{E_h}\bigl||u+hv|-|u|\bigr|\,dx\nonumber\\
-             &\leq h\int_{E_h}|v|\,dx
-              \leq hV\mu(E_h).\label{eq:3.40}
+             & \leq\int_{E_h}\bigl||u+hv|-|u|\bigr|\,dx\nonumber \\
+             & \leq h\int_{E_h}|v|\,dx
+            \leq hV\mu(E_h).\label{eq:3.40}
           \end{align}
 
     \item Himpunan $E_h$ dapat ditulis sebagai
@@ -819,9 +819,9 @@
           Sementara itu,
           \begin{align*}
             \left|\int_{\Omega_+}v\sgn(u)\,dx
-                  -\int_{\Omega_h}v\sgn(u)\,dx\right|
-             &=\left|\int_{E_h}v\sgn(u)\,dx\right|\\
-             &\leq V\mu(E_h)\longrightarrow0.
+            -\int_{\Omega_h}v\sgn(u)\,dx\right|
+             & =\left|\int_{E_h}v\sgn(u)\,dx\right| \\
+             & \leq V\mu(E_h)\longrightarrow0.
           \end{align*}
           Ambil limit pada \eqref{eq:3.38} dan \eqref{eq:3.39}. Suku pada $\Omega_0$ tidak bergantung pada $h$, sehingga diperoleh \eqref{eq:3.37}. \qed
   \end{enumerate}
@@ -849,9 +849,9 @@
     \item Dengan $\Omega_0=\{u=0\}$ dan $\Omega_+=\Omega\setminus\Omega_0$, untuk $h>0$ berlaku
           \begin{align}
             \frac{\varphi^p(u+hv)-\varphi^p(u)}h
-             &=\frac1h\int_\Omega\bigl(|u+hv|^p-|u|^p\bigr)\,dx\nonumber\\
-             &=\frac1h\int_{\Omega_+}\bigl(|u+hv|^p-|u|^p\bigr)\,dx
-               +h^{p-1}\int_{\Omega_0}|v|^p\,dx.\label{eq:3.42}
+             & =\frac1h\int_\Omega\bigl(|u+hv|^p-|u|^p\bigr)\,dx\nonumber \\
+             & =\frac1h\int_{\Omega_+}\bigl(|u+hv|^p-|u|^p\bigr)\,dx
+            +h^{p-1}\int_{\Omega_0}|v|^p\,dx.\label{eq:3.42}
           \end{align}
           Karena $p-1>0$ dan integral terakhir berhingga, suku pada $\Omega_0$ menuju nol.
 
@@ -871,7 +871,7 @@
           Karena $F'$ kontinu pada interval kompak ini, $F'$ kontinu seragam. Dengan
           \begin{equation*}
             \omega(\delta):=sup_{\substack{a,b\in[-M,M]\\|a-b|\leq\delta}}
-                            |F'(a)-F'(b)|,
+            |F'(a)-F'(b)|,
           \end{equation*}
           berlaku $\omega(\delta)\to0$ saat $\delta\downarrow0$.
 
@@ -882,10 +882,10 @@
           \end{equation*}
           Jika $v(x)=0$, kesamaan ini tetap berlaku dengan $\xi_h(x)=u(x)$. Karena $|\xi_h(x)-u(x)|\leq hV$,
           \begin{align*}
-            q_{p,h}(x)&=p|u(x)|^{p-1}v(x)\sgn(u(x))+r_h(x),\\
+            q_{p,h}(x) & =p|u(x)|^{p-1}v(x)\sgn(u(x))+r_h(x), \\
             |r_h(x)|
-             &=|F'(\xi_h(x))-F'(u(x))|\,|v(x)|\\
-             &\leq V\omega(hV)\longrightarrow0.
+                       & =|F'(\xi_h(x))-F'(u(x))|\,|v(x)|     \\
+                       & \leq V\omega(hV)\longrightarrow0.
           \end{align*}
           Batas ini tidak bergantung pada $x$, sehingga sisanya menuju nol secara seragam.
 
@@ -915,8 +915,8 @@
           Di sini $\mu(E_h)\to0$ telah dibuktikan pada \myref{thm:3.65}. Untuk suku utama,
           \begin{align*}
             \left|p\int_{\Omega_+}|u|^{p-1}v\sgn(u)\,dx
-                  -p\int_{\Omega_h}|u|^{p-1}v\sgn(u)\,dx\right|
-             &\leq pU^{p-1}V\mu(E_h)\longrightarrow0.
+            -p\int_{\Omega_h}|u|^{p-1}v\sgn(u)\,dx\right|
+             & \leq pU^{p-1}V\mu(E_h)\longrightarrow0.
           \end{align*}
           Dengan mengambil limit pada \eqref{eq:3.42}--\eqref{eq:3.45}, diperoleh
           \begin{equation*}
@@ -936,7 +936,7 @@
     \begin{equation*}
       \|\cdot\|'_{p,+}(u,v)
       =\frac{1}{\|u\|_p^{p-1}}
-       \int_\Omega|u(x)|^{p-1}v(x)\sgn(u(x))\,dx.
+      \int_\Omega|u(x)|^{p-1}v(x)\sgn(u(x))\,dx.
     \end{equation*}
   \end{teorema}
   \textit{Bukti.}
@@ -963,10 +963,10 @@
     \item Syarat $\|u\|_p>0$ memungkinkan pembagian dengan $p\varphi(u)^{p-1}$. Dengan \myref{lem:3.66},
           \begin{align*}
             \varphi'_+(u,v)
-             &=\frac{(\varphi^p)'_+(u,v)}{p\varphi(u)^{p-1}}\\
-             &=\frac{p\displaystyle\int_\Omega|u|^{p-1}v\sgn(u)\,dx}
-                     {p\|u\|_p^{p-1}}\\
-             &=\frac1{\|u\|_p^{p-1}}\int_\Omega|u|^{p-1}v\sgn(u)\,dx.
+             & =\frac{(\varphi^p)'_+(u,v)}{p\varphi(u)^{p-1}}          \\
+             & =\frac{p\displaystyle\int_\Omega|u|^{p-1}v\sgn(u)\,dx}
+                {p\|u\|_p^{p-1}}   \\
+             & =\frac1{\|u\|_p^{p-1}}\int_\Omega|u|^{p-1}v\sgn(u)\,dx.
           \end{align*}
           Karena $\varphi'_+(u,v)=\|\cdot\|'_{p,+}(u,v)$, teorema terbukti. \qed
   \end{enumerate}
