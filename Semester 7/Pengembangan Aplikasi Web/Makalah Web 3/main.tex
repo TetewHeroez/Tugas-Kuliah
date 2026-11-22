@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================
+% Packages
+% =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{float}
+\usepackage{minted}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{caption}
+
+
+% =====================
+% BibLaTeX
+% =====================
+\usepackage[backend=biber,style=ieee]{biblatex}
+\usepackage[indonesian]{babel}
+\addbibresource{references.bib}
+
+\onehalfspacing
+
+% =====================
+% Title
+% =====================
+\title{Analisis Optimasi Efisiensi Gas pada Smart Contract Voting Berbasis Solidity}
+\author{\textbf{Anggota Kelompok 2}:\\
+Teosofi Hidayah Agung (5002221132)\\
+Arnelita Putri Febrianti (5002221112)\\
+Eka Nur Fitriawati (5002221121)\\
+Gabriella Alfa Indahsari (5002221039)\\
+Siti Nisrina Salsabila (5002221140)
+}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Smart contract pada platform Ethereum memerlukan biaya gas untuk proses deployment dan eksekusi fungsi. Biaya ini dipengaruhi oleh kompleksitas algoritma, jumlah operasi penyimpanan, serta struktur data yang digunakan. Penelitian ini menganalisis pengaruh perubahan algoritma terhadap efisiensi gas pada sebuah smart contract voting berbasis Solidity. Studi kasus dilakukan pada kontrak \textit{Election} yang diadaptasi dari proyek open-source. Fokus optimasi diarahkan pada penghilangan perhitungan iteratif dan pengurangan overhead eksekusi dengan pendekatan pembaruan inkremental. Hasil eksperimen menunjukkan bahwa optimasi algoritmik mampu menurunkan \textit{execution cost} secara signifikan tanpa mengubah perilaku fungsional sistem.
+\end{abstract}
+
+\noindent\textbf{Kata kunci:} Ethereum, Solidity, smart contract, gas optimization, voting system.
+
+% =====================
+\section{Pendahuluan}
+
+Perkembangan teknologi blockchain mendorong munculnya berbagai aplikasi
+terdesentralisasi yang mengandalkan smart contract sebagai komponen utama
+logika bisnis. Pada platform Ethereum, setiap eksekusi smart contract
+dijalankan oleh Ethereum Virtual Machine (EVM) dan dikenakan biaya dalam
+satuan gas. Biaya ini harus dibayarkan oleh pengguna setiap kali melakukan
+transaksi, sehingga desain smart contract yang tidak efisien dapat
+menyebabkan biaya operasional yang tinggi dan membatasi adopsi aplikasi
+tersebut \cite{wood2019ethereum}.
+
+Salah satu aplikasi yang sering diusulkan untuk diimplementasikan menggunakan
+blockchain adalah sistem pemungutan suara elektronik (\textit{e-voting}).
+Penggunaan blockchain pada sistem voting menawarkan keunggulan berupa
+transparansi, ketertelusuran, dan ketahanan terhadap manipulasi data.
+Namun, implementasi e-voting berbasis smart contract memiliki tantangan
+tersendiri karena proses pemungutan suara melibatkan banyak transaksi,
+di mana setiap pemilih harus berinteraksi langsung dengan kontrak melalui
+fungsi yang mengubah state blockchain.
+
+Dalam konteks tersebut, efisiensi algoritma smart contract menjadi aspek yang
+sangat penting. Setiap operasi tambahan, seperti perulangan yang tidak perlu
+atau akses penyimpanan yang berlebihan, akan meningkatkan konsumsi gas dan
+secara langsung membebani pengguna sistem. Laporan industri Web3 juga
+menekankan bahwa keterbatasan ruang blok dan biaya komputasi menjadikan
+optimasi smart contract sebagai kebutuhan praktis, bukan sekadar peningkatan
+performa teknis \cite{elkouri2023web3}.
+
+Penelitian ini berfokus pada analisis efisiensi gas pada sebuah smart contract
+voting berbasis Ethereum dengan meninjau dampak perubahan algoritma terhadap
+konsumsi gas. Secara khusus, penelitian ini membandingkan konsumsi gas sebelum
+dan sesudah dilakukan optimasi algoritmik pada fungsi-fungsi utama smart
+contract, tanpa mengubah perilaku fungsional sistem voting. Dengan pendekatan
+ini, penelitian diharapkan dapat memberikan gambaran empiris mengenai sejauh
+mana optimasi algoritma sederhana dapat meningkatkan efisiensi gas pada
+aplikasi e-voting berbasis smart contract.
+
+
+% =====================
+\section{Tinjauan Pustaka}
+
+Ethereum merupakan platform blockchain yang mendukung eksekusi \textit{smart contract} melalui Ethereum Virtual Machine (EVM). Setiap instruksi yang dijalankan pada EVM memiliki biaya komputasi yang dinyatakan dalam satuan gas. Mekanisme gas ini berfungsi sebagai sistem ekonomi untuk membatasi penggunaan sumber daya jaringan serta mencegah terjadinya eksekusi kontrak yang tidak berhenti atau bersifat eksploitatif \cite{wood2019ethereum}. Dengan demikian, efisiensi penggunaan gas menjadi aspek krusial dalam pengembangan smart contract.
+
+Dokumentasi resmi Ethereum menjelaskan bahwa biaya gas terutama dipengaruhi oleh operasi penyimpanan data ke dalam blockchain. Operasi seperti \texttt{SSTORE} dan \texttt{SLOAD} memiliki biaya gas yang relatif tinggi dibandingkan operasi aritmetika atau logika sederhana. Oleh karena itu, desain smart contract yang tidak efisien dalam mengelola penyimpanan dapat menyebabkan biaya transaksi yang signifikan bagi pengguna \cite{wood2019ethereum}.
+
+Seiring dengan meningkatnya kompleksitas aplikasi terdesentralisasi, berbagai penelitian telah dilakukan untuk mengkaji teknik optimasi efisiensi gas pada smart contract. Brandstätter \textit{dkk.} \cite{brandstatter2020characterizing} melakukan studi komprehensif terhadap pola-pola optimasi yang umum digunakan dalam pengembangan smart contract Solidity. Penelitian tersebut mengidentifikasi bahwa pengurangan loop iteratif, penghindaran operasi penyimpanan yang tidak perlu, serta pemilihan struktur data yang tepat dapat memberikan penghematan gas yang konsisten.
+
+Lebih lanjut, Brandstätter \textit{dkk.} menunjukkan bahwa optimasi algoritmik memiliki dampak yang lebih signifikan dibandingkan optimasi sintaksis semata. Fungsi-fungsi yang sering dipanggil, terutama yang mengubah state blockchain, menjadi target utama optimasi karena akumulasi konsumsi gas dapat meningkat secara drastis seiring dengan bertambahnya jumlah pengguna dan transaksi \cite{brandstatter2020characterizing}.
+
+Dari perspektif yang lebih luas, laporan industri mengenai Web3 menegaskan bahwa keterbatasan \textit{block space} pada jaringan blockchain menjadikan efisiensi komputasi sebagai isu fundamental. Setiap operasi yang dieksekusi oleh smart contract secara langsung berdampak pada biaya yang harus ditanggung oleh pengguna jaringan \cite{elkouri2023web3}. Hal ini mendorong pengembang untuk merancang smart contract yang tidak hanya benar secara fungsional, tetapi juga efisien secara komputasional.
+
+% =====================
+\section{Metodologi Penelitian}
+
+Bab ini menjelaskan metode penelitian yang digunakan untuk menganalisis
+efisiensi gas pada smart contract voting berbasis Ethereum. Metodologi
+difokuskan pada perbandingan konsumsi gas sebelum dan sesudah dilakukan
+optimasi algoritmik, dengan menjaga agar perilaku fungsional sistem tetap
+konsisten.
+
+\subsection{Objek Penelitian}
+
+Objek penelitian ini adalah smart contract \textit{Election} yang diadaptasi
+dari proyek open-source \cite{mehta2021blockchainvoting}. Kontrak tersebut
+merepresentasikan sistem voting sederhana yang menyediakan fungsionalitas
+utama berupa penambahan kandidat, proses pemungutan suara, serta penentuan
+kandidat pemenang.
+
+Dalam penelitian ini digunakan dua versi smart contract, yaitu versi awal
+(sebelum optimasi) dan versi optimasi. Kedua versi kontrak memiliki
+fungsionalitas yang sama dari sudut pandang pengguna, sehingga perbedaan
+konsumsi gas yang diamati dapat dikaitkan langsung dengan perubahan algoritma
+dan struktur data yang diterapkan.
+
+\subsection{Lingkungan Eksperimen}
+
+Eksperimen dilakukan menggunakan Remix IDE dengan lingkungan Ethereum Virtual
+Machine (Remix VM). Pemilihan Remix VM bertujuan untuk menyediakan lingkungan
+eksekusi yang terkontrol dan konsisten, tanpa dipengaruhi oleh fluktuasi
+jaringan publik Ethereum.
+
+Seluruh pengukuran konsumsi gas difokuskan pada \textit{execution cost}, yaitu
+jumlah gas yang digunakan untuk mengeksekusi instruksi EVM pada smart contract.
+\textit{Transaction cost} tidak dijadikan acuan utama karena nilai tersebut
+dipengaruhi oleh biaya dasar transaksi dan parameter eksternal lainnya.
+
+\subsection{Skenario Pengujian}
+
+Untuk memastikan perbandingan yang adil antara versi awal dan versi optimasi,
+eksperimen dilakukan dengan skenario pengujian yang identik pada kedua versi
+kontrak. Skenario pengujian meliputi langkah-langkah berikut:
+\begin{enumerate}
+\item Deployment smart contract ke lingkungan Remix VM.
+\item Penambahan satu kandidat menggunakan fungsi \texttt{addCandidate}.
+\item Pemberian satu suara menggunakan fungsi \texttt{vote}.
+\end{enumerate}
+
+Setiap fungsi yang mengubah state blockchain dieksekusi satu kali untuk
+menghindari bias akibat pengulangan transaksi. Nilai konsumsi gas dicatat dari
+hasil eksekusi transaksi pada Remix IDE.
+
+\subsection{Pendekatan Optimasi Algoritmik}
+
+Optimasi dilakukan pada tingkat algoritma dengan tujuan menurunkan kompleksitas
+perhitungan dan mengurangi jumlah akses penyimpanan. Pendekatan optimasi yang
+diterapkan meliputi:
+\begin{enumerate}
+\item Menghilangkan perhitungan iteratif pada fungsi penentuan kandidat pemenang.
+\item Mengubah pendekatan \textit{compute-on-read} menjadi \textit{compute-on-write},
+      di mana perhitungan dilakukan saat perubahan state terjadi.
+\item Menyimpan kandidat dengan jumlah suara terbanyak secara inkremental selama
+      proses voting berlangsung.
+\end{enumerate}
+
+Dengan pendekatan ini, fungsi \texttt{winnerCandidate} tidak lagi melakukan
+iterasi terhadap seluruh kandidat, melainkan hanya mengembalikan nilai yang
+telah disimpan.
+
+\subsection{Metode Analisis Data}
+
+Data konsumsi gas yang diperoleh dari hasil eksperimen dianalisis secara
+komparatif antara versi awal dan versi optimasi. Analisis difokuskan pada:
+\begin{itemize}
+\item Perbandingan konsumsi gas setiap fungsi transaksi.
+\item Perbandingan total konsumsi gas dalam satu siklus penggunaan kontrak.
+\item Identifikasi sumber penghematan gas berdasarkan perubahan algoritma dan
+      arsitektur kontrak.
+\end{itemize}
+
+Hasil analisis disajikan dalam bentuk tabel dan dibahas secara deskriptif untuk
+menjelaskan hubungan antara perubahan algoritma dan efisiensi gas yang
+diperoleh.
+
+
+% =====================
+\section{Implementasi Optimasi}
+Bagian ini menyajikan hasil implementasi optimasi algoritmik pada smart contract
+voting serta perbandingan konsumsi gas antara versi awal dan versi optimasi.
+
+\subsection{Versi Awal}
+Pada versi awal, sistem voting menggunakan kontrak factory \texttt{ElectionFact} untuk membuat kontrak \texttt{Election}. Selain itu, penentuan pemenang dilakukan secara iteratif dengan melakukan perulangan terhadap seluruh kandidat. Fungsi-fungsi yang mengubah state blockchain dieksekusi melalui transaksi (\textit{transact}) dan konsumsi gas diukur menggunakan nilai \textit{execution cost}.
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Fungsi} & \textbf{Execution Cost (gas)} \\
+\hline
+Deploy \texttt{ElectionFact} & 1,715,999 \\
+\hline
+\texttt{createElection} & 1,294,955 \\
+\hline
+\texttt{addCandidate} & 117,807 \\
+\hline
+\texttt{vote} & 51,644 \\
+\hline
+\end{tabular}
+\caption{Konsumsi Gas Versi Awal}
+\label{tab:gas-awal}
+\end{table}
+
+
+\subsection{Versi Optimasi}
+Pada versi optimasi, kontrak \texttt{Election} dideploy secara langsung tanpa menggunakan kontrak factory. Selain itu, algoritma penentuan pemenang diubah menjadi pendekatan inkremental sehingga tidak lagi memerlukan iterasi terhadap seluruh kandidat. Dengan perubahan ini, jumlah transaksi berkurang dan konsumsi gas menjadi lebih efisien.
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Fungsi} & \textbf{Execution Cost (gas)} \\
+\hline
+Deploy \texttt{Election} & 891,639 \\
+\hline
+\texttt{addCandidate} & 100,807 \\
+\hline
+\texttt{vote} & 52,960 \\
+\hline
+\end{tabular}
+\caption{Konsumsi Gas Versi Optimasi}
+\label{tab:gas-opt}
+\end{table}
+
+\subsection{Total Konsumsi Gas}
+
+Berdasarkan hasil pengukuran pada versi awal dan versi optimasi, total konsumsi gas dihitung sebagai penjumlahan seluruh \textit{execution cost} dari transaksi yang diperlukan dalam satu siklus penggunaan smart contract.
+
+\begin{table}[h]
+\centering
+\caption{Perbandingan Total Konsumsi Gas}
+\label{tab:totalgas}
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Versi} & \textbf{Total Execution Cost (gas)} \\
+\hline
+Versi Awal & 3,180,405 \\
+\hline
+Versi Optimasi & 1,045,406 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+% =====================
+\section{Hasil dan Pembahasan}
+
+Bab ini membahas hasil eksperimen konsumsi gas yang telah dipaparkan pada Bab 4 serta mengaitkannya dengan perubahan desain dan algoritma pada smart contract. Pembahasan difokuskan pada fungsi-fungsi yang mengubah state blockchain (transaksi), karena hanya fungsi tersebut yang secara langsung mempengaruhi konsumsi gas pada Ethereum Virtual Machine (EVM).
+
+\subsection{Analisis Konsumsi Gas Versi Awal}
+
+Berdasarkan Tabel~\ref{tab:gas-awal}, versi awal smart contract memiliki total konsumsi gas yang relatif besar. Hal ini disebabkan oleh dua faktor utama, yaitu penggunaan kontrak \textit{factory} (\texttt{ElectionFact}) dan pendekatan algoritmik iteratif pada penentuan kandidat pemenang.
+
+Penggunaan kontrak \texttt{ElectionFact} menyebabkan sistem harus melakukan dua kali deployment, yaitu deployment kontrak factory dan deployment kontrak \texttt{Election} melalui fungsi \texttt{createElection}. Deployment kontrak merupakan operasi yang sangat mahal dari sisi gas karena melibatkan penyimpanan bytecode ke dalam blockchain. Akibatnya, total konsumsi gas versi awal meningkat secara signifikan.
+
+Selain itu, meskipun fungsi \texttt{winnerCandidate} pada versi awal bertipe \texttt{view}, pendekatan iteratif yang digunakan tetap memiliki implikasi algoritmik. Pendekatan ini menyebabkan sistem kurang efisien secara konseptual karena kompleksitas algoritma bersifat linear terhadap jumlah kandidat, yaitu $O(n)$. Pada skenario dengan jumlah kandidat yang lebih besar, pendekatan ini berpotensi menjadi bottleneck performa dan sulit diskalakan.
+
+\subsection{Analisis Konsumsi Gas Versi Optimasi}
+
+Pada versi optimasi, beberapa perubahan signifikan dilakukan untuk meningkatkan efisiensi gas. Pertama, kontrak \texttt{Election} dideploy secara langsung tanpa melalui kontrak factory. Dengan menghilangkan kontrak \texttt{ElectionFact}, satu transaksi deployment dapat dieliminasi, sehingga total konsumsi gas berkurang secara signifikan.
+
+Kedua, algoritma penentuan kandidat pemenang diubah dari pendekatan iteratif menjadi pendekatan inkremental. Pada pendekatan ini, kandidat dengan suara terbanyak disimpan dalam variabel state dan diperbarui setiap kali fungsi \texttt{vote} dipanggil. Dengan demikian, fungsi \texttt{winnerCandidate} tidak lagi memerlukan iterasi terhadap seluruh kandidat, melainkan hanya mengembalikan nilai yang telah tersimpan.
+
+Perubahan ini menurunkan kompleksitas algoritma pada saat pembacaan hasil dari $O(n)$ menjadi $O(1)$. Walaupun perubahan tersebut tidak secara langsung mengurangi gas pada fungsi \texttt{vote} secara drastis, pendekatan ini menjamin bahwa konsumsi gas tetap konstan dan tidak bergantung pada jumlah kandidat.
+
+\subsection{Perbandingan Total Konsumsi Gas}
+
+Jika dibandingkan secara keseluruhan, versi optimasi menunjukkan penurunan total konsumsi gas yang signifikan dibandingkan versi awal. Total execution cost versi awal mencapai 3{,}180{,}405 gas, sedangkan versi optimasi hanya memerlukan 1{,}045{,}406 gas. Penurunan ini setara dengan penghematan sekitar 67.15\%.
+
+Sebagian besar penghematan gas berasal dari penyederhanaan arsitektur sistem, yaitu penghilangan kontrak factory. Namun demikian, optimasi algoritmik tetap berperan penting dalam meningkatkan efisiensi dan skalabilitas sistem, khususnya pada fungsi penentuan pemenang.
+
+\subsection{Keterkaitan dengan Penelitian Sebelumnya}
+
+Hasil penelitian ini konsisten dengan temuan Brandstätter \textit{dkk.} yang menyatakan bahwa penghilangan loop iteratif dan pengurangan akses storage merupakan strategi efektif dalam optimasi gas pada smart contract Solidity. Pendekatan inkremental yang digunakan pada penelitian ini membuktikan bahwa perubahan algoritma sederhana dapat memberikan dampak nyata terhadap efisiensi gas tanpa mengorbankan fungsionalitas sistem.
+
+
+% =====================
+\section{Kesimpulan}
+Penelitian ini menunjukkan bahwa perubahan algoritma pada smart contract Solidity dapat meningkatkan efisiensi gas secara signifikan. Dengan mengganti pendekatan perhitungan pemenang dari iteratif menjadi inkremental, kompleksitas algoritma berhasil diturunkan dan \textit{execution cost} berkurang tanpa mengubah perilaku sistem voting. Pendekatan ini memberikan dasar yang kuat bagi pengembangan smart contract yang lebih efisien di masa mendatang.
+
+% =====================
+\printbibliography
+\newpage
+\section*{Lampiran}
+Berikut kode sumber smart contract versi awal yang digunakan sebagai objek penelitian sebelum dilakukan optimasi efisiensi gas.
+\inputminted[
+    linenos,
+    breaklines,
+    fontsize=\footnotesize,
+    frame=lines
+]{solidity}{Election_Awal.sol}
+
+Kemudian berikut adalah kode sumber smart contract \texttt{Election} setelah dilakukan optimasi efisiensi gas. Optimasi mencakup penghilangan kontrak factory, penggunaan pendekatan inkremental pada penentuan kandidat pemenang, serta penggantian struktur data voter untuk mengurangi biaya komputasi dan penyimpanan.
+\inputminted[
+  linenos,
+  breaklines,
+  breakanywhere,
+  fontsize=\footnotesize,
+  frame=lines
+]{solidity}{Election_Optimasi.sol}
+\end{document}
