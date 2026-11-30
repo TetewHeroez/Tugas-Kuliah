@@ -1,0 +1,98 @@
+name: Update README
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme-main
+  cancel-in-progress: true
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: /README.md
+          sparse-checkout-cone-mode: false
+
+      - name: Generate course tables
+        shell: python
+        run: |
+          from html import escape
+          from pathlib import Path
+          import re
+          import subprocess
+          from urllib.parse import quote
+
+          def render_table(title, first_column, entries):
+              lines = [
+                  f"### {title}",
+                  "",
+                  '<table border="1" cellspacing="0">',
+                  "  <thead>",
+                  f'    <tr><th scope="col">{first_column}</th><th scope="col" align="right">Semester</th></tr>',
+                  "  </thead>",
+                  "  <tbody>",
+              ]
+              for name, semester, path in sorted(
+                  entries, key=lambda entry: (entry[0].casefold(), entry[1], entry[2])
+              ):
+                  link = f'<a href="{quote(path)}">{escape(name)}</a>'
+                  lines.append(f'    <tr><td>{link}</td><td align="right">{semester}</td></tr>')
+              lines.extend(["  </tbody>", "</table>"])
+              return "\n".join(lines)
+
+          paths = subprocess.check_output(
+              ["git", "ls-tree", "-drz", "--name-only", "HEAD"]
+          ).decode("utf-8").split("\0")
+          courses = []
+          projects = []
+          for path in paths:
+              match = re.fullmatch(r"Semester ([0-9]+)/([^/]+)", path)
+              if not match:
+                  continue
+              semester, name = match.groups()
+              if name.casefold() == "proposal tesis":
+                  continue
+              entry = (name, int(semester), path)
+              if name.casefold() in {"tugas akhir", "tesis"}:
+                  projects.append(entry)
+              else:
+                  courses.append(entry)
+
+          tables = "\n\n".join([
+              render_table("Courses", "Course", courses),
+              render_table("Final Projects", "Project", projects),
+          ]).encode("utf-8")
+          readme = Path("README.md")
+          original = readme.read_bytes()
+          start = b"<!-- BEGIN COURSE INDEX -->"
+          end = b"<!-- END COURSE INDEX -->"
+          try:
+              before, rest = original.split(start)
+              section, after = rest.split(end)
+          except ValueError:
+              raise SystemExit("README.md must contain one course index block.")
+
+          newline = b"\r\n" if section.startswith(b"\r\n") else b"\n"
+          updated = before + start + newline + tables.replace(b"\n", newline) + newline + end + after
+          if updated != original:
+              readme.write_bytes(updated)
+
+      - name: Commit README changes
+        shell: bash
+        run: |
+          git add -- README.md
+          if git diff --cached --quiet -- README.md; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update README course index"
+          git push origin HEAD:refs/heads/main
