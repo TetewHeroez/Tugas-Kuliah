@@ -1,0 +1,4 @@
+case,id,nama,berkas,sumber,lebar,tinggi,label_asal,prediksi,skor_prediksi,skor_ai,logit,sesuai_label
+tunggal,ai_dalle_kucing,Kucing DALL-E 3,output/inputs/ai_dalle_kucing.png,https://commons.wikimedia.org/wiki/File%3AA_cat_sitting_at_a_desk_actively_contributing_to_Wikip%C3%A9dia%2C_by_ChatGPT_4.0_%26_Dall-E_3.0_%282024%29.png,1024,1024,AI,AI,0.83522164821624756,0.83522164821624756,1.6230957508087158,True
+pasangan,real_kucing,Foto kucing,output/inputs/real_kucing.jpg,https://commons.wikimedia.org/wiki/File:Orange_tabby_cat_closeup.jpg,3008,2000,Real,Real,0.99989241709408816,0.0001075829059118405,-9.137141227722168,True
+pasangan,ai_stylegan_kucing,Kucing StyleGAN2,output/inputs/ai_stylegan_kucing.png,https://commons.wikimedia.org/wiki/File:GAN_Katze_StyleGAN2.png,512,512,AI,Real,0.90816742926836014,0.091832570731639862,-2.291461706161499,False

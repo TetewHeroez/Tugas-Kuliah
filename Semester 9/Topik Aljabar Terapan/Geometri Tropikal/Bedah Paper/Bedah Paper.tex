@@ -280,7 +280,6 @@
 \newtheorem*{corollary*}{Akibat}
 
 \theoremstyle{redhead}
-\newtheorem*{definition*}{Definisi}
 \newtheorem*{example*}{Contoh}
 
 \theoremstyle{purplehead}
@@ -305,7 +304,7 @@
 \surroundwithmdframed[style=mdbluebox]{lemma}
 \surroundwithmdframed[style=mdbluebox]{corollary}
 
-\surroundwithmdframed[style=mdredbox]{definition}
+\surroundwithmdframed[style=mdredbox,nobreak=true]{definition}
 
 \surroundwithmdframed[style=mdgreenbox]{example}
 \surroundwithmdframed[style=mdpurplebox]{algorithm}
@@ -342,7 +341,7 @@
     \LARGE\textbf{
         Geometri Tropis
     }\\
-    \small{Rangkuman paper Ralph Morrison, \emph{Tropical Geometry} (arXiv:1908.07012)}
+    \small{Rangkuman artikel \emph{Tropical Geometry} karya Ralph Morrison (arXiv:1908.07012)}
 }
 
 \author{Teosofi Hidayah Agung}
@@ -415,35 +414,20 @@
 % --- singkatan tambahan untuk rangkuman ini ---
 \newcommand{\Rt}{\ol{\RR}}                    % R \cup {-infty}
 \newcommand{\Trop}{\mathcal{T}}               % kurva/permukaan tropis T(p)
-\newcommand{\supp}{\operatorname{supp}}       % suporta polinom
+\newcommand{\supp}{\operatorname{supp}}       % support polinom
 \newcommand{\Newt}{\operatorname{Newt}}       % poligon Newton
 \newcommand{\conv}{\operatorname{conv}}       % selubung konveks
 \newcommand{\val}{\operatorname{val}}         % valuasi
 \newcommand{\trop}{\operatorname{trop}}       % tropikalisasi polinom
-\newcommand{\Trp}{\operatorname{Trop}}        % tropikalisasi variets
+\newcommand{\Trp}{\operatorname{Trop}}        % tropikalisasi varietas
 
 \maketitle
 \begingroup
-    \ifkunci\small\fi
-    \tableofcontents
+\ifkunci\small\fi
+\tableofcontents
 \endgroup
 \newpage
 
-%=====================================================================
-\section{Gambaran Besar}
-%=====================================================================
-
-\subsection{Paper ini membahas apa?}
-
-Paper Ralph Morrison (``\emph{Tropical Geometry}'', arXiv:1908.07012, sekitar 40 halaman) adalah pengantar ke \textbf{geometri tropis}. Idenya hanya satu gerakan: \emph{ganti} penjumlahan dengan ``ambil maksimum'', dan \emph{ganti} perkalian dengan penjumlahan biasa. Polinom yang dibangun dari operasi baru ini berupa fungsi \textbf{linear sepotong-sepotong}, dan himpunan ``akar''-nya berupa bangun dari \textbf{garis-garis lurus yang bersambung}, bukan lengkung mulus.
-
-Mengapa ini berguna? Geometri tropis adalah ``kerangka'' (\emph{skeleton}) dari geometri aljabar. Soal tentang kurva aljabar yang rumit dapat diubah menjadi soal \emph{kombinatorik} (segitiga, poligon, graf) yang bisa digambar dan dihitung, lalu hasilnya diangkat kembali ke dunia klasik.
-
-\textbf{Konvensi.} Paper memakai konvensi \emph{max} (``tambah'' tropis $=$ maksimum). Sebagian buku (misalnya Maclagan--Sturmfels) memakai \emph{min}. Keduanya setara lewat $x\mapsto -x$, tetapi hati-hati saat membaca sumber lain: tanda, arah sinar, dan ``bagian atas/bawah'' selubung konveks ikut berbalik.
-
-\textbf{Prasyarat.} Aljabar abstrak dasar (ring, lapangan), geometri bidang, dan sedikit konveksitas. Geometri aljabar tidak diperlukan, kecuali pada Bab 5.
-
-%=====================================================================
 \section{Aritmetika Tropis dan Polinom Satu Peubah}
 %=====================================================================
 
@@ -489,35 +473,39 @@ Yang \emph{tidak} ada adalah pengurangan: tidak ada $x$ dengan $1\oplus x=-\inft
     =\begin{pmatrix}\max\{5+1,\,2+2\}&\max\{5+0,\,2-\infty\}\\ \max\{-1+1,\,8+2\}&\max\{-1+0,\,8-\infty\}\end{pmatrix}
     =\begin{pmatrix}6&5\\10&-1\end{pmatrix}.
 \]
-Paper menyebut tiga manfaat awalnya (buktinya diserahkan sebagai soal):
+Morrison mengaitkan aljabar max-plus dengan penjadwalan, penugasan, dan analisis siklus pada graf berbobot.
 \begin{itemize}
     \item menyelesaikan $A\odot x\le b$ $\;\Rightarrow\;$ masalah \textbf{penjadwalan};
     \item ``determinan'' tropis $\;\Rightarrow\;$ masalah \textbf{penugasan kerja};
     \item nilai eigen $\;\Rightarrow\;$ masalah \textbf{siklus optimal} pada graf berbobot.
 \end{itemize}
 
-\begin{remark}
-    Penjelasan tambahan dari saya (bukan dari paper). Tanpa tanda negatif, determinan menjadi $\max_{\pi}\sum_i a_{i\pi(i)}$ (maksimum atas semua permutasi $\pi$), yaitu tepat masalah penugasan. Untuk nilai eigen: paper menyebutnya ``siklus berbobot terpendek''; secara teknis, dengan konvensi max nilai eigen sama dengan \emph{rata-rata bobot terbesar} di antara semua siklus graf (dengan konvensi min: yang terkecil).
+\begin{remark}[Penugasan dan nilai eigen]
+    Permanen tropis $\max_{\pi}\sum_i a_{i\pi(i)}$ memberi nilai maksimum pada masalah penugasan, dengan $\pi$ merentang semua permutasi. Untuk matriks max-plus dengan graf yang terhubung kuat, nilai eigennya adalah rata-rata bobot siklus terbesar. Pada konvensi minimum, ukuran yang digunakan adalah rata-rata bobot siklus terkecil.
 \end{remark}
 
-\subsection{Polinom satu peubah dan ``akar'' tropis}
+\subsection{Polinom satu peubah dan akar tropis}
 
-Polinom tropis satu peubah $p(x)=\bigoplus_i c_i\odot x^{i}=\max_i\{c_i+ix\}$ menentukan fungsi \emph{konveks} afin sepotong-sepotong (maksimum dari fungsi-fungsi afin).
+\begin{definition}[Polinom tropis satu peubah]
+    Polinom tropis satu peubah berbentuk $p(x)=\bigoplus_i c_i\odot x^{i}=\max_i\{c_i+ix\}$.
+\end{definition}
 
-Mengapa tidak mendefinisikan akar sebagai $p(x)=-\infty$ (nol tropis)? Karena maksimum bilangan real tidak pernah $-\infty$, sehingga himpunannya kosong. Gantinya, kita memakai:
+Polinom ini menentukan fungsi \emph{konveks} afin sepotong-sepotong (maksimum dari fungsi-fungsi afin).
 
-\begin{definition}[Menghilang dan akar tropis]
-    Polinom tropis $p(x_1,\dots,x_n)$ \textbf{menghilang} di titik $a=(a_1,\dots,a_n)$ bila maksimum pada $p(a)$ dicapai oleh \emph{sedikitnya dua suku}. Jika $p$ satu peubah dan menghilang di $a$, maka $a$ disebut \textbf{akar} $p$.
+Polinom tropis dengan sedikitnya satu koefisien berhingga bernilai real pada masukan real. Akar tropis ditentukan oleh banyaknya suku yang mencapai maksimum.
+
+\begin{definition}[Lokus nol dan akar tropis]
+    Lokus nol (\emph{vanishing locus}) suatu polinom tropis $p$ terdiri atas titik $a=(a_1,\dots,a_n)$ tempat maksimum pada $p(a)$ dicapai oleh sedikitnya dua suku. Jika $p$ merupakan polinom satu peubah, setiap titik pada lokus nolnya disebut \textbf{akar tropis}.
 \end{definition}
 
 \begin{example}\label{ex:akar-kuadrat}
-    Contoh~2 paper memakai $p(x)=x^2\oplus(2\odot x)\oplus(-1)=\max\{2x,\,x+2,\,-1\}$.
-    \textbf{Catatan saya (bukan dari paper).} Tiga persamaan untuk kandidat akar diperoleh dengan menyamakan tiap pasangan suku.
+    Pada Contoh~2 dalam artikel Morrison, $p(x)=x^2\oplus(2\odot x)\oplus(-1)=\max\{2x,\,x+2,\,-1\}$.
+    Tiga persamaan untuk kandidat akar diperoleh dengan menyamakan tiap pasangan suku.
     \[
         \begin{aligned}
-            2x=x+2  &\quad\Longrightarrow\quad x=2,\\
-            x+2=-1  &\quad\Longrightarrow\quad x=-3,\\
-            2x=-1   &\quad\Longrightarrow\quad x=-\tfrac12.
+            2x=x+2 & \quad\Longrightarrow\quad x=2,         \\
+            x+2=-1 & \quad\Longrightarrow\quad x=-3,        \\
+            2x=-1  & \quad\Longrightarrow\quad x=-\tfrac12.
         \end{aligned}
     \]
     Masukkan setiap kandidat ke \emph{semua} suku. Angka tebal menandai maksimum pada barisnya.
@@ -525,11 +513,11 @@ Mengapa tidak mendefinisikan akar sebagai $p(x)=-\infty$ (nol tropis)? Karena ma
         \renewcommand{\arraystretch}{1.2}
         \begin{tabular}{@{}rrrrrl@{}}
             \toprule
-            \textbf{Kandidat} & $2x$ & $x+2$ & $-1$ & $p(x)$ & \textbf{Keputusan} \\
+            \textbf{Kandidat} & $2x$         & $x+2$          & $-1$          & $p(x)$     & \textbf{Keputusan} \\
             \midrule
-            $2$              & $\mathbf{4}$  & $\mathbf{4}$    & $-1$            & $4$          & Akar \\
-            $-3$             & $-6$          & $\mathbf{-1}$   & $\mathbf{-1}$   & $-1$         & Akar \\
-            $-\tfrac12$      & $-1$          & $\mathbf{3/2}$  & $-1$            & $\tfrac32$   & Bukan akar \\
+            $2$               & $\mathbf{4}$ & $\mathbf{4}$   & $-1$          & $4$        & Akar               \\
+            $-3$              & $-6$         & $\mathbf{-1}$  & $\mathbf{-1}$ & $-1$       & Akar               \\
+            $-\tfrac12$       & $-1$         & $\mathbf{3/2}$ & $-1$          & $\tfrac32$ & Bukan akar         \\
             \bottomrule
         \end{tabular}
     \end{center}
@@ -562,11 +550,15 @@ Mengapa tidak mendefinisikan akar sebagai $p(x)=-\infty$ (nol tropis)? Karena ma
         \node[ForestGreen,right] at (3.2,5.15) {$y=x+2$};
         \node[RoyalPurple,right] at (3.2,-1) {$y=-1$};
     \end{tikzpicture}
-    \caption{Catatan saya (bukan dari paper). Garis tebal adalah $p(x)$. Titik kosong menandai perpotongan dua suku di bawah grafik $p$.}
+    \caption{Garis tebal adalah $p(x)$. Titik kosong menandai perpotongan dua suku di bawah grafik $p$.}
     \label{fig:akar-kuadrat}
 \end{figure}
 
-\textbf{Multiplisitas akar} adalah lompatan kemiringan di titik patah. Grafik $p$ mengikuti $-1$, lalu $x+2$, lalu $2x$. Kemiringannya berubah $0\to1\to2$, jadi kedua akar bermultiplisitas $1$. Total multiplisitas $1+1=2$ sama dengan derajat, sedangkan banyaknya suku hanya menentukan jumlah pasangan yang diuji.
+\begin{definition}[Multiplisitas akar]
+    \textbf{Multiplisitas akar} adalah lompatan kemiringan di titik patah.
+\end{definition}
+
+Grafik $p$ mengikuti $-1$, lalu $x+2$, lalu $2x$. Kemiringannya berubah $0\to1\to2$, jadi kedua akar bermultiplisitas $1$. Total multiplisitas $1+1=2$ sama dengan derajat, sedangkan banyaknya suku hanya menentukan jumlah pasangan yang diuji.
 
 \textbf{Faktorisasi.} Perhatikan bahwa $x\oplus\alpha=\max\{x,\alpha\}$ adalah fungsi yang datar sampai $x=\alpha$, lalu naik dengan kemiringan $1$. Mengalikan (=menjumlahkan) beberapa fungsi seperti ini menumpuk kemiringannya. Untuk contoh di atas:
 \[
@@ -582,58 +574,54 @@ karena suku silang $(-3)\odot x=x-3$ tidak pernah menjadi yang terbesar, sehingg
     dengan $\alpha_i$ akar-akar tropis $p$, $\mu_i$ multiplisitasnya, dan $c$ konstanta. Polinom berderajat $n$ memiliki tepat $n$ akar di $\Rt$ (dihitung dengan multiplisitas); akar di $-\infty$ dihitung bila kemiringan paling kiri bukan $0$, dengan multiplisitas sebesar kemiringan itu.
 \end{theorem}
 
-\ifkunci
-\emph{Bukti jumlah akar dan faktorisasi ada pada Exercise~\ref{paper:ex:2} dan Challenge~\ref{paper:ch:2}.}
-\fi
+Perubahan kemiringan fungsi polinom menentukan multiplisitas akar dan faktorisasi tropisnya. Morrison merumuskan kedua hasil ini dalam Latihan~2 dan Soal Tantangan~2.
 
-Dalam arti ini $\Rt$ ``tertutup secara aljabar'' tanpa perlu bilangan kompleks. (Paper menyerahkan bukti teorema ini sebagai soal; idenya adalah menelusuri tempat kemiringan berubah.)
-
-\begin{waspada}
+\begin{waspada}[Polinom formal dan faktorisasi]
     (1) \textbf{Polinom $\neq$ fungsi.} $x^2\oplus0$ dan $x^2\oplus(-100\odot x)\oplus0$ adalah polinom berbeda tetapi fungsi yang sama, karena $x-100$ tidak pernah menjadi suku terbesar. Itu sebabnya faktorisasi di atas hanya berlaku sebagai fungsi.\\
-    (2) \textbf{Salah ketik di paper.} Pada halaman 6 paper menulis $x^2\oplus(2\odot x)\oplus(-4)=(x\oplus-3)(x\oplus2)$. Hitungan saya (dan Contoh di atas) memberi konstanta $-1$, bukan $-4$: konstanta hasil kali adalah $(-3)+2=-1$.
+    (2) \textbf{Koefisien konstanta.} Hasil kali tropis $(x\oplus(-3))\odot(x\oplus2)$ memiliki koefisien konstanta $(-3)+2=-1$. Nilai $-4$ yang tercetak pada hlm.~6 artikel Morrison berbeda dari hasil perhitungan tersebut.
 \end{waspada}
 
-\subsection{Cara cepat mencari akar dengan selubung atas}
+\subsection{Penentuan akar tropis melalui selubung konveks atas}
 \label{sec:akar-atap}
 
-\textbf{Catatan saya (bukan dari paper).} Cara berikut menerapkan konstruksi dualitas paper pada polinom satu peubah.
+Selubung konveks bagian atas (\emph{upper convex hull}) menghubungkan koefisien polinom satu peubah dengan akar tropisnya.
 
 \textbf{Dari suku ke titik.} Suku $c\odot x^i$ menghasilkan garis $y=c+ix$. Eksponen $i$ adalah kemiringan garis dan koefisien $c$ adalah titik potongnya dengan sumbu $y$. Pasangan ini dicatat sebagai titik $(i,c)$. Jika $x^2$ ditulis tanpa koefisien, koefisiennya $0$, yaitu elemen satuan untuk $\odot$. Suku konstanta $c$ sama dengan $c\odot x^0$, dengan kemiringan $0$. Untuk Contoh~\ref{ex:akar-kuadrat}, titik-titiknya adalah
 \begin{center}
     \renewcommand{\arraystretch}{1.15}
     \begin{tabular}{@{}lll@{}}
         \toprule
-        \textbf{Suku} & \textbf{Garis} & \textbf{Titik $(i,c)$} \\
+        \textbf{Suku}    & \textbf{Garis} & \textbf{Titik $(i,c)$} \\
         \midrule
-        $x^2=0\odot x^2$ & $y=2x$  & $(2,0)$  \\
-        $2\odot x$       & $y=x+2$ & $(1,2)$  \\
-        $-1$             & $y=-1$  & $(0,-1)$ \\
+        $x^2=0\odot x^2$ & $y=2x$         & $(2,0)$                \\
+        $2\odot x$       & $y=x+2$        & $(1,2)$                \\
+        $-1$             & $y=-1$         & $(0,-1)$               \\
         \bottomrule
     \end{tabular}
 \end{center}
 
-\begin{algorithm}[Membaca akar dari selubung atas]
+\begin{algorithm}[Penentuan akar dari ruas selubung atas]
     \begin{enumerate}[leftmargin=*]
-        \item Gambar titik $(i,c_i)$ untuk tiap koefisien berhingga. Bentuk selubung konveksnya dan baca \textbf{bagian atas}, dari eksponen terkecil ke terbesar.
-        \item Setiap ruas atas dengan ujung $(i,c_i)$ dan $(j,c_j)$, $i<j$, memberi akar dan multiplisitas
-            \[
-                r=\frac{c_i-c_j}{j-i},\qquad \mu(r)=j-i.
-            \]
-            Gabungkan ruas bertetangga yang segaris untuk membaca multiplisitasnya sekaligus.
+        \item Bentuk selubung konveks titik $(i,c_i)$ untuk semua koefisien berhingga. Urutkan ruas pada selubung atas dari eksponen terkecil ke terbesar.
+        \item Untuk setiap ruas dengan ujung $(i,c_i)$ dan $(j,c_j)$, $i<j$, akar dan multiplisitasnya diberikan oleh
+              \[
+                  r=\frac{c_i-c_j}{j-i},\qquad \mu(r)=j-i.
+              \]
+              Ruas bertetangga yang segaris dapat digabung untuk menentukan total multiplisitas akar yang sama.
         \item Jika eksponen terkecil adalah $s>0$, tambahkan akar $-\infty$ bermultiplisitas $s$, seperti pada Teorema Fundamental Aljabar Tropis.
     \end{enumerate}
 \end{algorithm}
 
-Pada nilai $x=r$, garis $c+ri=p(r)$ menopang selubung dari atas. Pada sebuah ruas atap, kedua ujungnya memenuhi $c_i+ir=c_j+jr=p(r)$. Saat $x$ melintasi $r$ dari kiri ke kanan, kemiringan $p$ melompat dari $i$ ke $j$. Jadi akar tropis dual terhadap ruas pada subdivisi interval Newton, versi satu dimensi dari Teorema Dualitas~\ref{thm:dualitas}.
+Untuk $x=r$, garis $c+ri=p(r)$ merupakan garis pendukung selubung atas. Pada dua ujung ruas yang didukung garis ini berlaku $c_i+ir=c_j+jr=p(r)$. Ketika $x$ melintasi $r$ dari kiri ke kanan, kemiringan $p$ berubah dari $i$ menjadi $j$. Korespondensi antara akar dan ruas subdivisi interval Newton merupakan kasus satu dimensi dari Teorema Dualitas~\ref{thm:dualitas}.
 
-Jika semua koefisien $c_0,\dots,c_n$ berhingga dan titik-titiknya berada di atap, baca selisih berurutan $r_k=c_{k-1}-c_k$. Karena kemiringan ruas atap tak bertambah dari kiri ke kanan, selisihnya memenuhi $r_1\le r_2\le\cdots\le r_n$. Nilai yang sama berulang menambah multiplisitas. Jika urutannya turun, ada titik yang berada ketat di bawah atap. Bentuk selubung atas dan abaikan suku-suku tersembunyi itu saat mencari akar.
+Jika $c_0,\dots,c_n$ berhingga dan semua titik $(k,c_k)$ berada pada selubung atas, akar yang diperoleh adalah selisih $r_k=c_{k-1}-c_k$. Kemiringan ruas selubung atas tak bertambah dari kiri ke kanan, sehingga $r_1\le r_2\le\cdots\le r_n$. Selisih yang sama menyumbang pada multiplisitas akar yang sama. Jika urutan selisih tersebut menurun, terdapat titik di bawah selubung atas yang perlu dikeluarkan dari perhitungan akar.
 
 \begin{example}[Selubung atas untuk Contoh~\ref{ex:akar-kuadrat}]
-    Atapnya melewati $(0,-1)$, $(1,2)$, lalu $(2,0)$. Selisih koefisien adalah $-1-2=-3$ dan $2-0=2$. Kedua ruas melangkah satu eksponen, jadi masing-masing akar bermultiplisitas $1$.
+    Selubung atas melalui $(0,-1)$, $(1,2)$, dan $(2,0)$. Selisih koefisien adalah $-1-2=-3$ dan $2-0=2$. Selisih eksponen pada setiap ruas adalah $1$, sehingga masing-masing akar bermultiplisitas $1$.
 \end{example}
 
-\begin{example}[Selubung atas untuk Latihan L2]
-    Untuk $p=x^3\oplus(1\odot x^2)\oplus(3\odot x)\oplus4$, mula-mula diperoleh $(0,4)$, $(1,3)$, $(2,1)$, dan $(3,0)$. Selisih berurutan $1,2,1$ sempat turun. Titik $(2,1)$ berada di bawah ruas $(1,3)$--$(3,0)$, yang tingginya $\tfrac32$ pada eksponen $2$. Karena itu atapnya adalah
+\begin{example}[Polinom kubik dengan akar ganda]
+    Untuk $p=x^3\oplus(1\odot x^2)\oplus(3\odot x)\oplus4$, titik yang diperoleh adalah $(0,4)$, $(1,3)$, $(2,1)$, dan $(3,0)$. Urutan selisih koefisien $1,2,1$ tidak monoton naik. Titik $(2,1)$ berada di bawah ruas $(1,3)$--$(3,0)$, yang tingginya $\tfrac32$ pada eksponen $2$. Selubung atas melalui
     \[
         (0,4)\longrightarrow(1,3)\longrightarrow(3,0).
     \]
@@ -648,7 +636,7 @@ Jika semua koefisien $c_0,\dots,c_n$ berhingga dan titik-titiknya berada di atap
 \subsection{Kurva tropis dan garis tropis}\label{sec:paper-garis}
 
 \begin{definition}[Kurva tropis]\label{def:kurva-tropis}
-    Untuk polinom tropis $p$ dua peubah dengan sedikitnya dua suku, tulis \textbf{suporta} (\emph{support}) sebagai
+    Untuk polinom tropis $p$ dua peubah dengan sedikitnya dua suku, \textbf{\emph{support}} adalah himpunan eksponen yang koefisiennya berhingga.
     \[
         \supp(p)=\{(i,j)\in\ZZ^2 : c_{ij}\ne-\infty\},
         \qquad p(x,y)=\max_{(i,j)\in\supp(p)}\{c_{ij}+ix+jy\}.
@@ -656,19 +644,19 @@ Jika semua koefisien $c_0,\dots,c_n$ berhingga dan titik-titiknya berada di atap
     Kurva tropis adalah himpunan tempat dua atau lebih suku meraih maksimum. Secara formal,
     \[
         \begin{aligned}
-            \Trop(p)=\bigl\{(a,b)\in\RR^2 :&\
-               \text{ada }(i,j),(k,\ell)\in\supp(p),\ (i,j)\ne(k,\ell),\\
-            & c_{ij}+ia+jb=c_{k\ell}+ka+\ell b=p(a,b)\bigr\}.
+            \Trop(p)=\bigl\{(a,b)\in\RR^2 : & \
+            \text{ada }(i,j),(k,\ell)\in\supp(p),\ (i,j)\ne(k,\ell),                          \\
+                                            & c_{ij}+ia+jb=c_{k\ell}+ka+\ell b=p(a,b)\bigr\}.
         \end{aligned}
     \]
 \end{definition}
 
-Morrison mendefinisikan kurva tropis di paragraf pembuka Bagian~2 (hlm.~7), tepat sebelum Contoh~3. \textbf{Catatan saya (bukan dari paper).} Di sini, himpunan yang ditulis $S$ oleh Morrison diberi nama \emph{suporta}, dan kriterianya ditulis dengan notasi himpunan.
+Definisi ini setara dengan definisi pada awal Bagian~2 artikel Morrison (hlm.~7), sebelum Contoh~3. Himpunan indeks yang ditulis $S$ dalam artikel tersebut dinotasikan sebagai $\supp(p)$.
 
 \begin{enumerate}[leftmargin=*,label=(\alph*)]
-    \item \textbf{Titik patah fungsi.} \textbf{Catatan saya (bukan dari paper).} Di luar $\Trop(p)$, satu suku tetap unggul di sekitar titik itu, sehingga $p$ lokalnya afin. Di $\Trop(p)$, suku-suku yang seri punya gradien berbeda dan $p$ tidak terdiferensialkan.
+    \item \textbf{Titik patah fungsi.} Di luar $\Trop(p)$, satu suku tetap mencapai maksimum di sekitar titik tersebut, sehingga $p$ bersifat afin secara lokal. Di $\Trop(p)$, suku dengan gradien yang berbeda mencapai maksimum secara bersamaan, sehingga $p$ tidak terdiferensialkan.
     \item \textbf{Batas daerah.} Di setiap daerah terbuka pada komplemen $\Trop(p)$, satu suku meraih maksimum sendirian. Kurva adalah gabungan batas daerah-daerah tersebut.
-    \item \textbf{Tropikalisasi kurva aljabar.} Jika $p=\trop(f)$ pada lapangan yang memenuhi syarat Teorema Fundamental Geometri Tropis, maka $\Trop(p)$ adalah penutup citra kurva aljabar $V(f)$ di torus oleh $-\val$ pada tiap koordinat. Ini sudut pandang Bagian~4 paper, yang dibahas di Bab~\ref{sec:tropikalisasi}.
+    \item \textbf{Tropikalisasi kurva aljabar.} Jika $p=\trop(f)$ pada lapangan yang memenuhi syarat Teorema Fundamental Geometri Tropis, maka $\Trop(p)$ adalah penutup citra kurva aljabar $V(f)$ di torus oleh $-\val$ pada tiap koordinat. Konstruksi ini diperkenalkan pada Bagian~4 artikel Morrison dan dibahas pada Bagian~\ref{sec:tropikalisasi}.
 \end{enumerate}
 
 Sebagai objek geometri tropis, kurva lengkap terdiri dari himpunan $\Trop(p)$ \emph{beserta bobot} tiap sisi dan sinarnya (lihat Bagian~\ref{sec:bobot}).
@@ -677,7 +665,7 @@ Sebagai objek geometri tropis, kurva lengkap terdiri dari himpunan $\Trop(p)$ \e
     $p(x,y)=x\oplus y\oplus0=\max\{x,y,0\}$. Maksimum dicapai tiga kali di $(0,0)$ dan dua kali di sepanjang tiga sinar dari titik itu:
     $x=y\ge0$ (arah $\langle1,1\rangle$), $x=0\ge y$ (arah $\langle0,-1\rangle$), dan $y=0\ge x$ (arah $\langle-1,0\rangle$).
 
-    \textbf{Catatan saya (bukan dari paper).} Di $(1,1)$, nilai ketiga suku adalah $1,1,0$, sehingga titiknya masuk $\Trop(p)$. Di $(2,1)$, nilainya $2,1,0$, sehingga hanya suku $x$ yang meraih maksimum dan titiknya berada di luar $\Trop(p)$.
+    Di $(1,1)$, nilai ketiga suku adalah $1,1,0$, sehingga titiknya masuk $\Trop(p)$. Di $(2,1)$, nilainya $2,1,0$, sehingga hanya suku $x$ yang meraih maksimum dan titiknya berada di luar $\Trop(p)$.
 \end{example}
 
 Untuk garis umum $a\odot x\oplus b\odot y\oplus c$, titik sudutnya ada di $(c-a,\,c-b)$ (selesaikan $a+x=b+y=c$), jadi semua garis tropis hanyalah \emph{translasi} dari satu bentuk. Jika salah satu koefisien $-\infty$, hasilnya garis biasa (horizontal, vertikal, atau diagonal berkemiringan $1$).
@@ -707,60 +695,116 @@ Untuk garis umum $a\odot x\oplus b\odot y\oplus c$, titik sudutnya ada di $(c-a,
     \caption{Kiri: garis tropis $\max\{x,y,0\}$. Kanan: kurva $\max\{x,\;x+2y,\;2y\}$ dengan sinar mendatar berbobot $2$ (lihat Contoh~\ref{ex:berat}).}
 \end{figure}
 
-\subsection{Suporta dan poligon Newton}
+\subsection{\emph{Support} dan poligon Newton}
 
 \begin{definition}[Poligon Newton]
-    \textbf{Poligon Newton} $p$ adalah selubung konveks suportanya,
+    \textbf{Poligon Newton} dari $p$ adalah selubung konveks dari himpunan $\supp(p)$.
     \[
         \Newt(p)=\conv\bigl(\supp(p)\bigr).
     \]
-    Ia adalah poligon kisi, sehingga setiap titik sudutnya bertitik bilangan bulat. Jika $\Newt(p)=T_d$ dengan
-    \[
-        T_d:=\conv\{(0,0),\,(d,0),\,(0,d)\},
-    \]
-    kita katakan $p$ berderajat $d$.
+    Poligon ini merupakan poligon kisi, sehingga setiap titik sudutnya berkoordinat bilangan bulat. Jika $\Newt(p)=T_d$ dengan $T_d:=\conv\{(0,0),\,(d,0),\,(0,d)\}$, polinom $p$ disebut berderajat $d$.
 \end{definition}
 
-\textbf{Catatan saya (bukan dari paper).} Untuk $n$ peubah, gunakan multi-indeks $\alpha=(\alpha_1,\dots,\alpha_n)$ dan tulis $x^\alpha=x_1^{\alpha_1}\odot\cdots\odot x_n^{\alpha_n}$. Koefisien suku yang absen adalah $-\infty$. Maka
-\[
-    \supp(p)=\{\alpha\in\ZZ^n:c_\alpha\ne-\infty\},
-    \qquad \Newt(p)=\conv\bigl(\supp(p)\bigr).
-\]
-Untuk polinom biasa, setiap $\alpha_i\ge0$. Istilah \emph{politop Newton} dipakai pada dimensi umum.
+\begin{theorem}[\emph{Support} dan politop Newton]
+    Untuk $n$ peubah, gunakan multi-indeks $\alpha=(\alpha_1,\dots,\alpha_n)$ dan tulis $x^\alpha=x_1^{\alpha_1}\odot\cdots\odot x_n^{\alpha_n}$. Koefisien suku yang absen adalah $-\infty$. Maka
+    \[
+        \supp(p)=\{\alpha\in\ZZ^n:c_\alpha\ne-\infty\},
+        \qquad \Newt(p)=\conv\bigl(\supp(p)\bigr).
+    \]
+    Untuk polinom biasa, setiap $\alpha_i\ge0$. Istilah \emph{politop Newton} dipakai pada dimensi umum.
+\end{theorem}
 
-\textbf{Contoh konik.} Untuk polinom dari Contoh~\ref{ex:konik}, enam sukunya memberi
-\[
-    \supp(p)=\{(0,0),(1,0),(2,0),(0,1),(1,1),(0,2)\}.
-\]
-Selubung konveks himpunan ini adalah segitiga $T_2$ dengan titik sudut $(0,0)$, $(2,0)$, dan $(0,2)$.
+\begin{example}[Poligon Newton untuk konik tropis]
+    Polinom $p$ pada Contoh~\ref{ex:konik} memiliki \emph{support}
+    \[
+        \supp(p)=\{(0,0),(1,0),(2,0),(0,1),(1,1),(0,2)\}.
+    \]
+    Selubung konveks himpunan ini adalah segitiga $T_2$ dengan titik sudut $(0,0)$, $(2,0)$, dan $(0,2)$.
+\end{example}
 
-\begin{waspada}
-    \textbf{Catatan saya (bukan dari paper).} Suporta melekat pada polinom formal. Polinom $x^2\oplus0$ dan $x^2\oplus(-100\odot x)\oplus0$ memberi fungsi yang sama, tetapi suportanya masing-masing $\{0,2\}$ dan $\{0,1,2\}$.
+\begin{waspada}[\emph{Support} polinom formal]
+    \emph{Support} merupakan bagian dari data polinom formal. Polinom $x^2\oplus0$ dan $x^2\oplus(-100\odot x)\oplus0$ menentukan fungsi yang sama. Himpunan eksponennya berturut-turut adalah $\{0,2\}$ dan $\{0,1,2\}$.
 \end{waspada}
 
 \subsection{Subdivisi dan Teorema Dualitas}
 \label{sec:subdivisi}
 
-Poligon Newton ditentukan oleh suporta. Koefisien pada suporta menentukan cara poligon itu terpecah menjadi sel-sel. Bagian~2.2 paper (hlm.~9) memperkenalkan subdivisi yang diinduksi oleh fungsi tinggi dengan menaikkan titik kisi, mengambil selubung konveks bagian atas, lalu memproyeksikannya kembali ke bidang.
+Poligon Newton ditentukan oleh $\supp(p)$. Untuk menentukan subdivisinya, setiap eksponen $(i,j)\in\supp(p)$ diberi koordinat tinggi $c_{ij}$. Muka atas selubung konveks titik-titik $(i,j,c_{ij})$ di $\RR^3$ kemudian diproyeksikan ke bidang $(i,j)$ (Morrison, Bagian~2.2, hlm.~9). Gambar~\ref{fig:selubung-atas-3d} menunjukkan konstruksi untuk konik tropis.
 
-\begin{definition*}[Subdivisi kisi]
-    \textbf{Catatan saya (bukan dari paper).} Subdivisi kisi poligon $P$ adalah keluarga hingga poligon kisi konveks $Q_1,\dots,Q_s\subseteq P$ yang gabungannya $P$. Interior sel-sel ini saling lepas. Irisan dua sel yang berbeda kosong atau merupakan muka bersama keduanya, yaitu ruas sisi penuh atau titik sudut. Sisi dan titik sudut sel juga termasuk sebagai sel berdimensi lebih rendah.
-\end{definition*}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=Stealth,font=\small,line join=round]
+        \begin{scope}[x={(1.62cm,0.68cm)},y={(-1.23cm,0.88cm)},z={(0cm,0.83cm)}]
+            \foreach \px/\py/\pz in {0/0/1,1/0/2,2/0/1,0/1/2,1/1/2,0/2/1}
+                \coordinate (P\px\py) at (\px,\py,\pz);
 
-\begin{description}[leftmargin=*,style=nextline]
-    \item[Triangulasi] Semua sel berdimensi dua berbentuk segitiga.
-    \item[Triangulasi unimodular] Setiap segitiga hanya memiliki tiga titik kisi pada titik sudutnya. Menurut teorema Pick, ini setara dengan luas $\tfrac12$ untuk setiap segitiga.
-    \item[Subdivisi reguler] Ada suatu fungsi tinggi yang menginduksi subdivisi tersebut melalui proyeksi muka-muka atas. Dalam konvensi max, titik $(i,j)$ dinaikkan ke tinggi $c_{ij}$.
-\end{description}
+            \draw[->,black!65] (0,0,0)--(2.37,0,0) node[right] {$i$};
+            \draw[->,black!65] (0,0,0)--(0,2.28,0) node[left] {$j$};
+            \draw[->,black!65] (0,0,0)--(0,0,4.2) node[above] {$h$};
 
-\textbf{Catatan saya (bukan dari paper).} Rumus untuk sel dual suatu titik $u=(u_1,u_2)$ adalah
-\[
-    F(u)=\conv\bigl\{(i,j)\in\supp(p):
+            \fill[blue!25] (P00)--(P10)--(P01)--cycle;
+            \fill[green!25] (P10)--(P20)--(P11)--cycle;
+            \fill[yellow!40] (P10)--(P11)--(P01)--cycle;
+            \fill[red!25] (P01)--(P11)--(P02)--cycle;
+            \draw[densely dashed,black!58] (P00)--(P20)--(P02)--cycle;
+            \draw[semithick] (P00)--(P10)--(P20)--(P11)--(P02)--(P01)--cycle;
+            \draw[semithick] (P10)--(P11)--(P01)--cycle;
+            \foreach \point in {P00,P10,P20,P01,P11,P02}
+                \fill (\point) circle (1.45pt);
+            \node[font=\footnotesize,below left] at (P00) {$(0,0,1)$};
+            \node[font=\footnotesize,above right] at (P11) {$(1,1,2)$};
+        \end{scope}
+
+        \draw[->,semithick] (4.17,1.8)--(6.18,1.8) node[midway,above] {$\pi$};
+
+        \begin{scope}[shift={(6.9cm,0.22cm)},x=1.46cm,y=1.46cm]
+            \fill[blue!25] (0,0)--(1,0)--(0,1)--cycle;
+            \fill[green!25] (1,0)--(2,0)--(1,1)--cycle;
+            \fill[yellow!40] (1,0)--(1,1)--(0,1)--cycle;
+            \fill[red!25] (0,1)--(1,1)--(0,2)--cycle;
+            \draw[->,black!65] (2,0)--(2.33,0) node[right] {$i$};
+            \draw[->,black!65] (0,2)--(0,2.28) node[above] {$j$};
+            \draw[semithick] (0,0)--(2,0)--(0,2)--cycle;
+            \draw[semithick] (1,0)--(1,1)--(0,1)--cycle;
+            \foreach \px/\py in {0/0,1/0,2/0,0/1,1/1,0/2}
+                \fill (\px,\py) circle (1.45pt);
+            \node[font=\footnotesize,below left] at (0,0) {$(0,0)$};
+            \node[font=\footnotesize,above right] at (1,1) {$(1,1)$};
+        \end{scope}
+
+        \node[anchor=north] at (0.7,-0.42) {Selubung konveks di $\RR^3$};
+        \node[anchor=north] at (8.25,-0.42) {Subdivisi poligon Newton};
+    \end{tikzpicture}
+    \caption{Selubung konveks enam titik $(i,j,c_{ij})$ dari Contoh~\ref{ex:konik}. Proyeksi $\pi(i,j,h)=(i,j)$ membawa keempat muka atas berwarna ke empat segitiga pada $T_2$. Garis putus-putus menandai rusuk muka bawah.}
+    \label{fig:selubung-atas-3d}
+\end{figure}
+
+\begin{definition}[Subdivisi kisi]
+    Subdivisi kisi poligon $P$ adalah keluarga hingga poligon kisi konveks $Q_1,\dots,Q_s\subseteq P$ yang gabungannya $P$. Interior sel-sel ini saling lepas. Irisan dua sel yang berbeda kosong atau merupakan muka bersama keduanya, yaitu ruas sisi penuh atau titik sudut. Sisi dan titik sudut sel juga termasuk sebagai sel berdimensi lebih rendah.
+\end{definition}
+
+\begin{definition}[Triangulasi]
+    Suatu subdivisi kisi disebut triangulasi jika semua sel berdimensi dua berbentuk segitiga.
+\end{definition}
+
+\begin{definition}[Triangulasi unimodular]
+    Suatu triangulasi disebut unimodular jika tiga titik sudut setiap segitiga merupakan satu-satunya titik kisi di segitiga tersebut. Menurut teorema Pick, syarat ini setara dengan luas $\tfrac12$ untuk setiap segitiga.
+\end{definition}
+
+\begin{definition}[Subdivisi reguler]
+    Suatu subdivisi disebut reguler jika terdapat fungsi tinggi (\emph{height function}) yang menghasilkan subdivisi tersebut melalui proyeksi muka atas. Dalam konvensi maksimum, titik $(i,j)$ diberi koordinat tinggi $c_{ij}$.
+\end{definition}
+
+\begin{definition}[Sel dual]
+    Rumus untuk sel dual suatu titik $u=(u_1,u_2)$ adalah
+    \[
+        F(u)=\conv\bigl\{(i,j)\in\supp(p):
         c_{ij}+iu_1+ju_2=p(u)\bigr\}.
-\]
-Syarat itu memilih titik yang terangkat pada bidang pendukung dengan normal $(u_1,u_2,1)$. Proyeksinya memberi $F(u)$. Di titik sudut kurva, $F(u)$ berdimensi $2$ (poligon). Di bagian dalam sisi atau sinar, dimensinya $1$ (ruas). Di suatu daerah komplemen, dimensinya $0$ (titik).
+    \]
+\end{definition}
+Persamaan di atas memilih titik $(i,j,c_{ij})$ pada bidang pendukung dengan normal $(u_1,u_2,1)$. Proyeksi titik-titik tersebut menentukan $F(u)$. Di titik sudut kurva, $F(u)$ berdimensi $2$ (poligon). Di bagian dalam sisi atau sinar, dimensinya $1$ (ruas). Di suatu daerah komplemen, dimensinya $0$ (titik).
 
-Titik kisi bisa tetap ada dalam suporta tanpa menjadi titik sudut subdivisi. Pada Latihan~L3, misalnya, koefisien $xy$ diubah menjadi $0$. Titik angkat $(1,1,0)$ berada di bawah ruas penghubung $(2,0,1)$ dan $(0,2,1)$, yang memiliki tinggi $1$ di $(1,1)$.
+Titik pada $\supp(p)$ dapat terletak di luar himpunan titik sudut subdivisi. Jika koefisien $xy$ pada Contoh~\ref{ex:konik} diubah menjadi $0$, titik $(1,1,0)$ berada di bawah ruas yang menghubungkan $(2,0,1)$ dan $(0,2,1)$. Ruas itu memiliki tinggi $1$ tepat di atas $(1,1)$.
 
 \begin{theorem}[Teorema Dualitas]\label{thm:dualitas}
     Misalkan $\Newt(p)$ berdimensi $2$. Kurva $\Trop(p)$ \emph{dual} terhadap subdivisi poligon Newton yang diinduksi koefisien $p$:
@@ -773,35 +817,36 @@ Titik kisi bisa tetap ada dalam suporta tanpa menjadi titik sudut subdivisi. Pad
     Dua titik sudut terhubung oleh sisi jika dan hanya jika poligon duanya berbagi sisi, dan kedua sisi itu \emph{saling tegak lurus}. Sinar dari suatu titik sudut menunjuk ke arah normal \emph{luar} sisi batas poligon dualnya.
 \end{theorem}
 
+\Needspace{12\baselineskip}
 \begin{algorithm}[Menggambar $\Trop(p)$ dari polinom $p$]
     \begin{enumerate}[leftmargin=*]
-        \item Tentukan suporta $\supp(p)$ dan poligon Newton $\Newt(p)=\conv(\supp(p))$.
+        \item Tentukan himpunan eksponen $\supp(p)$ dan poligon Newton $\Newt(p)=\conv(\supp(p))$.
         \item Angkat tiap titik $(i,j)\in\supp(p)$ ke tinggi $c_{ij}$. Proyeksikan muka atas selubung konveksnya untuk memperoleh subdivisi.
         \item Setiap poligon menjadi titik sudut; tarik sisi tegak lurus untuk tiap sisi dalam, sinar ke arah normal luar untuk tiap sisi batas.
         \item Pilih tiga titik tak segaris pada setiap sel poligon. Samakan tiga suku yang bersesuaian untuk mendapatkan koordinat titik sudut kurva.
     \end{enumerate}
 \end{algorithm}
 
-Paper juga menunjukkan arah sebaliknya. Mulai dari sebuah subdivisi reguler, gambar kurva dualnya dengan sisi-sisi tegak lurus. Cara ini menentukan bentuk kombinatoriknya. Koefisien polinom memungkinkan kita menentukan koordinat tepat setiap titik sudut.
+Subdivisi reguler menentukan bentuk kombinatorik kurva dual melalui hubungan tegak lurus antara sisi-sisi yang bersesuaian. Koefisien polinom menentukan koordinat setiap titik sudut kurva.
 
-\begin{example}[Contoh jalan: konik tropis]\label{ex:konik}
+\begin{example}[Konik tropis]\label{ex:konik}
     Ambil $p(x,y)=(1\odot x^2)\oplus(1\odot y^2)\oplus(2\odot xy)\oplus(2\odot x)\oplus(2\odot y)\oplus1$, yaitu $\max\{1+2x,\;1+2y,\;2+x+y,\;2+x,\;2+y,\;1\}$. Poligon Newton-nya $T_2$. Dengan tinggi tiang $1,2,1,2,2,1$, subdivisinya terdiri dari empat segitiga, dan tiap segitiga menghasilkan satu titik sudut dari ``imbang tiga suku'':
     \begin{center}
         \renewcommand{\arraystretch}{1.3}
         \begin{tabular}{@{}lll@{}}
             \toprule
-            \textbf{Segitiga dual}       & \textbf{Monom yang berimbang} & \textbf{Titik sudut} \\
+            \textbf{Segitiga dual}  & \textbf{Suku yang mencapai maksimum} & \textbf{Titik sudut} \\
             \midrule
-            $\{(0,2),(0,1),(1,1)\}$      & $y^2,\;y,\;xy$               & $(0,1)$              \\
-            $\{(2,0),(1,0),(1,1)\}$      & $x^2,\;x,\;xy$               & $(1,0)$              \\
-            $\{(0,1),(1,0),(1,1)\}$      & $y,\;x,\;xy$                 & $(0,0)$              \\
-            $\{(0,0),(1,0),(0,1)\}$      & $1,\;x,\;y$                  & $(-1,-1)$            \\
+            $\{(0,2),(0,1),(1,1)\}$ & $y^2,\;y,\;xy$                & $(0,1)$              \\
+            $\{(2,0),(1,0),(1,1)\}$ & $x^2,\;x,\;xy$                & $(1,0)$              \\
+            $\{(0,1),(1,0),(1,1)\}$ & $y,\;x,\;xy$                  & $(0,0)$              \\
+            $\{(0,0),(1,0),(0,1)\}$ & $1,\;x,\;y$                   & $(-1,-1)$            \\
             \bottomrule
         \end{tabular}
     \end{center}
     Contohnya baris terakhir: $1=2+x=2+y\Rightarrow x=y=-1$. Hasilnya: $4$ titik sudut, $3$ sisi terbatas, dan $6$ sinar (Gambar~\ref{fig:konik-dual}).
 
-    \textbf{Catatan saya (bukan dari paper).} Masukkan $u=(0,1)$ ke keenam suku dalam urutan di atas. Nilainya $1,3,3,2,3,1$, sehingga $p(u)=3$ dan
+    Pada $u=(0,1)$, nilai keenam suku secara berturut-turut adalah $1,3,3,2,3,1$. Dengan demikian, $p(u)=3$ dan
     \[
         F(0,1)=\conv\{(0,2),(1,1),(0,1)\},
     \]
@@ -852,10 +897,14 @@ Paper juga menunjukkan arah sebaliknya. Mulai dari sebuah subdivisi reguler, gam
 \subsection{Bobot, kemulusan, dan keseimbangan}
 \label{sec:bobot}
 
-Informasi bisa hilang bila kita hanya melihat \emph{himpunan} $\Trop(p)$: polinom $x^2\oplus y^2\oplus0$ memberi himpunan yang sama dengan garis tropis, padahal poligon Newton-nya $T_2$. Karena itu setiap sisi/sinar diberi \textbf{bobot}:
-\[
-    m=(\text{banyak titik kisi pada sisi dual})-1 \quad(\text{panjang kisi sisi dual}).
-\]
+Polinom $x^2\oplus y^2\oplus0$ dan $x\oplus y\oplus0$ mendefinisikan himpunan kurva tropis yang sama. Poligon Newton masing-masing adalah $T_2$ dan $T_1$.
+
+\begin{definition}[Bobot sisi dan sinar]
+    Bobot pada setiap sisi dan sinar mencatat panjang kisi sisi dualnya.
+    \[
+        m=(\text{banyak titik kisi pada sisi dual})-1 \quad(\text{panjang kisi sisi dual}).
+    \]
+\end{definition}
 Pada $x^2\oplus y^2\oplus0$, tiap sisi $T_2$ memuat $3$ titik kisi sehingga ketiga sinar berbobot $2$.
 
 \Needspace{5\baselineskip}
@@ -863,8 +912,8 @@ Pada $x^2\oplus y^2\oplus0$, tiap sisi $T_2$ memuat $3$ titik kisi sehingga keti
     Kurva tropis $\Trop(p)$ disebut \textbf{mulus} bila subdivisi dualnya adalah \textbf{triangulasi unimodular} seperti pada Bagian~\ref{sec:subdivisi}.
 \end{definition}
 
-\begin{waspada}
-    Paper juga menjelaskan ``mulus'' sebagai ``semua bobot $1$ dan tiap titik sudut berderajat $3$''. Itu \emph{belum cukup}: kurva $\max\{2x,\;x+2y,\;y\}$ memiliki satu titik sudut dengan tiga sinar berbobot $1$, tetapi segitiga dualnya (titik $(2,0),(1,2),(0,1)$) berluas $3/2$ dan memuat titik kisi $(1,1)$ di dalamnya. Definisi unimodular-lah yang dipakai di seluruh paper (misalnya pada Teorema 7 dan 8 di paper). Ini catatan saya, bukan dari paper.
+\begin{waspada}[Syarat kemulusan]
+    Kemulusan mensyaratkan triangulasi dual yang unimodular. Kurva $\max\{2x,\,x+2y,\,y\}$ memiliki satu titik sudut berderajat $3$ dan tiga sinar berbobot $1$. Sel dualnya bertitik sudut $(2,0),(1,2),(0,1)$, berluas $3/2$, dan memuat titik kisi interior $(1,1)$. Jadi kurva tersebut tidak mulus.
 \end{waspada}
 
 \begin{corollary}[Hitungan kurva mulus]\label{cor:paper-kurva-mulus}
@@ -872,7 +921,7 @@ Pada $x^2\oplus y^2\oplus0$, tiap sisi $T_2$ memuat $3$ titik kisi sehingga keti
 \end{corollary}
 
 \begin{proof}[Ide bukti]
-    Triangulasi unimodular $T_d$ berluas $d^2/2$ dan tiap segitiga berluas $1/2$, jadi ada $d^2$ segitiga ($=$ titik sudut). Sisi batas $T_d$ ada $3d$ ($=$ sinar). Dengan rumus Euler untuk triangulasi, $N-E+F=1$ dengan $N=\tfrac{(d+1)(d+2)}{2}$ titik kisi dan $F=d^2$, banyak sisi dalam $=\tfrac{3d(d-1)}{2}$. Genus $=E-V+1$ sama dengan banyak titik kisi interior $T_d$. (Ini Latihan 4 paper; perhitungannya saya turunkan.)
+    Triangulasi unimodular $T_d$ berluas $d^2/2$ dan tiap segitiga berluas $1/2$, jadi ada $d^2$ segitiga ($=$ titik sudut). Sisi batas $T_d$ ada $3d$ ($=$ sinar). Dengan rumus Euler untuk triangulasi, $N-E+F=1$ dengan $N=\tfrac{(d+1)(d+2)}{2}$ titik kisi dan $F=d^2$, banyak sisi dalam $=\tfrac{3d(d-1)}{2}$. Genus $=E-V+1$ sama dengan banyak titik kisi interior $T_d$. Perhitungan ini menjawab Latihan~4 pada artikel Morrison.
 \end{proof}
 
 Untuk $d=2$: $4$ titik sudut, $3$ sisi, $6$ sinar, persis seperti Contoh~\ref{ex:konik}.
@@ -884,12 +933,21 @@ Untuk $d=2$: $4$ titik sudut, $3$ sisi, $6$ sinar, persis seperti Contoh~\ref{ex
     \]
 \end{theorem}
 
-\ifkunci
-\emph{Bukti dengan merotasi sisi poligon dual ada pada Challenge~\ref{paper:ch:3}.}
-\fi
+\begin{proof}[Bukti]
+    Misalkan $u$ titik sudut kurva tropis $\Trop(p)$ dan $F(u)$ poligon dualnya. Urutkan titik sudut $F(u)$ sebagai $v_1,\dots,v_r$ berlawanan arah jarum jam dan tetapkan $v_{r+1}=v_1$. Berdasarkan Teorema Dualitas~\ref{thm:dualitas}, sisi $[v_i,v_{i+1}]$ berpadanan dengan sisi atau sinar yang keluar dari $u$ dengan vektor arah primitif $\mathbf n_i=\langle a_i,b_i\rangle$.
+
+    Untuk $\varepsilon>0$ cukup kecil, titik $u+\varepsilon\mathbf n_i$ terletak pada sisi atau sinar tersebut. Jika suku dengan eksponen $w$ mencapai maksimum di $u$, nilainya di titik ini adalah $p(u)+\varepsilon(w\cdot\mathbf n_i)$. Karena $[v_i,v_{i+1}]$ adalah sel dual titik tersebut, ruas itu merupakan muka $F(u)$ yang memaksimumkan $w\cdot\mathbf n_i$. Jadi $\mathbf n_i$ adalah normal luar sisi $[v_i,v_{i+1}]$.
+
+    Bobot $m_i$ adalah panjang kisi sisi dual, sehingga $v_{i+1}-v_i=m_i\mathbf t_i$ dengan $\mathbf t_i$ vektor kisi primitif. Untuk orientasi batas yang dipilih, rotasi $R(x,y)=(y,-x)$ membawa $\mathbf t_i$ ke arah normal luar. Rotasi ini menukar koordinat dan mengubah tanda salah satunya. Jadi $R(\mathbf t_i)$ tetap primitif dan sama dengan $\mathbf n_i$. Karena vektor-vektor sisi poligon tertutup berjumlah nol,
+    \[
+        \sum_{i=1}^{r} m_i \langle a_i,b_i\rangle
+        = R\left(\sum_{i=1}^{r}(v_{i+1}-v_i)\right)
+        = \langle0,0\rangle. \qedhere
+    \]
+\end{proof}
 
 \begin{example}\label{ex:berat}
-    (Latihan 5 paper.) Apakah tiga sinar dari titik asal dengan arah $\langle1,0\rangle$, $\langle0,1\rangle$, $\langle-2,-1\rangle$ membentuk kurva tropis? Jumlah ketiga vektor itu $\langle-1,0\rangle\neq0$, jadi bobot tidak boleh semua $1$. Dengan $m_1\langle1,0\rangle+m_2\langle0,1\rangle+m_3\langle-2,-1\rangle=0$ diperoleh $(m_1,m_2,m_3)=(2,1,1)$: sinar mendatar harus berbobot $2$. Memutar vektor-vektor ini $90^\circ$ memberi segitiga dengan titik sudut $(1,0),(1,2),(0,2)$, yaitu polinom
+    Pada Latihan~5, Morrison mempertimbangkan tiga sinar dari titik asal dengan arah $\langle1,0\rangle$, $\langle0,1\rangle$, $\langle-2,-1\rangle$. Jumlah ketiga vektor tersebut adalah $\langle-1,0\rangle\neq0$, jadi bobot tidak boleh semua $1$. Dengan $m_1\langle1,0\rangle+m_2\langle0,1\rangle+m_3\langle-2,-1\rangle=0$ diperoleh $(m_1,m_2,m_3)=(2,1,1)$: sinar mendatar harus berbobot $2$. Memutar vektor-vektor ini $90^\circ$ memberi segitiga dengan titik sudut $(1,0),(1,2),(0,2)$, yaitu polinom
     \[
         p=x\oplus(x\odot y^2)\oplus y^2=\max\{x,\;x+2y,\;2y\}.
     \]
@@ -898,11 +956,11 @@ Untuk $d=2$: $4$ titik sudut, $3$ sisi, $6$ sinar, persis seperti Contoh~\ref{ex
 
 \subsection{Subdivisi reguler}
 
-Kurva tropis yang dual terhadap suatu subdivisi ada \textbf{jika dan hanya jika} subdivisi itu reguler. Untuk $T_4$, paper mencatat $1279$ triangulasi unimodular hingga simetri, dan hanya \emph{satu} yang tidak reguler (lihat Gambar~9 paper). Paper juga membahas dugaan bahwa subdivisi reguler makin jarang untuk poligon yang lebih besar, serta menyarankan TOPCOM dan polymake untuk menghitung triangulasi.
+Suatu subdivisi mempunyai kurva tropis dual tepat ketika subdivisi tersebut reguler. Untuk $T_4$, Morrison mencatat $1279$ triangulasi unimodular hingga simetri, dengan satu triangulasi nonreguler (lihat Gambar~9 pada artikelnya). Morrison juga membahas proporsi subdivisi reguler pada poligon yang lebih besar dan menyebut TOPCOM serta polymake sebagai perangkat komputasi.
 
 \subsection{Geometri kurva bidang: teorema B\'ezout}
 
-Teorema klasik: dua kurva proyektif berderajat $d$ dan $e$ berpotongan di $d\cdot e$ titik (dihitung dengan multiplisitas). Versi tropisnya benar, asalkan kita tahu cara menghitung multiplisitas dan menangani irisan ``buruk''.
+Teorema B\'ezout menghitung jumlah multiplisitas titik potong dua kurva proyektif tanpa komponen bersama sebagai hasil kali derajatnya. Versi tropis menggunakan multiplisitas irisan stabil.
 
 \begin{definition}[Titik potong transversal dan multiplisitasnya]
     Titik $(a,b)$ adalah \textbf{titik potong transversal} dua kurva jika ia terisolasi dan bukan titik sudut kurva mana pun. Misalkan sisi/sinar yang berpotongan berarah vektor primitif $\langle u_1,v_1\rangle,\langle u_2,v_2\rangle$ dan berbobot $m_1,m_2$. Maka
@@ -915,19 +973,15 @@ Teorema klasik: dua kurva proyektif berderajat $d$ dan $e$ berpotongan di $d\cdo
     Misalkan $C$ dan $D$ kurva tropis berderajat $d$ dan $e$ yang berpotongan di titik-titik transversal $(a_i,b_i)$. Maka $\sum_i\mu(a_i,b_i)=d\cdot e$. Untuk irisan yang tak transversal, hasil yang sama berlaku bila titik potongnya diganti \textbf{irisan stabil} (lihat di bawah).
 \end{theorem}
 
-\ifkunci
-\emph{Lihat Exercise~\ref{paper:ex:7} untuk luas sel produk dan Challenge~\ref{paper:ch:5} untuk bukti B\'ezout.}
-\fi
+\begin{definition}[Irisan stabil]
+    Bila irisan tak transversal (misalnya berbagi sebuah sinar), geser $D$ sedikit sepanjang vektor $\mathbf v$ yang tidak sejajar sisi mana pun, lalu ambil limitnya:
+    \[
+        C\cap_{st}D=\lim_{\varepsilon\to0}\,C\cap(D+\varepsilon\mathbf v).
+    \]
+    Multiplisitas tiap titik adalah jumlah multiplisitas titik-titik yang bergabung.
+\end{definition}
 
-\textbf{Irisan stabil.} Bila irisan tak transversal (misalnya berbagi sebuah sinar), geser $D$ sedikit sepanjang vektor $\mathbf v$ yang tidak sejajar sisi mana pun, lalu ambil limitnya:
-\[
-    C\cap_{st}D=\lim_{\varepsilon\to0}\,C\cap(D+\varepsilon\mathbf v).
-\]
-Multiplisitas tiap titik adalah jumlah multiplisitas titik-titik yang bergabung. Hasilnya tidak bergantung pada pilihan $\mathbf v$.
-
-\ifkunci
-\emph{Exercise~\ref{paper:ex:8} membuktikan keterhinggaan irisan serta ketunggalan bobotnya.}
-\fi
+Hasilnya tidak bergantung pada pilihan $\mathbf v$.
 
 \begin{example}[Dua garis berbagi satu sinar]
     $C=\Trop(x\oplus y\oplus0)$ (titik sudut $(0,0)$) dan $D=\Trop((1\odot x)\oplus y\oplus0)$ (titik sudut $(-1,0)$). Irisan himpunannya adalah sinar $\{y=0,\;x\le-1\}$, tetapi irisan stabilnya hanya \textbf{satu titik} $(-1,0)$ dengan multiplisitas $1$, sesuai $1\times1=1$.
@@ -961,7 +1015,11 @@ Multiplisitas tiap titik adalah jumlah multiplisitas titik-titik yang bergabung.
     \caption{Kiri: $C$ dan $D$ berbagi sinar. Kanan: setelah $D$ digeser menjadi $D_\varepsilon$, hanya ada satu titik potong, yang menuju $(-1,0)$ saat $\varepsilon\to0$.}
 \end{figure}
 
-\textbf{Garis singgung dan bitangen.} Suatu \emph{tangensi} adalah komponen irisan $C\cap D$ yang irisan stabilnya memuat lebih dari satu titik (dihitung dengan multiplisitas). Klasik: kurva bidang mulus berderajat $4$ punya $28$ garis bitangen (Pl\"ucker, 1834). Tropis: kurva mulus berderajat $4$ punya tepat \textbf{7 kelas} garis bitangen (Baker dkk.). Cara memulihkan angka $28$ dari hitungan tropis ditunjukkan pada karya Len--Markwig untuk kasus yang cukup umum.
+\begin{definition}[\emph{Tangency} dan \emph{bitangent line}]
+    Suatu komponen irisan $C\cap D$ disebut \emph{tangency} apabila total multiplisitas titik-titik irisan stabil pada komponen tersebut lebih dari satu. Untuk kurva berderajat $4$, sebuah \emph{bitangent line} menyinggung kurva pada dua komponen berbeda atau pada satu komponen dengan multiplisitas sedikitnya $4$.
+\end{definition}
+
+Kurva aljabar bidang mulus berderajat $4$ memiliki $28$ \emph{bitangent lines} menurut rumus Pl\"ucker (1834). Kurva tropis mulus berderajat $4$ memiliki $7$ kelas \emph{bitangent line} (Baker dkk.). Len--Markwig menghubungkan kedua hasil tersebut untuk kasus generik.
 
 \textbf{Tidak semua sifat klasik terbawa.} Kurva aljabar punya dekomposisi unik menjadi komponen taktereduksi, tetapi kurva tropis tidak.
 
@@ -975,45 +1033,47 @@ Multiplisitas tiap titik adalah jumlah multiplisitas titik-titik yang bergabung.
 Artinya faktorisasi polinom tropis banyak peubah tidak unik. Pendekatan \emph{skema tropis} dipakai untuk memulihkan ketunggalan.
 
 \Needspace{11\baselineskip}
-\subsection{Kerangka kurva dan graf troplanar}
+\subsection{\emph{Skeleton} kurva tropis dan graf troplanar}
 \label{sec:kerangka}
 
-Untuk kurva tropis bidang mulus dengan genus $g\ge2$, \textbf{kerangka (\emph{skeleton})} diperoleh dalam tiga langkah.
-\begin{enumerate}[leftmargin=*]
-    \item Hapus semua sinar. Sisakan titik sudut dan sisi terbatas.
-    \item Hapus \emph{daun}, yaitu titik sudut berderajat $1$, beserta sisi yang menempel padanya. Ulangi sampai tidak ada daun lagi.
-    \item Haluskan tiap titik sudut berderajat $2$ dengan mengganti dua sisi yang bertemu di situ menjadi satu sisi. Pertahankan titik sudut berderajat $3$.
-\end{enumerate}
-Graf akhir disebut kerangka. Dua titik sudut dapat dihubungkan beberapa sisi, dan sebuah sisi dapat berawal dan berakhir pada titik sudut yang sama (sebuah \emph{loop}). Graf yang muncul dari kurva bidang mulus disebut \textbf{troplanar}.
+\begin{definition}[\emph{Skeleton} dan graf troplanar]
+    Untuk kurva tropis bidang mulus dengan genus $g\ge2$, \textbf{\emph{skeleton}} adalah graf yang diperoleh melalui tiga langkah berikut.
+    \begin{enumerate}[leftmargin=*]
+        \item Hapus semua sinar sehingga tersisa titik sudut dan sisi terbatas.
+        \item Hapus setiap daun, yaitu simpul berderajat $1$, beserta sisinya. Ulangi langkah ini hingga semua daun terhapus.
+        \item Hilangkan setiap simpul berderajat $2$ dengan menggabungkan dua sisi yang bertemu di simpul tersebut menjadi satu sisi.
+    \end{enumerate}
+    Dua simpul pada \emph{skeleton} dapat terhubung oleh beberapa sisi. Sisi yang menghubungkan suatu simpul dengan dirinya sendiri disebut \emph{loop}. Graf yang dapat direalisasikan sebagai \emph{skeleton} kurva tropis bidang mulus disebut \textbf{troplanar}.
+\end{definition}
 
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}[x=0.35cm,y=0.35cm,>=Stealth,removed edge/.style={gray!75,line width=0.6pt}]
         \foreach \stage in {0,...,3} {
-            \begin{scope}[shift={({9*\stage},0)}]
-                \ifnum\stage<2
-                    \draw[removed edge] (-1,-1)--(0,0) (4,3)--(5,4);
-                    \fill (-1,-1) circle (1.2pt) (5,4) circle (1.2pt);
-                \fi
-                \ifnum\stage=0
-                    \foreach \x/\y/\dx/\dy in {
-                        -1/-1/-0.9/0,-1/-1/0/-0.9,1/0/0/-0.9,3/1/0/-0.9,
-                        0/1/-0.9/0,1/2/0/0.9,3/3/0/0.9,4/2/0.9/0,
-                        5/4/0/0.9,5/4/0.9/0
-                    } {
-                        \draw[removed edge,->] (\x,\y)--++(\dx,\dy);
-                    }
-                \fi
-                \draw[thick,MidnightBlue] (2,1)--(1,0)--(0,0)--(0,1)--(1,2)--(2,2);
-                \draw[thick,ForestGreen] (2,1)--(3,1)--(4,2)--(4,3)--(3,3)--(2,2);
-                \draw[thick,RoyalPurple] (2,1)--(2,2);
-                \ifnum\stage<3
-                    \foreach \x/\y in {0/0,1/0,0/1,1/2,3/1,4/2,4/3,3/3}
+                \begin{scope}[shift={({9*\stage},0)}]
+                    \ifnum\stage<2
+                        \draw[removed edge] (-1,-1)--(0,0) (4,3)--(5,4);
+                        \fill (-1,-1) circle (1.2pt) (5,4) circle (1.2pt);
+                    \fi
+                    \ifnum\stage=0
+                        \foreach \x/\y/\dx/\dy in {
+                                -1/-1/-0.9/0,-1/-1/0/-0.9,1/0/0/-0.9,3/1/0/-0.9,
+                                0/1/-0.9/0,1/2/0/0.9,3/3/0/0.9,4/2/0.9/0,
+                                5/4/0/0.9,5/4/0.9/0
+                            } {
+                                \draw[removed edge,->] (\x,\y)--++(\dx,\dy);
+                            }
+                    \fi
+                    \draw[thick,MidnightBlue] (2,1)--(1,0)--(0,0)--(0,1)--(1,2)--(2,2);
+                    \draw[thick,ForestGreen] (2,1)--(3,1)--(4,2)--(4,3)--(3,3)--(2,2);
+                    \draw[thick,RoyalPurple] (2,1)--(2,2);
+                    \ifnum\stage<3
+                        \foreach \x/\y in {0/0,1/0,0/1,1/2,3/1,4/2,4/3,3/3}
                         \fill (\x,\y) circle (1.2pt);
-                \fi
-                \fill (2,1) circle (1.6pt) (2,2) circle (1.6pt);
-            \end{scope}
-        }
+                    \fi
+                    \fill (2,1) circle (1.6pt) (2,2) circle (1.6pt);
+                \end{scope}
+            }
         \begin{scope}[shift={(36,0)}]
             \draw[thick,MidnightBlue] (0,1.5) to[bend left=53] (4,1.5);
             \draw[thick,ForestGreen] (0,1.5) to[bend right=53] (4,1.5);
@@ -1021,26 +1081,26 @@ Graf akhir disebut kerangka. Dua titik sudut dapat dihubungkan beberapa sisi, da
             \fill (0,1.5) circle (1.6pt) (4,1.5) circle (1.6pt);
         \end{scope}
         \foreach \pos/\steptext in {
-            2/{Kurva tropis},11/{Hapus sinar},20/{Hapus daun},
-            29/{Haluskan derajat $2$},38/{Kerangka}
-        } {
-            \node[font=\footnotesize,anchor=north,align=center,text width=2.75cm] at (\pos,-2.1) {\steptext};
-        }
+                2/{Kurva tropis},11/{Hapus sinar},20/{Hapus daun},
+                29/{Hapus simpul\\berderajat $2$},38/{\emph{Skeleton}}
+            } {
+                \node[font=\footnotesize,anchor=north,align=center,text width=2.75cm] at (\pos,-2.1) {\steptext};
+            }
         \foreach \pos in {7,16,25,34}
-            \draw[gray,->] (\pos-0.5,1.5)--(\pos+0.5,1.5);
+        \draw[gray,->] (\pos-0.5,1.5)--(\pos+0.5,1.5);
     \end{tikzpicture}
-    \caption{Pembentukan kerangka bergenus $2$, digambar ulang dari Gambar~15 paper. Setiap rantai berwarna menjadi satu sisi kerangka.}
+    \caption{Pembentukan \emph{skeleton} bergenus $2$, digambar ulang dari Gambar~15 artikel Morrison. Setiap rantai berwarna menjadi satu sisi \emph{skeleton}.}
     \label{fig:skeleton}
 \end{figure}
 
-\begin{theorem}[Sifat dasar graf troplanar; Latihan 11 paper]
-    Graf troplanar $G$ terhubung, planar, dan trivalen (tiap titik sudut berderajat $3$, dengan loop dihitung dua). Genusnya $E-V+1$ sama dengan $g$, banyak titik kisi interior poligon Newton kurva yang bersangkutan.
+\begin{theorem}[Sifat dasar graf troplanar, Latihan~11 Morrison]
+    Graf troplanar $G$ terhubung, planar, dan trivalen. Setiap simpul berderajat $3$, dengan \emph{loop} dihitung dua kali. Genusnya $E-V+1$ sama dengan banyaknya titik kisi interior poligon Newton.
 \end{theorem}
 
-\begin{proof}[Mengapa genusnya sama]
-    \textbf{Catatan saya (bukan dari paper).} Teorema Dualitas~\ref{thm:dualitas} memasangkan daerah terbatas pada komplemen kurva dengan titik kisi interior yang menjadi titik sudut subdivisi. Titik kisi di batas memberi daerah tak terbatas, karena suku terkait tetap unggul ke arah normal luar. Dalam triangulasi unimodular, semua titik kisi dipakai karena tiap segitiga hanya memuat titik-titik sudutnya. Jadi kurva mulus memiliki tepat satu daerah terbatas untuk tiap titik kisi interior.
+\begin{proof}[Bukti rumus genus]
+    Teorema Dualitas~\ref{thm:dualitas} memasangkan daerah terbatas pada komplemen kurva dengan titik kisi interior yang menjadi titik sudut subdivisi. Titik kisi di batas memberi daerah tak terbatas, karena suku terkait tetap unggul ke arah normal luar. Dalam triangulasi unimodular, semua titik kisi dipakai karena tiap segitiga hanya memuat titik-titik sudutnya. Jadi kurva mulus memiliki tepat satu daerah terbatas untuk tiap titik kisi interior.
 
-    Menghapus sinar dan daun mempertahankan siklus. Menghaluskan satu titik sudut berderajat $2$ mengurangi jumlah titik sudut dan jumlah sisi masing-masing sebesar $1$. Dengan rumus Euler, $g=E-V+1$ tetap sama selama proses itu. Pada Gambar~\ref{fig:skeleton}, kerangka memiliki $3$ sisi dan $2$ titik sudut, sehingga $g=3-2+1=2$.
+    Penghapusan sinar dan simpul berderajat $1$ mempertahankan siklus. Penghilangan satu simpul berderajat $2$ beserta penggabungan kedua sisinya mengurangi jumlah simpul dan sisi masing-masing sebesar $1$. Karena itu, nilai $g=E-V+1$ tetap sama. Pada Gambar~\ref{fig:skeleton}, \emph{skeleton} memiliki $3$ sisi dan $2$ simpul, sehingga $g=3-2+1=2$.
 \end{proof}
 
 Tiga sifat poligon Newton membatasi pencarian graf troplanar.
@@ -1052,7 +1112,7 @@ Tiga sifat poligon Newton membatasi pencarian graf troplanar.
 
 \Needspace{8\baselineskip}
 \begin{example}[Lima kandidat graf troplanar genus 3]\label{ex:graf-genus-tiga}
-    Contoh~9 paper menampilkan kelima graf terhubung yang trivalen dan bergenus $3$. Pada kasus tak hipereliptik, tiga titik interior membentuk segitiga unimodular. Ekspansi ke poligon maksimal memberi $T_4$ hingga ekuivalensi. Empat triangulasi $T_4$ pada Gambar~18 paper menghasilkan graf (a)--(d) pada Gambar~\ref{fig:graf-genus-tiga}. Graf (e), \emph{lollipop}, mempunyai satu titik sudut pusat, tiga jembatan, dan tiga loop.
+    Contoh~9 dalam artikel Morrison menampilkan kelima graf terhubung yang trivalen dan bergenus $3$. Pada kasus tak hipereliptik, tiga titik interior membentuk segitiga unimodular. Ekspansi ke poligon maksimal memberi $T_4$ hingga ekuivalensi. Empat triangulasi $T_4$ pada Gambar~18 artikel Morrison menghasilkan graf (a)--(d) pada Gambar~\ref{fig:graf-genus-tiga}. Graf (e), \emph{lollipop}, mempunyai satu simpul pusat, tiga \emph{bridge}, dan tiga \emph{loop}.
 \end{example}
 
 \begin{figure}[H]
@@ -1061,31 +1121,31 @@ Tiga sifat poligon Newton membatasi pencarian graf troplanar.
         % (a) K_4
         \draw[MidnightBlue] (0.2,0.1)--(2.6,0.1)--(1.4,1.9)--cycle;
         \draw[MidnightBlue] (1.4,0.68)--(0.2,0.1)
-            (1.4,0.68)--(2.6,0.1) (1.4,0.68)--(1.4,1.9);
+        (1.4,0.68)--(2.6,0.1) (1.4,0.68)--(1.4,1.9);
         \foreach \x/\y in {0.2/0.1,2.6/0.1,1.4/1.9,1.4/0.68}
-            \fill (\x,\y) circle (1.6pt);
+        \fill (\x,\y) circle (1.6pt);
         \node[anchor=north] at (1.4,-0.23) {(a) $K_4$};
 
         % (b) Dua pasang sisi sejajar
         \begin{scope}[shift={(3.4,0)}]
             \draw[MidnightBlue] (0.52,0.1)--(2.28,0.1) (0.52,1.66)--(2.28,1.66);
             \foreach \x in {0.52,2.28} {
-                \draw[MidnightBlue] (\x,0.1) to[bend left=35] (\x,1.66);
-                \draw[MidnightBlue] (\x,0.1) to[bend right=35] (\x,1.66);
-                \fill (\x,0.1) circle (1.6pt) (\x,1.66) circle (1.6pt);
-            }
+                    \draw[MidnightBlue] (\x,0.1) to[bend left=35] (\x,1.66);
+                    \draw[MidnightBlue] (\x,0.1) to[bend right=35] (\x,1.66);
+                    \fill (\x,0.1) circle (1.6pt) (\x,1.66) circle (1.6pt);
+                }
             \node[anchor=north] at (1.4,-0.23) {(b)};
         \end{scope}
 
         % (c) Satu jembatan
         \begin{scope}[shift={(6.8,0)}]
             \draw[MidnightBlue] (0.4,0.1)--(1.35,0.88)--(0.4,1.66)
-                (1.35,0.88)--(1.92,0.88);
+            (1.35,0.88)--(1.92,0.88);
             \draw[MidnightBlue] (0.4,0.1) to[bend left=27] (0.4,1.66);
             \draw[MidnightBlue] (0.4,0.1) to[bend right=27] (0.4,1.66);
             \draw[MidnightBlue] (2.34,0.88) circle (0.42);
             \foreach \x/\y in {0.4/0.1,0.4/1.66,1.35/0.88,1.92/0.88}
-                \fill (\x,\y) circle (1.6pt);
+            \fill (\x,\y) circle (1.6pt);
             \node[anchor=north] at (1.4,-0.23) {(c)};
         \end{scope}
 
@@ -1096,46 +1156,54 @@ Tiga sifat poligon Newton membatasi pencarian graf troplanar.
             \draw[MidnightBlue] (1.06,0.88) to[bend right=45] (1.88,0.88);
             \draw[MidnightBlue] (0.335,0.88) circle (0.335) (2.605,0.88) circle (0.335);
             \foreach \x in {0.67,1.06,1.88,2.27}
-                \fill (\x,0.88) circle (1.6pt);
+            \fill (\x,0.88) circle (1.6pt);
             \node[anchor=north] at (1.4,-0.23) {(d)};
         \end{scope}
 
         % (e) Lollipop
         \begin{scope}[shift={(13.6,0)}]
             \draw[BrickRed] (1.4,0.88)--(1.4,1.49)
-                (1.4,0.88)--(0.77,0.44) (1.4,0.88)--(2.03,0.44);
+            (1.4,0.88)--(0.77,0.44) (1.4,0.88)--(2.03,0.44);
             \draw[BrickRed] (1.4,1.84) circle (0.35)
-                (0.49,0.23) circle (0.35) (2.31,0.23) circle (0.35);
+            (0.49,0.23) circle (0.35) (2.31,0.23) circle (0.35);
             \foreach \x/\y in {1.4/0.88,1.4/1.49,0.77/0.44,2.03/0.44}
-                \fill (\x,\y) circle (1.6pt);
+            \fill (\x,\y) circle (1.6pt);
             \node[anchor=north] at (1.4,-0.23) {(e) \emph{lollipop}};
         \end{scope}
     \end{tikzpicture}
-    \caption{Lima graf trivalen terhubung genus $3$, digambar ulang dari Gambar~17 paper. Graf (a)--(d) troplanar.}
+    \caption{Lima graf trivalen terhubung genus $3$, digambar ulang dari Gambar~17 artikel Morrison. Graf (a)--(d) troplanar.}
     \label{fig:graf-genus-tiga}
 \end{figure}
 
-\textbf{Jembatan dan \emph{split}.} Jembatan adalah sisi yang jika dihapus memutus graf. Setiap jembatan kerangka berasal dari satu atau beberapa sisi terbatas yang juga tidak dilalui siklus. Dalam triangulasi dual, sisi demikian berpadanan dengan sebuah \emph{split}: ruas antara dua titik batas yang memisahkan titik-titik kisi interior ke kedua sisi garis dan tidak memuat titik kisi pada bagian terbuka ruasnya. Jika salah satu ujung sisi dual adalah titik interior, segitiga-segitiga yang mengelilinginya membentuk siklus pada kurva. Pada \emph{lollipop}, setiap jembatan memisahkan satu loop dari dua loop lainnya, sehingga tiga jembatan memerlukan tiga \emph{split} yang bisa muncul bersama dalam satu triangulasi.
+\begin{definition}[\emph{Bridge} dan \emph{split}]
+    Suatu sisi disebut \emph{bridge} jika penghapusannya membuat graf tidak terhubung. Setiap \emph{bridge} pada \emph{skeleton} berasal dari satu atau beberapa sisi terbatas yang tidak terletak pada siklus. Dalam triangulasi dual, sisi tersebut berpadanan dengan sebuah \emph{split}, yaitu ruas yang menghubungkan dua titik batas, memisahkan titik kisi interior ke kedua sisi garisnya, dan bagian terbukanya tidak memuat titik kisi. Jika salah satu ujung sisi dual berada di interior, segitiga yang mengelilingi ujung tersebut membentuk siklus pada kurva.
+\end{definition}
 
-\begin{waspada}
-    \textbf{Catatan saya (bukan dari paper).} Keterangan Gambar~19 paper menyebut $12$ \emph{split} di $T_4$. Dengan definisi di Contoh~9, saya memperoleh $6$ ruas tak berarah. Ada $12$ pasangan ujung jika urutannya dibedakan. Pemeriksaannya memakai titik interior $(1,1),(1,2),(2,1)$. Di antara pasangan titik batas, ambil ruas primitif yang mempunyai titik interior poligon pada kedua sisi garisnya.
+Pada graf \emph{lollipop}, setiap \emph{bridge} memisahkan satu \emph{loop} dari dua \emph{loop} lainnya. Graf ini memerlukan tiga \emph{split} yang dapat muncul bersama dalam satu triangulasi.
+
+\begin{waspada}[\emph{Split} pada $T_4$]
+    Keterangan Gambar~19 pada artikel Morrison mencantumkan $12$ \emph{split} di $T_4$. Definisi pada Contoh~9 menghasilkan $6$ ruas tak berarah, atau $12$ pasangan ujung berurutan. Pemeriksaan dilakukan dengan memilih ruas primitif yang menghubungkan dua titik batas dan mempunyai titik kisi interior poligon di kedua sisi garisnya. Titik kisi interior $T_4$ adalah $(1,1),(1,2),(2,1)$.
     \begin{center}
         \begin{tabular}{@{}ll@{}}
             \toprule
             \textbf{Ujung bersama} & \textbf{Ujung lain dari kedua ruas} \\
             \midrule
-            $(0,2)$ & $(3,0)$ dan $(3,1)$ \\
-            $(2,0)$ & $(0,3)$ dan $(1,3)$ \\
-            $(2,2)$ & $(0,1)$ dan $(1,0)$ \\
+            $(0,2)$                & $(3,0)$ dan $(3,1)$                 \\
+            $(2,0)$                & $(0,3)$ dan $(1,3)$                 \\
+            $(2,2)$                & $(0,1)$ dan $(1,0)$                 \\
             \bottomrule
         \end{tabular}
     \end{center}
-    Tanda $\det(B-A,X-A)$ menentukan sisi titik $X$ terhadap garis $AB$. Untuk dua ruas dari baris berbeda, ujung-ujung tiap ruas berada pada sisi berlawanan terhadap garis ruas lainnya. Jadi keduanya berpotongan di bagian dalam. Jadi setiap pilihan tiga ruas memuat pasangan yang berpotongan. Ruas-ruas itu tidak bisa menjadi tiga sisi dalam satu triangulasi, sehingga $T_4$ tidak menghasilkan \emph{lollipop}.
+    Tanda $\det(B-A,X-A)$ menentukan sisi titik $X$ terhadap garis $AB$. Untuk dua ruas dari baris berbeda, ujung-ujung tiap ruas berada pada sisi berlawanan terhadap garis ruas lainnya. Akibatnya, setiap pilihan tiga ruas memuat pasangan yang berpotongan di bagian dalam. Ruas-ruas itu tidak bisa menjadi tiga sisi dalam satu triangulasi, sehingga $T_4$ tidak menghasilkan \emph{lollipop}.
 
-    Untuk poligon hipereliptik genus $3$, ketiga titik interior segaris. Salah satu jembatan \emph{lollipop} harus memisahkan loop yang dual dengan titik interior tengah dari dua loop lain. Sebuah garis tidak bisa menempatkan titik tengah di satu sisi dan kedua titik ekstrem di sisi lain. Ini juga menyingkirkan \emph{lollipop} pada kasus hipereliptik.
+    Untuk poligon hipereliptik genus $3$, ketiga titik interior segaris. Salah satu \emph{bridge} pada \emph{lollipop} harus memisahkan \emph{loop} yang dual dengan titik interior tengah dari dua \emph{loop} lain. Sebuah garis tidak bisa menempatkan titik tengah di satu sisi dan kedua titik ekstrem di sisi lain. Ini juga menyingkirkan \emph{lollipop} pada kasus hipereliptik.
 \end{waspada}
 
-Aturan umumnya: graf \textbf{\emph{sprawling}} adalah graf trivalen terhubung yang terpecah menjadi tiga komponen ketika satu titik sudut dihapus. Graf seperti ini tidak troplanar (Proposisi~2 paper). Menghapus titik pusat \emph{lollipop} memberi tiga komponen tersebut.
+\begin{definition}[Graf \emph{sprawling}]
+    Graf trivalen terhubung disebut \textbf{\emph{sprawling}} apabila menghapus satu simpul dapat memisahkannya menjadi tiga komponen.
+\end{definition}
+
+Menurut Proposisi~2 artikel Morrison, graf tersebut tidak troplanar. Pada graf \emph{lollipop}, penghapusan simpul pusat menghasilkan ketiga komponen itu.
 
 \begin{table}[H]
     \centering
@@ -1150,17 +1218,21 @@ Aturan umumnya: graf \textbf{\emph{sprawling}} adalah graf trivalen terhubung ya
     \caption{Banyaknya graf troplanar (tanpa panjang sisi) menurut genus.}
 \end{table}
 
-Hitungan di atas memakai algoritma tiga langkah: (1) cari semua poligon maksimal; (2) cari semua triangulasi unimodular reguler tiap poligon; (3) ambil kerangka dualnya dan kelompokkan menurut isomorfisme.
+Hitungan di atas memakai algoritma tiga langkah: (1) cari semua poligon maksimal; (2) cari semua triangulasi unimodular reguler tiap poligon; (3) ambil \emph{skeleton} dualnya dan kelompokkan menurut isomorfisme.
 
-\textbf{Graf metrik.} Tulis perpindahan sepanjang sebuah sisi terbatas sebagai $\lambda\langle a,b\rangle$ dengan $\lambda>0$ dan $\langle a,b\rangle$ vektor kisi primitif, yaitu $\gcd(|a|,|b|)=1$. Panjang kisi ruas itu adalah $\lambda$. Ketika beberapa ruas menjadi satu sisi kerangka, jumlahkan panjang kisinya. Transformasi $\mathrm{GL}_2(\ZZ)$ memetakan vektor primitif ke vektor primitif, sehingga $\lambda$ tetap. Panjang Euklid bergantung juga pada panjang $\langle a,b\rangle$, yang dapat berubah di bawah transformasi tersebut.
+\begin{definition}[Panjang kisi (\emph{lattice length})]
+    Tulis perpindahan sepanjang sebuah sisi terbatas sebagai $\lambda\langle a,b\rangle$ dengan $\lambda>0$ dan $\langle a,b\rangle$ vektor kisi primitif, yaitu $\gcd(|a|,|b|)=1$. Panjang kisi (\emph{lattice length}) ruas itu adalah $\lambda$.
+\end{definition}
 
-\begin{example}[Panjang kerangka pada Contoh 10 paper]
-    Pada Gambar~\ref{fig:panjang-kerangka}, ruas dari $(1,1)$ ke $(1,3)$ memiliki perpindahan $2\langle0,1\rangle$ dan panjang kisi $2$. Ruas tengah dari $(6,1)$ ke $(8,0)$ memiliki perpindahan primitif $\langle2,-1\rangle$ dan panjang kisi $1$. Setelah titik sudut berderajat $2$ dihaluskan, diperoleh
+Ketika beberapa ruas menjadi satu sisi \emph{skeleton}, jumlahkan panjang kisinya. Transformasi $\mathrm{GL}_2(\ZZ)$ memetakan vektor primitif ke vektor primitif, sehingga $\lambda$ tetap. Panjang Euklid bergantung juga pada panjang $\langle a,b\rangle$, yang dapat berubah di bawah transformasi tersebut.
+
+\begin{example}[Panjang \emph{skeleton} pada Contoh~10 Morrison]
+    Pada Gambar~\ref{fig:panjang-kerangka}, ruas dari $(1,1)$ ke $(1,3)$ memiliki perpindahan $2\langle0,1\rangle$ dan panjang kisi $2$. Ruas tengah dari $(6,1)$ ke $(8,0)$ memiliki perpindahan primitif $\langle2,-1\rangle$ dan panjang kisi $1$. Penggabungan sisi pada simpul berderajat $2$ memberi panjang sisi \emph{skeleton} berikut.
     \[
         \begin{aligned}
-            \text{panjang loop kiri}   &= 2+1+1+3+5=12,\\
-            \text{panjang loop kanan}  &= 6+3+3+1+1+1=15,\\
-            \text{panjang sisi tengah} &= 1.
+            \text{panjang \emph{loop} kiri}   & = 2+1+1+3+5=12,   \\
+            \text{panjang \emph{loop} kanan}  & = 6+3+3+1+1+1=15, \\
+            \text{panjang sisi tengah} & = 1.
         \end{aligned}
     \]
     Sisi terbatas $(0,0)$--$(1,1)$ hilang pada langkah penghapusan daun. Titik $(0,0)$ berderajat $1$ setelah sinarnya dibuang.
@@ -1171,33 +1243,44 @@ Hitungan di atas memakai algoritma tiga langkah: (1) cari semua poligon maksimal
     \begin{tikzpicture}[scale=0.62,thick,font=\footnotesize]
         \draw[gray,dashed] (0,0)--node[above left]{$1$}(1,1);
         \draw[MidnightBlue] (1,1)--node[left]{$2$}(1,3)
-            --node[above left]{$1$}(2,4)--node[above]{$1$}(3,4)
-            --node[above right]{$3$}(6,1)--node[below]{$5$}(1,1);
+        --node[above left]{$1$}(2,4)--node[above]{$1$}(3,4)
+        --node[above right]{$3$}(6,1)--node[below]{$5$}(1,1);
         \draw[RoyalPurple] (6,1)--node[above right]{$1$}(8,0);
         \draw[ForestGreen] (8,0)--node[above]{$6$}(14,0)
-            --node[above right]{$1$}(15,-1)--node[right]{$1$}(15,-2)
-            --node[below right]{$1$}(14,-3)--node[below]{$3$}(11,-3)
-            --node[below left]{$3$}(8,0);
+        --node[above right]{$1$}(15,-1)--node[right]{$1$}(15,-2)
+        --node[below right]{$1$}(14,-3)--node[below]{$3$}(11,-3)
+        --node[below left]{$3$}(8,0);
         \foreach \x/\y in {0/0,1/1,1/3,2/4,3/4,6/1,8/0,14/0,15/-1,15/-2,14/-3,11/-3}
-            \fill (\x,\y) circle (1.6pt);
+        \fill (\x,\y) circle (1.6pt);
     \end{tikzpicture}
-    \caption{Panjang kisi sisi-sisi terbatas dari Gambar~22 paper. Sisi putus-putus terhapus bersama daun.}
+    \caption{Panjang kisi sisi-sisi terbatas dari Gambar~22 artikel Morrison. Sisi putus-putus terhapus bersama daun.}
     \label{fig:panjang-kerangka}
 \end{figure}
 
-Teorema~6 paper menyatakan bahwa sekitar $29{,}5\%$ graf metrik genus $3$ adalah troplanar.
-
-\begin{remark}
-    Pada Bagian 3.2 paper (kurva di $\RR^3$) tertulis angka $29{,}1\%$ untuk hal yang sama. Kemungkinan salah ketik; saya memakai $29{,}5\%$ seperti pada Teorema 6 di paper.
+\Needspace{6\baselineskip}
+\begin{remark}[Proporsi graf metrik genus $3$]
+    Menurut Teorema~6 pada artikel Morrison, sekitar $29{,}5\%$ graf metrik genus $3$ bersifat troplanar. Bagian~3.2 artikel tersebut mencantumkan angka $29{,}1\%$ untuk proporsi yang sama.
 \end{remark}
 
-\textbf{Kurva bernode.} Kurva yang subdivisi dualnya hanya berisi segitiga berluas $1/2$ dan segiempat berluas $1$ disebut \emph{bernode}; titik sudut dual segiempat itu disebut \emph{node}. Setiap graf trivalen terhubung dapat direalisasikan pada kurva bernode. \textbf{Bilangan persilangan tropis} $N(G)$ adalah banyak node minimum yang diperlukan; $N(G)=0$ jika dan hanya jika $G$ troplanar.
+\begin{definition}[\emph{Nodal curve}]
+    Kurva tropis disebut \emph{nodal} jika setiap sel dua dimensi subdivisi dualnya berupa segitiga berluas $1/2$ atau segiempat berluas $1$. Titik sudut yang dual terhadap sel segiempat disebut \emph{node}.
+\end{definition}
+
+Setiap graf trivalen terhubung dapat direalisasikan sebagai \emph{skeleton} kurva \emph{nodal}.
+
+\begin{definition}[\emph{Tropical crossing number}]
+    \emph{Tropical crossing number} $N(G)$ adalah jumlah minimum \emph{node} dalam realisasi $G$ sebagai \emph{skeleton}.
+\end{definition}
+
+Graf $G$ bersifat troplanar tepat ketika $N(G)=0$.
 
 %=====================================================================
 \section{Geometri Tropis di Tiga Dimensi}
 %=====================================================================
 
-Dengan tiga peubah, $p(x,y,z)=\max_{(i,j,k)\in\supp(p)}\{c_{ijk}+ix+jy+kz\}$ mendefinisikan \textbf{permukaan tropis} $\Trop(p)\subset\RR^3$ (titik tempat maksimum dicapai $\ge2$ kali).
+\begin{definition}[Permukaan tropis]
+    Dengan tiga peubah, $p(x,y,z)=\max_{(i,j,k)\in\supp(p)}\{c_{ijk}+ix+jy+kz\}$ mendefinisikan \textbf{permukaan tropis} $\Trop(p)\subset\RR^3$ (titik tempat maksimum dicapai $\ge2$ kali).
+\end{definition}
 
 \begin{example}[Bidang tropis]
     $x\oplus y\oplus z\oplus0$ menghasilkan satu titik sudut $(0,0,0)$, empat sinar (arah $\langle-1,0,0\rangle$, $\langle0,-1,0\rangle$, $\langle0,0,-1\rangle$, $\langle1,1,1\rangle$), dan enam sel dua dimensi.
@@ -1224,7 +1307,11 @@ Teorema Dualitas berlaku lagi, kini dengan \textbf{politop Newton} dan selubung 
     \caption{Kamus dualitas untuk permukaan tropis.}
 \end{table}
 
-Permukaan \textbf{mulus} bila subdivisinya adalah tetrahedralisasi unimodular (semua tetrahedron bervolume $1/6$). Cek dengan bidang tropis di atas: tetrahedron tunggal memiliki $1$ titik sudut, $4$ muka batas ($=4$ sinar), dan $6$ sisi batas ($=6$ sel tak terbatas) \checkmark.
+\begin{definition}[Permukaan tropis mulus]
+    Permukaan tropis disebut \textbf{mulus} jika subdivisi dualnya merupakan triangulasi unimodular, dengan volume $1/6$ untuk setiap tetrahedron.
+\end{definition}
+
+Bidang tropis pada contoh di atas dual terhadap satu tetrahedron. Bidang tersebut memiliki satu titik sudut, empat sinar, dan enam sel tak terbatas berdimensi dua.
 
 \begin{theorem}[Hitungan permukaan mulus berderajat $d$]
     Permukaan tropis mulus berderajat $d$ memiliki
@@ -1251,13 +1338,20 @@ Permukaan \textbf{mulus} bila subdivisinya adalah tetrahedralisasi unimodular (s
     \caption{Hasil Teorema di atas untuk $d=1,\dots,4$.}
 \end{table}
 
-\begin{remark}
-    Catatan saya. Rumus Euler di atas sama dengan $1+(\text{banyaknya daerah 3D terbatas})$, dan banyaknya daerah itu $\tfrac{(d-1)(d-2)(d-3)}{6}$. Untuk $d=4$ rumus memberi $2$, yaitu $1$ daerah terbatas. Kalimat Research Project 12 (``karakteristik Euler $1$'' untuk $d=4$) sebaiknya dibaca sebagai ``ada satu daerah terbatas''.
+\Needspace{6\baselineskip}
+\begin{remark}[Karakteristik Euler dan komponen komplemen]
+    Karakteristik Euler adalah satu ditambah banyaknya komponen terbatas pada komplemen permukaan. Banyaknya komponen tersebut adalah $\tfrac{(d-1)(d-2)(d-3)}{6}$. Untuk $d=4$, terdapat satu komponen terbatas dan karakteristik Euler permukaan bernilai $2$. Angka $1$ dalam Research Project~12 sesuai dengan jumlah komponen terbatas.
 \end{remark}
 
 \subsection{Kurva di \texorpdfstring{$\RR^3$}{R3}}
 
-Dua permukaan di $\RR^3$ biasanya berpotongan di sebuah \emph{kurva}, bila kita memakai irisan stabil $\Trop(p)\cap_{st}\Trop(q)$. Dualitasnya memakai \textbf{politop Cayley}: letakkan $P=\Newt(p)$ di ketinggian $0$ dan $Q=\Newt(q)$ di ketinggian $1$ pada $\RR^{4}$, lalu ambil selubung konveksnya. Titik kisi diberi tinggi dari koefisien yang bersesuaian, sehingga subdivisi diinduksi lagi lewat selubung atas di $\RR^5$. \textbf{Sel campuran} (minimal dua titik sudut dari $P$ dan dua dari $Q$) bersesuaian dengan titik sudut kurva irisan.
+Irisan stabil $\Trop(p)\cap_{st}\Trop(q)$ dari dua permukaan tropis di $\RR^3$ umumnya berupa kurva. Subdivisi dual irisan tersebut diperoleh dari \textbf{politop Cayley}.
+
+\begin{definition}[Politop Cayley]
+    Politop Cayley dibentuk sebagai selubung konveks dari $P=\Newt(p)$ pada ketinggian $0$ dan $Q=\Newt(q)$ pada ketinggian $1$ di $\RR^{4}$.
+\end{definition}
+
+Titik kisi diberi tinggi dari koefisien yang bersesuaian, sehingga subdivisi diinduksi lagi lewat selubung atas di $\RR^5$. \textbf{Sel campuran} (\emph{mixed cell}) dengan sedikitnya dua titik sudut dari $P$ dan dua dari $Q$ bersesuaian dengan titik sudut kurva irisan.
 
 \begin{theorem}[Hitungan kurva mulus di $\RR^3$]
     Bila $\Trop(f)\cap\Trop(g)$ adalah kurva mulus dengan $\deg f=d$, $\deg g=e$, maka kurva itu memiliki
@@ -1267,16 +1361,20 @@ Dua permukaan di $\RR^3$ biasanya berpotongan di sebuah \emph{kurva}, bila kita 
     dan genus $\tfrac12d^2e+\tfrac12de^2-2de+1$.
 \end{theorem}
 
-Cek cepat: $(d,e)=(1,1)$ memberi garis tropis di $\RR^3$ ($2$ titik sudut, $1$ sisi, $4$ sinar, genus $0$); $(2,2)$ memberi $16,16,16$ dan genus $1$ (kurva eliptik); $(2,3)$ memberi $30,33,24$ dan genus $4$.
+Untuk $(d,e)=(1,1)$, diperoleh garis tropis di $\RR^3$ dengan $2$ titik sudut, $1$ sisi, $4$ sinar, dan genus $0$. Untuk $(d,e)=(2,2)$, ketiga jumlah tersebut adalah $16,16,16$ dengan genus $1$. Untuk $(d,e)=(2,3)$, hasilnya $30,33,24$ dengan genus $4$.
 
-\textbf{Tidak semua bidang tropis serupa.} Bidang $\RR^2$ dan bidang tropis di $\RR^3$ berbeda secara kombinatorik, jadi graf yang tak troplanar bisa saja muncul di bidang tropis di $\RR^n$ yang lain. Hasil terbaru: hampir semua graf metrik genus $3$ (kecuali himpunan berukuran nol) muncul pada bidang tropis di $\RR^3$, $\RR^4$, atau $\RR^5$; graf lollipop muncul pada bidang tropis di $\RR^5$. Pertanyaan terbuka: apakah lollipop dapat muncul di $\RR^3$ atau $\RR^4$?
+\textbf{Realisasi graf pada bidang tropis.} Bidang $\RR^2$ dan bidang tropis di $\RR^3$ memiliki struktur kombinatorik yang berbeda. Artikel Morrison merangkum bahwa hampir semua graf metrik genus $3$ dapat direalisasikan pada bidang tropis di $\RR^3$, $\RR^4$, atau $\RR^5$. Graf \emph{lollipop} dapat direalisasikan pada bidang tropis di $\RR^5$. Morrison juga menanyakan keberadaan realisasinya di $\RR^3$ dan $\RR^4$.
 
 %=====================================================================
-\section{Tropikalisasi: Jembatan ke Geometri Aljabar}
+\section{Tropikalisasi dan Geometri Aljabar}
 \label{sec:tropikalisasi}
 %=====================================================================
 
-Kita sekarang menghubungkan geometri aljabar (solusi polinom biasa) dengan geometri tropis. Himpunan solusi $V(I)=\{a\in k^n : f(a)=0\ \forall f\in I\}$ untuk ideal $I\subset k[x_1,\dots,x_n]$ disebut \textbf{variets afin}. Kita bekerja di torus aljabar $(k^*)^n$, $k^*=k\setminus\{0\}$.
+\begin{definition}[Varietas afin]
+    Untuk ideal $I\subset k[x_1,\dots,x_n]$, himpunan nol bersama $V(I)=\{a\in k^n:f(a)=0\ \forall f\in I\}$ disebut \textbf{varietas afin}.
+\end{definition}
+
+Tropikalisasi berikut diterapkan pada titik di torus aljabar $(k^*)^n$, dengan $k^*=k\setminus\{0\}$.
 
 \subsection{Lapangan bernilai (valuasi)}
 
@@ -1289,24 +1387,23 @@ Kita sekarang menghubungkan geometri aljabar (solusi polinom biasa) dengan geome
     \end{itemize}
 \end{definition}
 
-\ifkunci
-\emph{Jika jumlah beberapa suku nol, minimum valuasinya tercapai sedikitnya dua kali. Buktinya ada pada Exercise~\ref{paper:ex:18}.}
-\fi
-
 Contoh: valuasi trivial ($\val(a)=0$ untuk $a\neq0$); valuasi $p$-adik pada $\QQ$: $\val_p(p^k\,a/b)=k$ dengan $a,b$ tidak habis dibagi $p$; $K((t))$ (deret Laurent): $\val$ sama dengan eksponen suku pertama; dan lapangan deret Puiseux $K\{\!\{t\}\!\}$ (deret dalam $t$ dengan eksponen rasional), yang tertutup secara aljabar bila $K$ tertutup secara aljabar dan berkarakteristik $0$. Menerapkan $\val_2$ pada bilangan Fibonacci menghasilkan barisan $0,0,1,0,0,3,0,0,1,0,\dots$ (misalnya $F_6=8$, $\val_2=3$): inilah ``tropikalisasi barisan''.
 
-\subsection{Dua cara menropikalisasi}
+\subsection{Konstruksi tropikalisasi}
 
-Misalkan $X=V(I)\subset(k^*)^n$. Kita ubah $X$ menjadi himpunan di $\RR^n$ dengan dua cara:
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Lewat titik}: $-\val(X)=\{(-\val(a_1),\dots,-\val(a_n)) : a\in X\}$.
-    \item \textbf{Lewat polinom}: untuk $f=\sum_\alpha c_\alpha x^\alpha\in I$ definisikan $\trop(f)=\bigoplus_\alpha(-\val(c_\alpha))\odot x^\alpha$, lalu ambil $\bigcap_{f\in I}\Trop\bigl(\trop(f)\bigr)$.
-\end{enumerate}
+\begin{definition}[Tropikalisasi]
+    Untuk $X=V(I)\subset(k^*)^n$, tropikalisasi dapat dirumuskan melalui valuasi koordinat titik atau melalui valuasi koefisien polinom.
+    \begin{enumerate}[leftmargin=*,nosep]
+        \item \textbf{Lewat titik}: $-\val(X)=\{(-\val(a_1),\dots,-\val(a_n)) : a\in X\}$.
+        \item \textbf{Lewat polinom}: untuk $f=\sum_\alpha c_\alpha x^\alpha\in I$ definisikan $\trop(f)=\bigoplus_\alpha(-\val(c_\alpha))\odot x^\alpha$, lalu ambil $\bigcap_{f\in I}\Trop\bigl(\trop(f)\bigr)$.
+    \end{enumerate}
+\end{definition}
 
 \begin{example}
-    Ambil $k=\mathbb C\{\!\{t\}\!\}$ dan $f=x+ty+2$. Maka $\trop(f)=0\odot x\oplus(-1)\odot y\oplus0=x\oplus(-1\odot y)\oplus0$ (karena $\val(1)=0$, $\val(t)=1$, $\val(2)=0$), yaitu garis tropis dengan titik sudut $(0,1)$. Titik $(a,b)\in V(f)$ dipetakan ke $(-\val a,-\val b)$ yang memenuhi: \emph{maksimum} dari $A,\;B-1,\;0$ dicapai dua kali (paper menulis ``minimum''; dengan tanda minus pada $\val$ yang benar adalah maksimum). Jadi $-\val(V(f))\subset\Trop(\trop(f))$. Kesamaan tidak tepat terjadi: $-\val(V(f))$ hanya memuat titik berkoordinat \emph{rasional}, jadi $-\val(V(f))=\Trop(\trop(f))\cap\QQ^2$.
+    Untuk $k=\mathbb C\{\!\{t\}\!\}$ dan $f=x+ty+2$, valuasi ketiga koefisien adalah $0,1,0$. Oleh karena itu, $\trop(f)=x\oplus(-1\odot y)\oplus0$ mendefinisikan garis tropis dengan titik sudut $(0,1)$. Pada citra $(A,B)=(-\val a,-\val b)$ dari titik $(a,b)\in V(f)$, maksimum dari $A$, $B-1$, dan $0$ dicapai sedikitnya dua kali. Dalam contoh ini, $-\val(V(f))=\Trop(\trop(f))\cap\QQ^2$.
 \end{example}
 
+\Needspace{9\baselineskip}
 \begin{theorem}[Teorema Fundamental Geometri Tropis]
     Jika $k$ tertutup secara aljabar dengan valuasi tak trivial dan $I\subset k[x_1^{\pm1},\dots,x_n^{\pm1}]$ ideal, maka
     \[
@@ -1315,16 +1412,21 @@ Misalkan $X=V(I)\subset(k^*)^n$. Kita ubah $X$ menjadi himpunan di $\RR^n$ denga
     dengan garis atas menyatakan penutup dalam topologi Euklid (dibutuhkan karena adanya koordinat rasional seperti contoh di atas).
 \end{theorem}
 
-Dibuktikan Kapranov untuk ideal yang dibangun oleh satu polinom; kasus umum di Maclagan--Sturmfels. Tulis $\Trp(X)=\overline{-\val(X)}$. Memahami hubungan antara $X$ dan $\Trp(X)$ adalah tema inti geometri tropis.
+Kapranov membuktikan kasus ideal utama. Bentuk umum dibahas oleh Maclagan--Sturmfels. Tropikalisasi $X$ dinotasikan sebagai $\Trp(X)=\overline{-\val(X)}$.
 
-\subsection{Irisan tropis dan ``mengangkat''}
+\subsection{Irisan tropis dan \emph{lifting}}
 
-Selalu berlaku $\Trp(X\cap Y)\subseteq\Trp(X)\cap\Trp(Y)$. Pertanyaannya: apakah setiap titik potong tropis dapat \emph{diangkat} ke titik potong sebenarnya? Hasil Osserman--Payne: \textbf{ya}, jika $\Trp(X)$ dan $\Trp(Y)$ berpotongan dengan dimensi yang diharapkan (untuk kurva bidang: di titik-titik terisolasi), dan bahkan dengan multiplisitas yang benar. Jika irisan tropisnya berdimensi lebih tinggi, ceritanya lebih rumit.
+\begin{definition}[\emph{Lifting}]
+    Dalam \emph{lifting}, titik potong tropis direalisasikan sebagai citra tropikalisasi suatu titik di $X\cap Y$.
+\end{definition}
+
+Secara umum, $\Trp(X\cap Y)\subseteq\Trp(X)\cap\Trp(Y)$. Menurut Osserman--Payne, \emph{lifting} dapat dilakukan dengan multiplisitas yang sesuai jika irisan tropis berdimensi seperti yang diharapkan. Pada kurva bidang, syarat ini berlaku untuk titik potong terisolasi.
 
 \begin{example}[Dua garis dengan tropikalisasi yang sama]
-    Ambil $k=\mathbb C\{\!\{t\}\!\}$ dan dua garis $X=V(ax+by+c)$, $Y=V(dx+ey+f)$ dengan semua koefisien bervaluasi $0$. Maka $\Trp(X)=\Trp(Y)=\Trop(x\oplus y\oplus0)$ dan irisan tropisnya seluruh garis tropis, padahal $X\cap Y$ hanya satu titik. Titik itu bisa berada di tempat yang berbeda-beda, bergantung pada pembatalan:
-    \begin{center}
-        \renewcommand{\arraystretch}{1.35}
+    Ambil $r\in\QQ_{>0}$ dan pasangan garis pada tabel. Semua koefisiennya bervaluasi $0$, sehingga kedua garis memiliki tropikalisasi $\Trop(x\oplus y\oplus0)$. Tabel memuat titik potong dalam torus aljabar dan citranya.
+    \par
+    {\centering
+        \renewcommand{\arraystretch}{1.15}
         \begin{tabular}{@{}lll@{}}
             \toprule
             \textbf{Persamaan}           & \textbf{$X\cap Y$}          & \textbf{$-\val$} \\
@@ -1333,734 +1435,9 @@ Selalu berlaku $\Trp(X\cap Y)\subseteq\Trp(X)\cap\Trp(Y)$. Pertanyaannya: apakah
             $2x+y+(1+t^r)=0,\; x+y+1=0$  & $(-t^r,\,-1+t^r)$           & $(-r,0)$         \\
             $(2+t^r)x+2y+1=0,\; x+y+1=0$ & $(t^{-r},\,-t^{-r}(1+t^r))$ & $(r,r)$          \\
             \bottomrule
-        \end{tabular}
-    \end{center}
-    ($r>0$ rasional.) Bila tidak ada pembatalan sama sekali, titiknya jatuh di $(0,0)$, tepat irisan \textbf{stabil} $\Trp(X)\cap_{st}\Trp(Y)$. Tiga kasus di atas menghasilkan titik di tiga sinar berbeda dari garis tropis.
+        \end{tabular}\par
+    }
+    Ketiga citra terletak pada sinar yang berbeda. Jika tidak terjadi pembatalan, citra titik potong berimpit dengan titik irisan stabil $(0,0)$.
 \end{example}
-
-%=====================================================================
-\section{Ringkasan}
-%=====================================================================
-
-\begin{table}[H]
-    \centering
-    \renewcommand{\arraystretch}{1.25}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
-        \toprule
-        \textbf{Topik}   & \textbf{Alat utama}                                                   & \textbf{Kapan dipakai}                         \\
-        \midrule
-        Aritmetika       & $a\oplus b=\max$, $a\odot b=a+b$, semiring                            & ganti $+,\times$ dengan $\max,+$               \\
-        Akar satu peubah & Uji seri pada maksimum atau baca selubung atas titik $(i,c_i)$     & $r=(c_i-c_j)/(j-i)$ dengan multiplisitas $j-i$ \\
-        Suporta          & Indeks dengan $c_\alpha\ne-\infty$ dan $\Newt(p)=\conv(\supp(p))$              & Membedakan polinom formal dari fungsinya \\
-        Kurva bidang     & Lokus seri pada maksimum $\Trop(p)$, beserta bobot tiap sisi       & Membaca batas daerah dengan satu suku maksimum \\
-        Subdivisi        & $F(u)$ adalah selubung konveks indeks yang meraih $p(u)$                    & Poligon dual titik sudut, ruas dual sisi, titik dual daerah \\
-        Bobot            & Panjang kisi sisi dual. Mulus $\iff$ triangulasi unimodular        & Membedakan kurva mulus dan singular \\
-        Keseimbangan     & $\sum m_i\langle a_i,b_i\rangle=0$                                    & mengecek/menyusun kurva tropis                 \\
-        B\'ezout         & $\mu=m_1m_2|\det|$, irisan stabil, $\sum\mu=de$                       & menghitung titik potong                        \\
-        Kerangka         & Hapus sinar dan daun, lalu haluskan. Jumlahkan panjang kisi ruas. & Genus sama dengan banyak titik kisi interior pada kurva mulus \\
-        3 dimensi        & politop Newton, politop Cayley, hitungan Teorema                      & permukaan dan kurva di $\RR^3$                 \\
-        Tropikalisasi    & $\val$, $\trop(f)$, Teorema Fundamental                               & menghubungkan ke geometri aljabar              \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\Needspace{4\baselineskip}
-\textbf{Kesalahan yang sering terjadi}
-
-\begin{itemize}[noitemsep,topsep=4pt]
-    \item Mendefinisikan akar tropis sebagai $p=-\infty$. Yang benar: \textbf{maksimum tercapai sedikitnya dua kali}.
-    \item Menganggap setiap perpotongan dua suku adalah akar. Di Contoh~\ref{ex:akar-kuadrat}, perpotongan di $x=-\tfrac12$ berada di bawah maksimum.
-    \item Mengira polinom berbeda pasti fungsi berbeda (padahal suku bisa ``tak pernah menang'').
-    \item Memakai selubung konveks bagian \emph{bawah} (itu untuk konvensi min). Dengan max: bagian \textbf{atas}.
-    \item Menghitung bobot dengan panjang Euklid, bukan \textbf{panjang kisi} ($=$ banyak titik kisi $-1$ pada sisi dual).
-    \item Menganggap ``bobot $1$ dan titik sudut derajat $3$'' sudah berarti mulus; syarat yang benar: triangulasi unimodular.
-    \item Memakai irisan himpunan biasa pada Teorema B\'ezout. Yang tepat: \textbf{irisan stabil}.
-    \item Membandingkan lokus di $\RR^n$ dengan citra $-\val$ sebelum mengambil penutup. Untuk deret Puiseux, citra $-\val$ berkoordinat rasional.
-\end{itemize}
-
-\textbf{Pertanyaan terbuka yang disebut paper} (sebagai Research Project): kompleksitas perkalian matriks tropis; faktorisasi polinom tropis banyak peubah; proporsi triangulasi unimodular yang reguler; analog tropis teorema klasik (Steiner, De Bruijn--Erd\H{o}s, Tiga Konik); struktur terlarang dan laju pertumbuhan graf troplanar; bilangan persilangan tropis; geometri permukaan mulus; graf pada bidang tropis di $\RR^n$; dan kapan irisan tropis dapat diangkat.
-
-%=====================================================================
-\section{Latihan Pemahaman}
-%=====================================================================
-
-\begin{problem*}[L1]
-    Hitung $\begin{pmatrix}1&3\\0&-2\end{pmatrix}\odot\begin{pmatrix}2&-\infty\\1&4\end{pmatrix}$.
-\end{problem*}
-
-\begin{problem*}[L2]
-    Tentukan semua akar tropis dan multiplisitas $p(x)=x^3\oplus(1\odot x^2)\oplus(3\odot x)\oplus4$. Suku mana yang tidak pernah berperan? Tulis $p$ sebagai hasil kali faktor.
-\end{problem*}
-
-\begin{problem*}[L3]
-    Pada Contoh~\ref{ex:konik}, ubah koefisien $xy$ dari $2$ menjadi $0$. Tentukan subdivisi $T_2$ yang baru, titik-titik sudut kurvanya, dan bobot setiap sinar. Apakah kurvanya mulus?
-\end{problem*}
-
-\begin{problem*}[L4]
-    Tunjukkan bahwa tiga sinar dari titik asal berarah $\langle2,1\rangle$, $\langle-1,1\rangle$, $\langle-1,-2\rangle$, semuanya berbobot $1$, membentuk kurva tropis. Cari polinomnya. Apakah kurvanya mulus?
-\end{problem*}
-
-\begin{problem*}[L5]
-    Untuk kurva tropis mulus berderajat $5$, hitung banyak titik sudut, sisi terbatas, sinar, dan genusnya.
-\end{problem*}
-
-\begin{problem*}[L6]
-    Dua sinar berarah $\langle1,2\rangle$ (bobot $1$) dan $\langle3,-1\rangle$ (bobot $2$) berpotongan transversal. Berapa multiplisitas titik potongnya?
-\end{problem*}
-
-\begin{problem*}[L7]
-    Permukaan tropis mulus berderajat $2$ dan $3$ berpotongan di kurva mulus. Berapa titik sudut, sisi, sinar, dan genus kurva itu?
-\end{problem*}
-
-\begin{problem*}[L8]
-    Hitung $\val_3(9)$, $\val_3(18)$, $\val_3(9+18)$ dan jelaskan mengapa hasil terakhir tidak melanggar aturan valuasi. Lalu tentukan $\trop(f)$ untuk $f=t^2x+y+3t\in\mathbb C\{\!\{t\}\!\}[x,y]$ (dengan $\val(t)=1$) dan titik sudut kurva tropisnya.
-\end{problem*}
-
-\begin{problem*}[L9]
-    \textbf{Catatan saya (bukan dari paper).} Pakai selubung atas untuk mencari akar dan multiplisitas
-    \[
-        q(x)=x^4\oplus(2\odot x^3)\oplus(3\odot x^2)\oplus(6\odot x)\oplus7.
-    \]
-    Titik mana yang berada di bawah atap? Adakah titik yang berada di tengah satu ruas atap?
-\end{problem*}
-
-\begin{problem*}[L10]
-    \textbf{Catatan saya (bukan dari paper).} Pada kerangka, sisi $AB$ dan $BC$ digabung setelah titik sudut berderajat $2$ di $B$ dihaluskan. Jika $A=(0,0)$, $B=(2,2)$, dan $C=(5,3)$, hitung panjang kisi sisi gabungan itu. Bandingkan dengan jumlah panjang Euklid $AB$ dan $BC$.
-\end{problem*}
-
-%=====================================================================
-\ifkunci
-\newpage
-\section{Kunci Soal-Soal Paper}\label{sec:kunci-paper}
-
-Soal berikut diparafrase dari \href{https://arxiv.org/abs/1908.07012}{\emph{Tropical Geometry} karya Ralph Morrison}. \textbf{Catatan saya (bukan dari paper).} Pembahasan berikut disusun untuk rangkuman ini. Label \mbox{\textbf{[bukti lengkap]}} menyertai argumen matematis, termasuk yang menerapkan teorema dengan rujukan. Label \mbox{\textbf{[terverifikasi komputasi]}} menyertai hasil yang saya periksa dengan program. Skrip pemeriksaan numerik disertakan dalam folder \texttt{outputs}.
-
-\newcounter{paperexercise}
-\newcounter{paperchallenge}
-\subsection{Exercise}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:1}
-    Buktikan distributivitas perkalian tropis dan tentukan invers setiap unsur berhingga.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Lihat Bagian~\ref{sec:paper-semiring}, pada persamaan distributivitas dan pembahasan invers terhadap $\odot$.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:2}
-    Untuk polinom tropis satu peubah berderajat $n$, hitung total multiplisitas akar di $\Rt$, termasuk akar di $-\infty$.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Tulis $p(x)=\max_{i\in S}(c_i+ix)$, dengan $S=\supp(p)$ dan $s=\min S$, $n=\max S$. Untuk $x$ cukup negatif, suku berindeks $s$ unggul karena perbedaan kemiringan akhirnya mengalahkan semua selisih konstanta. Untuk $x$ cukup positif, hal yang sama berlaku untuk indeks $n$.
-
-Jika $x<y$ dan suku berindeks $i,j$ masing-masing aktif di $x,y$, dua ketaksamaan maksimum memberikan
-\[
-       c_i+ix\ge c_j+jx,\qquad c_j+jy\ge c_i+iy
-       \quad\Longrightarrow\quad (j-i)(y-x)\ge0.
-\]
-Jadi kemiringan hanya naik dan hanya dapat berubah pada sejumlah hingga persilangan. Tepat di titik seri, suku aktif dengan indeks terkecil unggul segera di kiri dan indeks terbesar unggul segera di kanan. Ini karena semua suku yang tidak aktif memiliki selisih positif di titik itu dan tetap di bawah dalam suatu lingkungan. Maka seri setara dengan lompatan kemiringan. Jumlah semua lompatan adalah $n-s$. Definisi memberi multiplisitas $s$ di $-\infty$ bila $s>0$, sehingga totalnya $(n-s)+s=n$.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:3}
-    Klasifikasikan garis tropis berkoefisien berhingga dan bentuk degenerasinya ketika satu koefisien bernilai $-\infty$.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Lihat Bagian~\ref{sec:paper-garis}, dari Contoh~\ref{ex:paper-garis} sampai pembahasan tiga garis degenerat.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:4}
-    Hitung titik sudut, sisi terbatas, dan sinar kurva tropis mulus berderajat $d$.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Lihat Akibat~\ref{cor:paper-kurva-mulus} dan buktinya dengan triangulasi unimodular $T_d$.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:5}
-    Carilah polinom yang mendefinisikan ketiga sinar Gambar~8 yang berarah $(1,0),(0,1),(-2,-1)$ dari titik asal.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Lihat Contoh~\ref{ex:berat} untuk polinom, bobot, dan pemeriksaan arah ketiga sinar.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:6}
-    Buktikan bahwa pola segitiga di sisi kanan Gambar~9 tidak bisa dihasilkan oleh satu fungsi tinggi.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Gunakan koordinat $A=(0,0)$, $B=(4,0)$, $C=(0,4)$ serta $U=(1,1)$, $V=(2,1)$, $W=(1,2)$. Gambar memilih diagonal $AV$ dalam trapesium $ABVU$. Di perpotongan $AV$ dan $BU$, kedua titik ujung untuk masing-masing ruas memberi kombinasi berbobot $1/5$ dan $4/5$. Muka atas harus mengikuti $AV$ secara ketat, sehingga $h_A+4h_V>h_B+4h_U$. Kesamaan akan membuat kedua segitiga berada pada muka yang sama.
-
-Transformasi afin yang menggeser $A,B,C$ secara siklik menggeser juga $U,V,W$. Dua trapesium berikutnya memilih $BW$ dan $CU$. Maka harus berlaku
-\[
-   h_B+4h_W>h_C+4h_V,\qquad h_C+4h_U>h_A+4h_W.
-\]
-Saat ketiga ketaksamaan dijumlah, kedua ruas sama. Jadi tidak ada fungsi tinggi yang menginduksi pembagian tersebut. Argumennya tetap berlaku jika sel lain pada gambar diperhalus.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:7}
-    Hubungkan derajat dan kurva dari $f\odot g$ dengan faktor-faktornya, lalu identifikasi luas sel dual pada titik potong transversal.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Tuliskan $F_f(u)$ untuk sel dual dari indeks yang aktif di $u$. Pada perkalian tropis, suku dengan indeks $a+b$ memperoleh koefisien maksimum dari semua dekomposisi $a+b$. Suatu pasangan mencapai $(f\odot g)(u)=f(u)+g(u)$ persis jika masing-masing suku mencapai maksimum pada faktornya. Mengambil selubung konveks memberi
-\[
-   \Newt(f\odot g)=\Newt(f)+\Newt(g),\qquad
-   F_{f\odot g}(u)=F_f(u)+F_g(u),
-\]
-dengan $+$ jumlah Minkowski. Jadi $T_d+T_e=T_{d+e}$ dan derajatnya $d+e=d\odot e$. Sel di kanan berdimensi positif persis jika sedikitnya salah satu faktor berdimensi positif, sehingga $\Trop(f\odot g)=\Trop(f)\cup\Trop(g)$.
-
-Di titik potong transversal, $F_f(u)$ dan $F_g(u)$ dua ruas tak sejajar. Masing-masing vektor ruas adalah rotasi seperempat putaran dari $m_1v_1$ dan $m_2v_2$, hingga tanda, dengan $v_i$ arah primitif sisi kurva dan $m_i$ bobotnya. Jumlah kedua ruas adalah jajaran genjang berluas $m_1m_2|\det(v_1,v_2)|$, tepat multiplisitas titik potong.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:8}
-    Buktikan bahwa hasil menggeser salah satu kurva sedikit lalu mengambil limit menghasilkan irisan stabil yang berhingga dan bebas arah geser, termasuk bobotnya.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Pilih arah $v$ yang tidak sejajar dengan sisi kurva mana pun. Untuk $\epsilon>0$ kecil, sisi tak sejajar berpotongan pada titik yang koordinatnya afin dalam $\epsilon$. Syarat bahwa titiknya ada di kedua sisi atau sinar berupa sejumlah hingga ketaksamaan linear, sehingga status tiap pasangan konstan untuk $\epsilon>0$ cukup kecil. Sisi sejajar tak berpotongan setelah geser kecil. Pertemuan titik sudut dengan sisi juga terhindar, karena arah $v$ tidak sejajar dengan sisi tersebut. Jadi limit transversal berhingga.
-
-Untuk melihat kebebasan arah, ambil $u$ pada irisan biasa dan tulis $A=F_f(u)$, $B=F_g(u)$. Dekat $u$ hanya monom yang aktif di $u$ perlu dipakai. Setelah mengurangi nilai di $u$, kedua model lokal adalah
-\[
-        z\longmapsto\max_{a\in A}a\cdot z,\qquad
-        z\longmapsto\max_{b\in B}b\cdot(z-\epsilon v).
-\]
-Model bersifat homogen sesudah skala $z=\epsilon w$, sehingga setiap perpotongannya memberi titik yang menuju $u$. Sel dua dimensi pada subdivisi $A+B$ terbagi sebagai berikut. Sel yang dual dengan titik sudut model pertama adalah translasi $A$ bila $\dim A=2$, sebab model kedua memiliki pemenang tunggal di sana. Hal serupa memberi satu translasi $B$ bila $\dim B=2$. Sel dua dimensi lain berasal dari pasangan ruas tak sejajar, dengan luas sama dengan bobot titik potong menurut Exercise~\ref{paper:ex:7}. Bila $A+B$ berdimensi kurang dari dua, semua luas bernilai nol. Menjumlah luas memberi
-\[
-       \mu_u=\operatorname{luas}(A+B)-\operatorname{luas}(A)-\operatorname{luas}(B).
-\]
-Rumus lokal ini tidak memuat $v$. Titik $u$ masuk irisan stabil tepat ketika $\mu_u>0$, dan $\mu_u$ adalah jumlah multiplisitas semua titik yang menuju $u$.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:9}
-    Tentukan semua posisi titik sudut garis tropis yang bitangen terhadap kuartik Gambar~13.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[terverifikasi komputasi]}} Pakai kisi gambar dengan titik sudut bawah paling kiri di $(1,0)$ dan garis merah ilustrasi berpuncak di $(0,3)$. Dalam koordinat ini, tulis puncak calon garis sebagai $(a,b)$. Keseluruhan jawabannya adalah gabungan berikut.
-\begin{center}
-\begin{tabular}{@{}ll@{}}
-\toprule
-\textbf{Himpunan puncak $(a,b)$} & \textbf{Bentuk} \\
-\midrule
-$a=0,\ -1\le b\le1$ atau $b=0,\ -1\le a\le1$ & dua ruas \\
-$(a,b)=(1,0)-t(1,1)$ atau $(0,1)-t(1,1)$, $t\ge0$ & dua sinar \\
-$a=0,\ b\ge3$ atau $b=0,\ a\ge3$ & dua sinar \\
-$\{(3,3),(3,4),(4,3),(4,4)\}$ & empat titik terisolasi \\
-\bottomrule
-\end{tabular}
-\end{center}
-Dua baris pertama saling tersambung, baris ketiga memberi dua komponen, dan baris terakhir empat. Himpunan puncak ini memiliki tujuh komponen. Semua calon yang lolos mempunyai dua komponen tangensi berbobot $2+2$. Tidak ada satu komponen berbobot $4$ pada gambar ini.
-
-\textbf{Pemeriksaan lengkap.} Saya baca delapan sisi sel tengah dari siklus
-\[
-(1,3),(0,2),(0,1),(1,0),(2,0),(3,1),(3,2),(2,3),(1,3).
-\]
-Di dua sisi siklus tambahkan jalur persegi melalui $(1,4),(2,4)$ dan melalui $(4,2),(4,1)$. Dua cabang luarnya melewati $(0,5),(0,6)$ dan $(5,0),(6,0)$. Sinar ke kiri bertolak pada ketinggian $1,2,5,6$, sinar ke bawah pada absis $1,2,5,6$, dan sinar timur laut dari $(0,6),(2,4),(4,2),(6,0)$.
-
-Parameter $(a,b)$ diperiksa pada susunan garis $a=x_i$, $b=y_i$, dan $b-a=y_i-x_i$, dengan $(x_i,y_i)$ titik sudut kuartik. Di luar susunan itu semua perpotongan transversal, dengan bobot $1$, karena semua arah primitif ada di antara $(1,0),(0,1),(1,1)$ hingga tanda. Di sepanjang tiap sel terbuka susunan, pasangan sisi yang berpotongan dan keterhubungan komponennya konstan. Perubahan hanya bisa terjadi ketika calon puncak melewati garis pendukung sisi atau ketika salah satu sinarnya melewati titik sudut kuartik.
-
-Saya uji setiap ruas terbuka, sinar terbuka, dan titik susunan dengan koordinat rasional, lalu gabungkan sel yang lolos ke tabel. Untuk tiap pasang sisi tak sejajar, parameter titik potong diperoleh dengan dua determinan. Setelah garis digeser sebesar $\epsilon(2,5)$, parameter itu berbentuk $s_0+\epsilon s_1$. Keanggotaan sisi diputuskan secara leksikografis pada $(s_0,s_1)$, lalu batas pada $\epsilon=0$ dikelompokkan menurut komponen irisan biasa. Jumlah bobot selalu $4$ dan tabel juga sama dengan geseran $\epsilon(-7,3)$. Skrip pemeriksaan mencantumkan setiap sel yang lolos.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:10}
-    Gunakan dua dekomposisi Gambar~14 untuk memberi polinom bagi gabungan tiga garis lengkap.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Lihat Contoh~\ref{ex:paper-dekomposisi} untuk dua faktorisasi yang menghasilkan fungsi tropis yang sama.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:11}
-    Buktikan sifat terhubung, planar, dan trivalen pada kerangka, serta rumus genus dari titik kisi interior.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Graf ketetanggaan segitiga pada triangulasi poligon konveks terhubung. Hubungkan titik dalam dua segitiga dengan lintasan generik di poligon yang menghindari titik sudut, lalu catat sisi-sisi yang dilintasi. Graf ini adalah bagian terbatas kurva dual. Ia planar karena tertanam pada bidang. Setiap titik sudut kurva semula berderajat tiga, satu untuk setiap sisi segitiga dual. Penghapusan daun mempertahankan keterhubungan bagian yang tersisa, dan penghalusan derajat dua mempertahankan planarnya. Untuk $g\ge2$, kerangka tersisa memiliki titik sudut berderajat tiga saja, dengan loop dihitung dua kali.
-
-Daerah terbatas kurva berkorespondensi dengan titik kisi interior yang menjadi titik sudut triangulasi. Semua titik kisi adalah titik sudut karena setiap segitiga unimodular kosong dari titik kisi lain. Menghapus sinar dan daun tidak menghapus siklus, dan penghalusan mengurangi $E,V$ masing-masing satu. Maka rumus Euler memberi $g=E-V+1$ sama dengan banyaknya titik kisi interior. Ini melengkapi teorema pada Bagian~\ref{sec:kerangka}.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:12}
-    Tunjukkan bahwa memperbesar poligon kisi tanpa menambah titik kisi interior mempertahankan semua kerangkanya.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Mulai dari fungsi tinggi yang memberi triangulasi reguler unimodular pada $P$. Angkat setiap titik kisi di $Q\setminus P$ dengan tinggi cukup rendah agar tetap ketat di bawah bidang pendukung setiap segitiga lama. Dengan demikian semua muka lama masih ada. Tinggi luar boleh dipilih generik agar muka atas baru berbentuk segitiga. Ada kemungkinan beberapa titik luar belum muncul sebagai titik sudut.
-
-Masukkan titik yang belum muncul satu per satu. Naikkan tingginya hingga tepat di atas muka atas pada proyeksinya. Dengan kenaikan cukup kecil, hanya sel yang memuat titik itu yang berubah, melalui subdivisi dengan titik baru sebagai puncak. Alasannya, bidang pendukung setiap sel yang tidak memuat proyeksinya terpisah oleh celah positif. Langkah ini mempertahankan sel di $P$ karena semua titik kisi yang akan dimasukkan berada di luar $P$. Setelah seluruh titik kisi dipakai, segitiga di $Q$ unimodular menurut teorema Pick.
-
-Graf dual segitiga di $P$ tetap menjadi subgraf terhubung dari graf dual di $Q$. Keduanya memiliki bilangan siklus yang sama menurut Exercise~\ref{paper:ex:11}, karena himpunan titik kisi interiornya sama. Kontraksikan subgraf lama ke satu titik. Graf hasil masih terhubung dan sekarang bergenus nol, sehingga sisanya hanya pohon yang menempel ke subgraf lama. Penghapusan daun membuang tambahan tersebut. Karena bidang-bidang pendukung lama juga tidak berubah, panjang sisi kerangka lama terpelihara. Ini membuktikan inklusi yang diminta, bahkan untuk metriknya.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:13}
-    Verifikasi daftar poligon maksimal pada genus $4$ dan cari semua poligon maksimal tak hipereliptik pada genus $5$.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[terverifikasi komputasi]}} Untuk kasus tak hipereliptik, tulis $I=\conv(\operatorname{int}P\cap\ZZ^2)$ dan $g=\#(I\cap\ZZ^2)$. Setiap $I$ memuat segitiga unimodular karena bisa ditriangulasi dengan seluruh titik kisinya. Peta unimodular membawa segitiga itu ke $(0,0),(1,0),(0,1)$. Untuk setiap titik $(x,y)\in I$, bandingkan luas tiga segitiga yang memakai titik itu dan masing-masing sisi segitiga satuan. Teorema Pick memberi batas pencarian
-\[
-        \max\{|x|,|y|,|x+y-1|\}\le 2\,\operatorname{luas}(I)
-            =2g-\#(\partial I\cap\ZZ^2)-2\le2g-5.
-\]
-Coba semua himpunan yang menambah $g-3$ titik kisi pada tiga titik satuan dalam batas tersebut. Pertahankan selubung dengan tepat $g$ titik kisi. Dua selubung disamakan dengan mengambil wakil terkecil dari semua normalisasi segitiga unimodular terurut. Langkah ini lengkap karena setiap kelas setidaknya memiliki satu normalisasi dalam batas itu.
-
-Untuk tiap wakil $I$, bentuk semua ketaksamaan sisi primitif $a x+b y\le c$ dan geser menjadi $a x+b y\le c+1$. Hitung titik potong garis dengan aritmetika rasional. Proposisi~1 paper menyatakan bahwa poligon maksimal yang dicari harus berupa hasil ini. Saya mempertahankan hasil yang semua titik sudutnya integral dan titik kisi interiornya tepat $I\cap\ZZ^2$. Untuk $g=4$ ketiga wakil berhasil. Untuk $g=5$ hanya empat dari enam wakil berhasil. Berikut wakil hasilnya, ditulis sebagai daftar titik sudut.
-\begin{center}
-\begin{tabular}{@{}cl@{}}
-\toprule
-$g$ & \textbf{Titik sudut poligon maksimal tak hipereliptik} \\
-\midrule
-$4$ & $(0,0),(3,0),(3,3),(0,3)$ \\
-    & $(0,0),(6,0),(0,3)$ \\
-    & $(0,2),(4,0),(2,4)$ \\
-\midrule
-$5$ & $(0,0),(4,2),(0,4)$ \\
-    & $(2,0),(5,0),(0,5),(0,2)$ \\
-    & $(2,0),(4,2),(2,4),(0,2)$ \\
-    & $(0,0),(2,0),(4,4),(0,2)$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-Untuk bagian hipereliptik pada $g=4$, klasifikasi trapesium maksimal yang dipakai Morrison memberi
-\[
-    \conv\{(0,0),(5+k,0),(5-k,2),(0,2)\},\qquad k=0,1,\dots,5.
-\]
-Semua mempunyai titik interior $(1,1),\ldots,(4,1)$ dan mewakili enam kemungkinan panjang dua sisi sejajar hingga pertukaran. Digabung dengan tiga poligon tak hipereliptik di tabel, ini tepat sembilan poligon pada Gambar~16. Daftar hasil tak hipereliptik juga cocok dengan \href{https://doi.org/10.1186/s40687-014-0018-1}{Proposisi 2.7 Brodsky--Joswig--Morrison--Sturmfels}.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:14}
-    Tentukan tipe kerangka dari poligon Newton hipereliptik pada genus $g$, khususnya tiga contoh pada $g=3$.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Normalisasikan titik kisi interior yang segaris menjadi $P_i=(i,0)$ untuk $1\le i\le g$. Setiap titik itu memberi satu daerah terbatas. Batas dua daerah berbagi sisi hanya jika kedua titik dihubungkan sisi triangulasi, yang mungkin hanya untuk titik berurutan. Jika $P_iP_{i+1}$ bukan sisi, ruas itu harus melintasi sisi triangulasi. Kedua ujung sisi yang dilintasi berada di sisi berlawanan dari garis $y=0$ dan keduanya titik batas, sebab semua titik interior berada di $y=0$. Sisi itu memisahkan $P_1,\ldots,P_i$ dari $P_{i+1},\ldots,P_g$. Pada graf dual, pemisahan ini menjadi jembatan. Beberapa sisi pemisah untuk potongan yang sama membentuk satu jalur jembatan setelah cabang dibuang dan derajat dua dihaluskan. Tidak ada pertemuan tiga daerah terbatas pada satu titik sudut, karena tiga titik interior yang segaris tidak membentuk segitiga dual.
-
-Jadi kerangka adalah rantai $g$ siklus. Setiap pasangan tetangga berbagi satu sisi atau terpisah oleh sebuah jembatan. Urutan pilihan dibaca hingga pembalikan rantai. Untuk merealisasikan sembarang pilihan, pakai persegi panjang $[0,g+1]\times[-1,1]$. Pada setiap potongan yang memerlukan jembatan, sisipkan ruas dari $(i,-1)$ ke $(i+1,1)$. Ruas-ruas tersebut primitif dan tidak saling melintas. Jika $\ell_i$ adalah bentuk afin yang nol pada ruas itu, tinggi $-\sum_i|\ell_i|$ menghasilkan tepat lipatan sepanjang ruas yang dipilih.
-
-Perhalus tinggi itu dengan perturbasi kecil $-\epsilon(x^2+y^2)$ dan kemudian perturbasi generik yang lebih kecil. Setiap titik kisi dipakai karena bidang singgung fungsi kuadrat mendukung secara ketat pada titiknya. Ruas pemisah bertahan karena ketatnya lipatan dan ruas itu primitif. Untuk pasangan tanpa pemisah, titik kisi terdekat ke titik tengah $P_iP_{i+1}$ tepat dua ujungnya, sehingga fungsi kuadrat memiliki bidang pendukung yang memilih kedua ujung. Tambahkan bidang pendukung dari sel lama tempat pasangan itu berada. Sisi $P_iP_{i+1}$ pun muncul dan bertahan setelah perturbasi generik. Semua segitiga akhir unimodular menurut Pick, sehingga setiap rantai tadi terealisasi.
-
-Untuk $g=3$, ada tiga pilihan hingga pembalikan, yaitu dua sisi bersama, satu sisi bersama dan satu jembatan, atau dua jembatan. Ini masing-masing graf (b), (c), dan (d) pada Gambar~\ref{fig:graf-genus-tiga}.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:15}
-    Gambar garis tropis di $\RR^3$ dari Contoh~15, termasuk titik sudut yang belum dihitung dan arah sinarnya.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[terverifikasi komputasi]}} Dua fungsi dari paper adalah
-\[
- p=\max\{x-1,y-1,z,1\},\qquad
- q=\max\{x-2,y+1,z+1,-1\}.
-\]
-Di simpul pertama, tiga suku $p$ dan dua suku $q$ seri dengan $x-1=z=1$ serta $y+1=z+1$. Ini memberi $A=(2,1,1)$. Di simpul kedua, syaratnya $x-1=1$ pada $p$ serta $x-2=y+1=z+1$ pada $q$. Hasilnya $B=(2,-1,-1)$. Substitusi memastikan bahwa suku-suku lain berada di bawah maksimum di kedua simpul.
-
-Sisi terbatas adalah $[A,B]$, dengan $x=2$, $y=z$, dan $-1\le y\le1$. Dari $A$ keluar sinar $(-1,0,0)$ dan $(1,1,1)$, sedangkan dari $B$ keluar $(0,-1,0)$ dan $(0,0,-1)$. Untuk memperoleh semua sel, cek muka campuran pada politop Cayley kedua tetrahedron. Dua sel maksimal campuran memberi kedua simpul, satu muka campuran bersama memberi sisi, dan empat muka campuran pada batas memberi sinar. Program menghitung total $(V,E,R)=(2,1,4)$, sama dengan Teorema~8 untuk $d=e=1$.
-\begin{center}
-\begin{tikzpicture}[x={(0.9cm,-0.12cm)},y={(-0.55cm,0.35cm)},z={(0.3cm,0.75cm)},>=Stealth,font=\small]
-    \coordinate (A) at (2,1,1);
-    \coordinate (B) at (2,-1,-1);
-    \draw[very thick,MidnightBlue] (A)--(B);
-    \draw[very thick,MidnightBlue,->] (A)--++(-1.9,0,0) node[left]{$-e_1$};
-    \draw[very thick,MidnightBlue,->] (A)--++(1.4,1.4,1.4) node[above]{$(1,1,1)$};
-    \draw[very thick,MidnightBlue,->] (B)--++(0,-1.9,0) node[right]{$-e_2$};
-    \draw[very thick,MidnightBlue,->] (B)--++(0,0,-1.6) node[below]{$-e_3$};
-    \fill (A) circle (2pt) node[above left]{$A$};
-    \fill (B) circle (2pt) node[above right]{$B$};
-\end{tikzpicture}
-\end{center}
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:16}
-    Verifikasi aksioma valuasi untuk orde faktor prima $p$ pada bilangan rasional.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Untuk $a\ne0$, tulis $a=p^m u$ dengan pembilang dan penyebut $u$ tidak habis dibagi $p$. Eksponen $m$ tunggal menurut faktorisasi prima. Definisikan $\val_p(0)=+\infty$. Jika $a=p^m u$ dan $b=p^n v$ tak nol, maka $uv$ juga unit $p$-adik, sehingga $\val_p(ab)=m+n$. Kasus faktor nol langsung memenuhi rumus.
-
-Ambil $m\le n$. Faktorkan $a+b=p^m(u+p^{n-m}v)$. Isi kurung memiliki penyebut prima terhadap $p$, maka valuasinya nonnegatif atau $+\infty$. Bila $m<n$, reduksinya modulo $p$ adalah $u\ne0$, maka isi kurung unit dan $\val_p(a+b)=m$. Bila $m=n$, pembatalan dapat menaikkan nilai, tetapi tetap $\val_p(a+b)\ge m$. Jika salah satu suku nol, aksioma jumlah juga langsung berlaku.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:17}
-    Buktikan bahwa eksponen tak nol terkecil pada deret Laurent mendefinisikan valuasi.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Definisikan $\val(0)=+\infty$. Jika $A$ dan $B$ tak nol dengan suku awal $a_m t^m$ dan $b_n t^n$, maka koefisien $t^{m+n}$ pada $AB$ adalah $a_mb_n\ne0$ karena $K$ lapangan. Semua eksponen di bawahnya berkoefisien nol. Jadi $\val(AB)=m+n$. Pada $A+B$, tidak ada eksponen di bawah $\min(m,n)$. Jika $m\ne n$, koefisien pada eksponen terkecil berasal dari satu deret saja dan tetap tak nol. Jika $m=n$, koefisien itu mungkin saling hapus, sehingga ketaksamaan tetap berlaku. Operasi dengan deret nol memenuhi aksioma dengan konvensi $+\infty$.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:18}
-    Buktikan bahwa pada jumlah nol dari sedikitnya dua unsur, minimum valuasi dicapai setidaknya dua kali.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Jika semua unsur nol, seluruh nilainya $+\infty$ dan klaim berlaku. Andaikan minimum berhingga dicapai hanya oleh $a_i$ dan tulis $b=\sum_{j\ne i}a_j$. Dengan menerapkan ketaksamaan valuasi berulang kali, $\val(b)\ge\min_{j\ne i}\val(a_j)>\val(a_i)$. Karena valuasi kedua suku berbeda, $\val(a_i+b)=\val(a_i)<+\infty$. Ini bertentangan dengan $a_i+b=0$. Jadi tidak boleh ada satu-satunya peminimum.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:19}
-    Baca valuasi koefisien persamaan (33) Morrison dan gambar tropikalisasi kurva aljabarnya.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[terverifikasi komputasi]}} Dalam urutan $x^2,xy,x,y,1$, eksponen awal koefisien di persamaan (33) adalah $3,0,0,0,1$. Koefisien terdepan masing-masing tak nol, sehingga
-\[
-       \trop(f)(x,y)=\max\{2x-3,x+y,x,y,-1\}.
-\]
-Teorema Fundamental Geometri Tropis memberi $\Trp(V(f))=\Trop(\trop(f))$ untuk kurva di torus, dengan konvensi penutup pada Bagian~\ref{sec:tropikalisasi}.
-
-Dengan menyamakan pasangan suku dan mempertahankan bagian yang meraih maksimum, diperoleh titik sudut $A=(-1,-1)$, $B=(0,0)$, $C=(3,0)$. Dua sisi terbatas ialah $AB$ dan $BC$. Sinar dari $A$ berarah $(-1,0)$ dan $(0,-1)$, dari $B$ berarah $(0,1)$, dan dari $C$ berarah $(0,-1)$ serta $(1,1)$. Sebagai contoh, pasangan $x=x+y$ melahirkan $y=0$ dengan $0\le x\le3$. Pasangan suku lainnya menghasilkan sisi yang sudah tercatat, titik sudut, atau himpunan kosong. Ketiga sel dual maksimal adalah segitiga unimodular, maka semua bobot sisi $1$.
-\begin{center}
-\begin{tikzpicture}[scale=0.75,>=Stealth,font=\small]
-    \draw[gray,->] (-2.25,0)--(5.15,0) node[right]{$x$};
-    \draw[gray,->] (0,-2.2)--(0,2.1) node[above]{$y$};
-    \draw[very thick,MidnightBlue] (-1,-1)--(0,0)--(3,0);
-    \draw[very thick,MidnightBlue,->] (-1,-1)--(-2.05,-1);
-    \draw[very thick,MidnightBlue,->] (-1,-1)--(-1,-2.05);
-    \draw[very thick,MidnightBlue,->] (0,0)--(0,1.8);
-    \draw[very thick,MidnightBlue,->] (3,0)--(3,-1.65);
-    \draw[very thick,MidnightBlue,->] (3,0)--(4.45,1.45);
-    \fill (-1,-1) circle (2pt) node[below left]{$A$};
-    \fill (0,0) circle (2pt) node[above left]{$B$};
-    \fill (3,0) circle (2pt) node[above left]{$C$};
-\end{tikzpicture}
-\end{center}
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:20}
-    Buktikan bahwa vektor negatif valuasi titik nol bersama memenuhi semua persamaan tropis dari idealnya.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Ambil $a=(a_1,\ldots,a_n)\in V(I)$ di torus dan $u=-\val(a)$ secara koordinat. Untuk setiap polinom Laurent tak nol $f=\sum_\alpha c_\alpha x^\alpha$ dalam $I$, semua monom tak nol di $a$ memiliki valuasi
-\[
-        \val(c_\alpha a^\alpha)=\val(c_\alpha)-\alpha\cdot u.
-\]
-Karena $f(a)=0$, Exercise~\ref{paper:ex:18} memastikan bahwa minimum ini dicapai sedikitnya oleh dua indeks. Setelah ganti tanda, maksimum dari $-\val(c_\alpha)+\alpha\cdot u$ juga seri. Jadi $u\in\Trop(\trop(f))$ untuk setiap $f$ dan inklusi yang diminta berlaku. Polinom nol tidak memberi syarat tambahan.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperexercise}
-\begin{problem*}[Exercise~\thepaperexercise]\label{paper:ex:21}
-    Buktikan inklusi tropikalisasi irisan dua varietas ke dalam irisan tropikalisasi keduanya.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Peta $v(a)=-\val(a)$ pada torus memenuhi $v(X\cap Y)\subseteq v(X)$ dan $v(X\cap Y)\subseteq v(Y)$ karena $X\cap Y$ termuat di keduanya. Penutup mempertahankan inklusi. Mengambil penutup ketiga himpunan memberi
-\[
-             \Trp(X\cap Y)\subseteq \Trp(X)\cap\Trp(Y).
-\]
-Alasan ini juga berlaku untuk citra sebelum penutupan.
-\end{answer*}
-
-\subsection{Challenge Problem}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:1}
-    Jelaskan bagaimana pertidaksamaan, determinan, dan nilai eigen max-plus muncul dalam penjadwalan, penugasan, dan analisis siklus.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}}
-
-\textbf{Penjadwalan.} Jika pekerjaan $i$ menunggu pekerjaan $j$ setidaknya selama $A_{ij}$ satuan waktu setelah waktu mulai $x_j$, maka waktu mulai paling awal yang diizinkan oleh para pendahulunya adalah $\max_j(A_{ij}+x_j)$. Prasyarat digabung menjadi $A\odot x\le x$. Jika $b_i$ adalah batas waktu yang diberikan untuk prasyarat pekerjaan $i$, maka $A\odot x\le b$ setara dengan $x_j\le b_i-A_{ij}$ untuk semua kendala yang berhingga. Pada kasus $A\odot x\le x$, menjumlah kendala sepanjang siklus menunjukkan bahwa siklus berbobot total positif membuat jadwal mustahil. Sebaliknya, bila semua siklus berbobot nonpositif, tambah sumber dengan busur berbobot nol ke semua pekerjaan. Maksimum bobot lintasan dari sumber ke setiap pekerjaan berhingga karena siklus bisa dibuang tanpa menurunkan bobot. Nilai maksimum lintasan itu memenuhi seluruh kendala.
-
-\textbf{Penugasan.} Jika $A_{ij}$ adalah nilai menempatkan pekerja $i$ pada tugas $j$, maka sebuah penugasan bijektif ditentukan oleh permutasi $\pi$. Total nilainya $\sum_iA_{i,\pi(i)}$ dan maksimum dari semua total itu tepat permanen tropis $\max_\pi\sum_iA_{i,\pi(i)}$. Entri $-\infty$ melarang penugasan terkait.
-
-\textbf{Nilai eigen.} Gunakan busur $j\to i$ dengan bobot $A_{ij}$. Anggap grafnya terhubung kuat dan memiliki siklus. Jika $A\odot x=\lambda+x$, maka $A_{ij}+x_j\le\lambda+x_i$. Jumlah sepanjang siklus memberi rata-rata bobot siklus $\le\lambda$. Di setiap titik pilih satu pendahulu yang meraih maksimum, dan ikuti pendahulu itu sampai terjadi pengulangan. Pada siklus yang diperoleh semua kendala adalah persamaan, sehingga rata-ratanya $\lambda$. Untuk membuktikan keberadaan, kurangi semua bobot dengan nilai maksimum rata-rata siklus dan pilih akar pada siklus bertotal nol. Maksimum bobot lintasan dari akar ke $i$ memberi $x_i$ berhingga. Semua persamaan tercapai oleh busur terakhir lintasan optimal. Di akar, lintasan optimal kosong dapat diganti siklus berbobot nol, sehingga persamaan juga berlaku. Ini memberi nilai eigen sebagai rata-rata bobot siklus \emph{terbesar} dalam konvensi max.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:2}
-    Buktikan bahwa fungsi polinom tropis satu peubah dapat difaktorkan menjadi faktor linear yang ditentukan akar dan multiplisitasnya.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Ambil data dari Exercise~\ref{paper:ex:2}. Tulis $s=\mu(-\infty)$ dan biarkan $\alpha_1<\cdots<\alpha_k$ menyatakan akar berhingga, dengan multiplisitas $\mu_1,\ldots,\mu_k$. Bentuk fungsi biasa
-\[
-       Q(x)=c_n+s x+\sum_{j=1}^k\mu_j\max(x,\alpha_j).
-\]
-Ia berkemiringan $s$ di kiri semua akar, lalu melompat sebesar $\mu_j$ di $\alpha_j$. Jadi $Q$ dan $p$ punya kemiringan sama pada setiap selang di antara akar. Keduanya kontinu, sehingga selisihnya satu konstanta. Untuk $x$ cukup besar, $Q(x)=c_n+nx=p(x)$ karena $s+\sum_j\mu_j=n$. Selisih itu nol di seluruh $\RR$ dan kesamaan berlaku juga di $-\infty$ dari limit di kiri. Dalam penulisan tropis, $sx$ adalah faktor $(x\oplus(-\infty))^s$, dan setiap suku lain memberi faktor $(x\oplus\alpha_j)^{\mu_j}$. Faktor berpangkat nol boleh ditiadakan. Kasus polinom konstan langsung memberi faktor konstanta saja.
-\begin{remark}
-    Pada persamaan (2) di Challenge Problem~2 paper, faktor kedua tercetak berpangkat $\mu_1$. Pangkat yang cocok dengan akar $\alpha_2$ adalah $\mu_2$.
-\end{remark}
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:3}
-    Buktikan bahwa jumlah vektor arah sisi keluar, masing-masing dikalikan bobotnya, adalah nol.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Ambil sel dual poligon $F_p(u)$ dari sebuah titik sudut $u$. Urutkan titik sudut poligon berlawanan arah jarum jam sebagai $A_1,\dots,A_r$ dan tetapkan $A_{r+1}=A_1$. Untuk sisi berarah $d_i=A_{i+1}-A_i$, arah keluar dari kurva adalah arah normal keluar poligon, sebab suku-suku pada sisi itu tetap meraih maksimum ketika bergerak dari $u$ ke arah tersebut. Rotasi searah jarum jam sebesar $90^\circ$ memberi
-\[
-       R(d_i)=m_iv_i,\qquad
-       m_i=\gcd(|(d_i)_1|,|(d_i)_2|),
-\]
-dengan $v_i$ primitif. Nilai $m_i$ tepat panjang kisi sisi dual dan bobot sisi kurva. Karena $\sum_i d_i=A_{r+1}-A_1=0$, linearitas rotasi memberi $\sum_i m_i v_i=R(0)=0$.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:4}
-    Buktikan bahwa setiap subdivisi kisi persegi panjang $1\times n$ reguler dan hitung triangulasi unimodularnya.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Putar persegi panjang sehingga dua baris titik kisi adalah $B_i=(i,0)$ dan $T_j=(j,1)$, dengan $0\le i,j\le n$. Setiap sisi dalam sel subdivisi menghubungkan dua baris. Garis penyangganya memotong persegi panjang tepat pada ruas itu. Untuk tiap sisi dalam $s$, pilih bentuk afin $\ell_s$ yang nol pada garis tersebut. Fungsi konkaf $h=-\sum_s|\ell_s|$ mempunyai lipatan ketat persis di sisi-sisi dalam dan afin pada tiap sel. Ambil tingginya pada titik-titik sudut sel. Selubung atas memberi fungsi $h$, karena setiap bidang sel adalah pendukung dan setiap titik dalam sel merupakan kombinasi konveks titik sudutnya. Ini membuktikan regularitas.
-
-Dalam triangulasi unimodular, setiap segitiga beralas ruas unit pada satu baris dan berpuncak pada baris lain. Mulai pada sisi kiri $B_0T_0$ dan pindai ke kanan. Dari sisi $B_iT_j$, segitiga berikutnya menaikkan tepat salah satu dari $i,j$ sebesar satu. Sebaliknya, setiap urutan $n$ kenaikan $i$ dan $n$ kenaikan $j$ menutup persegi panjang dengan segitiga tersebut, tanpa persilangan. Jadi jumlahnya $\binom{2n}{n}$. Enumerasi program untuk $n=1,2,3,4,5$ memberi $2,6,20,70,252$.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:5}
-    Buktikan B\'ezout tropis dengan membagi luas poligon Newton produk, lalu teruskan ke irisan yang tidak transversal.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Pada irisan transversal, setiap titik sudut $\Trop(f)$ berada di luar $\Trop(g)$, dan sebaliknya. Menurut Exercise~\ref{paper:ex:7}, sel dua dimensi produk di titik-titik itu adalah translasi sel dua dimensi masing-masing kurva. Luas total mereka $\operatorname{luas}(T_d)+\operatorname{luas}(T_e)$. Sel dua dimensi lain berasal tepat dari perpotongan sisi tak sejajar, dengan luas sama dengan multiplisitas. Karena semua sel membagi $T_{d+e}$ dengan interior saling lepas,
-\[
-           \sum_u\mu_u=\frac{(d+e)^2-d^2-e^2}{2}=de.
-\]
-Untuk kasus umum, geser $g$ sedikit ke arah generik agar semua perpotongannya transversal. Translasi mengganti koefisien tiap suku dengan tambahan afin pada indeks sehingga poligon Newton tetap. Jumlah bobot sebelum limit tetap $de$. Dalam konstruksi Exercise~\ref{paper:ex:8}, tiap perpotongan yang bertahan mempunyai limit berhingga dan bobot-bobot yang bertemu dijumlahkan. Jadi limit mempertahankan jumlah itu.
-\begin{remark}
-    Persamaan (12) pada Teorema~4 paper berhenti setelah simbol penjumlahan. Kesamaan yang dibuktikan adalah $\sum_u\mu_u=de$.
-\end{remark}
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:6}
-    Buktikan bahwa graf trivalen dengan satu titik pemisah menjadi tiga komponen tidak bisa menjadi kerangka kurva bidang mulus.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Andaikan $v$ adalah titik pemisah demikian. Tiga sisi keluar adalah jembatan, dan tiap komponen setelah $v$ dibuang memuat siklus, karena derajat semua simpul yang tersisa minimal dua. Di triangulasi Newton, titik $v$ berasal dari satu segitiga unimodular $ABC$. Ketiga sisi segitiga merupakan ruas pemisah. Memang, sisi dual yang memiliki ujung interior tidak bisa menjadi jembatan, sebab segitiga-segitiga yang mengelilingi ujung itu membentuk siklus. Ruas dengan dua ujung batas membelah poligon menjadi dua. Graf ketetanggaan segitiga pada setiap belahan terhubung, sehingga dua bagian graf pada penghapusan jembatan tepat merupakan kedua belahan ini. Belahan seberang setiap sisi $ABC$ memiliki titik kisi interior karena komponennya memuat siklus. Semua $A,B,C$ berada pada batas poligon.
-
-Normalisasikan $ABC$ ke segitiga satuan dan tulis koordinat barisentris $(\lambda_A,\lambda_B,\lambda_C)$, yang integral untuk titik kisi. Pilih titik interior $u$ pada belahan di seberang $BC$ dan titik interior $w$ pada belahan di seberang $CA$. Maka $\lambda_A(u)<0$ dan $\lambda_B(w)<0$. Pada setiap titik sudut segitiga, fungsi pendukung poligon yang menghadap ke dalam merupakan kombinasi nonnegatif dari dua koordinat barisentris yang nol di titik sudut itu. Fungsi tersebut positif ketat pada titik interior. Menerapkannya di $B$ dan $C$ pada $u$ memberi $\lambda_B(u),\lambda_C(u)>0$. Dengan cara sama, $\lambda_A(w),\lambda_C(w)>0$. Karena koordinatnya bulat dan berjumlah $1$, diperoleh
-\[
-        -\lambda_A(u)\ge\lambda_B(u),\qquad
-        -\lambda_B(w)\ge\lambda_A(w).
-\]
-Sekarang gunakan satu garis pendukung poligon di $C$, yaitu $r\lambda_A+s\lambda_B=0$ dengan $r,s\ge0$ dan salah satunya tidak nol. Positivitas ketat di $u$ memaksa $s>r$, sedangkan di $w$ memaksa $r>s$. Ini kontradiksi.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:7}
-    Jelaskan mengapa ketiga graf genus $5$ pada Gambar~21 tidak terjadi sebagai kerangka bidang mulus.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} \begin{enumerate}[leftmargin=*]
-\item \textbf{Graf kiri.} Dua simpul utama terhubung oleh tiga cabang. Setiap cabang mempunyai satu pasangan sisi rangkap di tengah. Pada setiap pasangan, bagian graf lain terhubung di satu sisi siklus bersisi dua, sehingga sisi lain adalah satu muka. Mengganti tiap muka bersisi dua itu dengan sebuah sisi menyisakan graf theta dengan tiga daerah utama. Sedikitnya dua daerah utama terbatas dalam gambar semula. Keduanya berada di sisi berlawanan dari cabang bersama, sehingga berbagi dua sisi penghubung cabang itu, yang berada sebelum dan sesudah pasangan rangkap. Untuk kerangka kurva mulus, dua daerah terbatas hanya dapat berbagi paling banyak satu sisi. Alasannya, sisi bersama dual terhadap ruas antara dua titik kisi interior terkait, dan triangulasi hanya memiliki satu ruas antara kedua titik. Penghapusan daun dan penghalusan tidak menambah sisi yang dibagi. Ini menyingkirkan graf kiri.
-\item \textbf{Graf tengah.} Pada siklus empat simpul, setiap simpul terhubung melalui satu jembatan ke loop. Ambil tiga simpul berurutan pada siklus. Masing-masing terhubung dengan loop lewat satu jembatan, pola yang dilarang untuk genus sedikitnya lima oleh \href{https://arxiv.org/abs/1908.04320}{Korolari 3.5 Coles--Dutta--Jiang--Morrison--Scharf}.
-\item \textbf{Graf kanan.} Kedua ujung jembatan ke loop terhubung oleh dua jalur pusat. Tiap jalur memiliki satu pasangan sisi rangkap yang memberi daerah bergenus positif di sisi luar siklus pusat. Bersama kedua loop pada ujung jembatan, ini persis pola \emph{TIE-fighter} pada Gambar~9 Coles dkk. \href{https://arxiv.org/abs/1908.04320}{Teorema 3.4 dalam artikel tersebut} menyingkirkan pola ini untuk kerangka bidang mulus.
-\end{enumerate}
-Ketiga penolakan juga tercatat dalam \href{https://doi.org/10.1186/s40687-014-0018-1}{sensus genus lima Brodsky--Joswig--Morrison--Sturmfels, Gambar~24}.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:8}
-    Klasifikasikan 17 graf trivalen terhubung genus $4$ menurut keberadaan realisasi troplanar.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[terverifikasi komputasi]}} Gunakan kode $(\ell b c)$, yaitu jumlah loop, pasangan sisi rangkap, serta jembatan. Pada genus $4$, satu-satunya kode yang ambigu adalah $(000)$. Varian A adalah graf prisma segitiga, dan varian B adalah $K_{3,3}$. Klasifikasinya sebagai berikut.
-\[
-\begin{array}{ll}
-\text{Troplanar} &
-(000)\text{A},\ (010),\ (020),\ (021),\ (030),\ (101),\ (111),\\
-& (121),\ (122),\ (202),\ (212),\ (223),\ (303).\\[2pt]
-\text{Tidak troplanar} &
-(000)\text{B},\ (213),\ (314),\ (405).
-\end{array}
-\]
-Python membangkitkan multigraf berlabel dengan enam simpul dan derajat tiga, dengan loop menyumbang dua pada derajat. Graf terhubung dikelompokkan menurut isomorfisme dan memberi 17 kelas. $K_{3,3}$ tidak planar. Pada tiga tipe lain yang ditolak, ada satu simpul yang penghapusannya memberi tiga komponen, sehingga Challenge~\ref{paper:ch:6} berlaku.
-
-Untuk ketiga belas keberadaan, program mencari triangulasi dengan membalik diagonal pada persegi $[0,3]^2$ dan pada segitiga $\conv\{(0,2),(4,0),(2,4)\}$. Suatu diagonal dibalik ketika dua segitiga di sekelilingnya membentuk segiempat konveks. Program ambil graf dual, buang daun dan haluskan derajat dua, lalu cocokkan kodenya. Regularitas setiap saksi diuji dengan program linear pada tinggi simpul. Setiap segitiga harus mempunyai bidang pendukung yang lebih tinggi di titik lawan di sisi tetangga. Solusi rasional dicek kembali dengan aritmetika eksak, sehingga saksi yang ditemukan cukup untuk merealisasikan tipenya. Persegi memberi dua belas tipe, dan segitiga memberi $(303)$. Hasil $13$ dari $17$ ini cocok dengan \href{https://doi.org/10.1186/s40687-014-0018-1}{Teorema 7.1 dan Tabel 3 Brodsky--Joswig--Morrison--Sturmfels}.
-\begin{remark}
-    Deret pada hlm.~23 Morrison tercetak $2,4,13,37$ untuk genus $2$ sampai $5$. Tiga entri pertama cocok dengan sensus. Untuk genus $5$, Teorema~8.5 sumber [7] memberi $38$, yaitu $37$ tipe utama dan satu tipe tambahan dari satu triangulasi poligon $Q^{(5)}_4$. \href{https://arxiv.org/pdf/1908.04320#page=12}{Tabel 1 Coles dkk.} mencatat $38$ untuk genus $5$ dan $152$ untuk genus $6$, sementara hlm.~23 Morrison memberi $151$ untuk genus $6$. Tabel di Bagian~\ref{sec:kerangka} mengikuti sensus tersebut.
-\end{remark}
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:9}
-    Klasifikasikan metrik kerangka mulus yang dapat muncul dari persegi panjang kisi $2\times3$.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[terverifikasi komputasi]}} Kedua tipe genus $2$ muncul. Graf dua loop yang dihubungkan jembatan menerima \emph{semua} tiga panjang positif. Untuk graf theta, urutkan panjang ketiga sisinya sebagai $a\ge b\ge c>0$. Semua panjang itu dapat direalisasikan kecuali $a=b=c$. Pengecualian ini tidak terbatas pada persegi panjang. \href{https://arxiv.org/abs/1409.7372}{Proposisi 4.5 Cartwright--Dudzik--Manjunath--Yao} membuktikan bahwa theta ekuilateral memerlukan persilangan tropis.
-
-Untuk keberadaan pada persegi panjang, saya enumerasi 852 triangulasi kandidat lewat pembalikan diagonal dan mencari tiga triangulasi reguler yang menjadi saksi. Misalkan $D h$ adalah daftar celah tinggi pada semua sisi dalam dan $Lh$ daftar tiga panjang kerangka. Setiap baris $D$ membandingkan bidang segitiga dengan tinggi titik lawan dari segitiga tetangga. Seluruh celah harus positif. Karena segitiga unimodular, celah ini juga panjang kisi sisi dual. Untuk melihatnya, selisih antara dua gradien bidang segitiga sejajar normal primitif $n$ terhadap sisi bersama. Titik lawan memiliki jarak kisi satu dari garis sisi, yaitu hasil kali titik dengan $n$ berubah tepat satu. Maka skalar perpindahan dua titik sudut dual sama dengan celah. Baris $L$ menjumlahkan celah sepanjang jalur sisi kerangka.
-
-Pada masing-masing baris tabel berikut, program menemukan vektor tinggi rasional $h_i$ sehingga $D h_i\ge0$, $Lh_i$ adalah vektor yang tercantum, dan jumlah celah pada kolom terakhir positif \emph{di setiap} sisi dalam.
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-\textbf{Kasus} & \textbf{Vektor $Lh_1,Lh_2,\ldots$} & \textbf{Jumlah yang ketat} \\
-\midrule
-Theta, $a\ge b>c$ & $(1,1,1),(1,1,0),(1,0,0)$ & $D(h_1+h_2)$ \\
-Theta, $a>b=c$ & $(1,1,1),(1,0,0)$ & $D(h_1+h_2)$ \\
-Dua loop dan jembatan & $(1,0,0),(0,1,0),(0,0,1)$ & $D(h_1+h_2+h_3)$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-Pada baris pertama gunakan $h=c h_1+(b-c)h_2+(a-b)h_3$. Dua koefisien pertama positif, sehingga $Dh>0$ dan $Lh=(a,b,c)$. Pada baris kedua gunakan $c h_1+(a-c)h_2$. Pada baris terakhir, ketiga panjang yang diinginkan menjadi koefisien positif untuk ketiga vektor. Jadi saksi berlaku untuk seluruh daerah panjang yang diklaim, termasuk saat dua panjang sama. Skrip mencetak triangulasi dan semua vektor tingginya serta memeriksa ketaksamaan dan ukuran dengan bilangan rasional.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:10}
-    Gunakan struktur panjang untuk menunjukkan bahwa kedua graf metrik Gambar~23 tidak troplanar.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}}
-
-\textbf{Graf kiri.} Ini $K_4$. Dua sisi panjang $1$ saling lepas, dan empat sisi lain panjang $10$. Exercise~\ref{paper:ex:14} menyingkirkan poligon hipereliptik. Untuk tiga titik interior tak segaris, poligon maksimal adalah $T_4$, dan perluasan pada Exercise~\ref{paper:ex:12} mempertahankan metrik. Pada tipe $(000)$ dalam Teorema~5.1 sumber [7], harus ada pilihan satu simpul luar terhadap sebuah segitiga, dengan syarat setiap sisi dari simpul luar ke simpul segitiga setidaknya sepanjang kedua sisi segitiga yang menempel di simpul itu. Simpul mana pun yang dipilih terkena satu sisi panjang $1$. Ujung lainnya di segitiga terkena sisi panjang $10$, jadi syarat gagal untuk seluruh empat pilihan.
-
-\textbf{Graf kanan.} Ini tipe $(212)$, dengan dua jembatan menuju dua loop dan dua sisi sejajar pusat berpanjang $2$ dan $11$. Untuk kasus kuartik, Teorema~5.1 sumber [7] mengharuskan panjang sisi pusat yang lebih besar paling banyak dua kali yang kecil, tetapi $11>2\cdot2$. Untuk kasus hipereliptik, Teorema~6.1 dan 6.3 sumber [7] mengharuskan kedua sisi pusat sama panjang. Syarat itu juga gagal. Kedua kriteria dan syarat simetrinya tercantum pada \href{https://doi.org/10.1186/s40687-014-0018-1}{Brodsky--Joswig--Morrison--Sturmfels}.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:11}
-    Periksa kemulusan dua permukaan dari persamaan (15) dan (16), lalu hitung banyaknya sel dari tetrahedralisasi dual.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[terverifikasi komputasi]}} Untuk setiap monom $\alpha=(i,j,k)$, angkat ke $(i,j,k,c_\alpha)$ memakai koefisien yang dicetak Morrison. Ambil faset atas. Sebuah kandidat tetrahedron diperiksa dengan menyelesaikan bidang pendukungnya secara eksak, lalu menguji bahwa titik lain ketat di bawah bidang tersebut. Determinan empat baris $(i,j,k,1)$ memberi volume ternormalisasi. Ada $8$ tetrahedron untuk derajat $2$ dan $27$ untuk derajat $3$, semuanya berdeterminan mutlak $1$. Jumlah volumenya masing-masing $2^3$ dan $3^3$, tepat volume ternormalisasi $T_2$ dan $T_3$ di tiga dimensi. Jadi sel atas yang diperiksa sudah menutup politop dan kedua permukaan mulus.
-
-Sel satu dimensi permukaan dual dengan segitiga pada tetrahedralisasi. Segitiga yang insiden dengan dua tetrahedron adalah segitiga interior, sedangkan yang hanya insiden dengan satu berada di batas. Sel permukaan dua dimensi dual dengan ruas kisi tetrahedralisasi. Suatu ruas merupakan ruas batas persis jika ia termuat pada segitiga batas. Ini memberi hitungan berikut.
-\begin{center}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-\textbf{Jenis sel permukaan} & \textbf{Derajat 2} & \textbf{Derajat 3}\\
-\midrule
-Titik sudut & $8$ & $27$\\
-Sisi terbatas & $8$ & $36$\\
-Sinar & $16$ & $36$\\
-Sel dua dimensi terbatas & $1$ & $10$\\
-Sel dua dimensi tak terbatas & $24$ & $54$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Substitusi $d=2,3$ pada lima rumus Teorema~7 Morrison memberi tepat kolom-kolom tersebut. Skrip memisahkan penemuan kandidat sel dengan Qhull dari pembuktian ketaksamaan tinggi dan determinan yang memakai aritmetika rasional.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:12}
-    Tunjukkan bahwa kedua permukaan Challenge~11 berpotongan mulus, lalu tentukan graf kerangkanya melalui politop Cayley.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[terverifikasi komputasi]}} Gunakan titik Cayley $(\alpha,0)$ dari permukaan pertama dan $(\beta,1)$ dari permukaan kedua. Setiap titik dinaikkan dengan koefisien dari polinomnya. Program menguji bidang pendukung atas secara eksak seperti pada Challenge~\ref{paper:ch:11}. Sel maksimal berdasarkan banyak simpul warna pertama dan kedua adalah
-\[
-\begin{array}{c|rrrr}
-\text{Banyak simpul per warna} &4+1&3+2&2+3&1+4\\ \hline
-\text{Banyak sel maksimal} &8&12&18&27 .
-\end{array}
-\]
-Seluruh $65$ simpleks memiliki determinan mutlak satu. Kelengkapan dapat dicek dari volumenya. Irisan politop Cayley pada koordinat warna $t\in[0,1]$ adalah tetrahedron standar berskala $2+t$, sehingga volume ternormalisasinya $4\int_0^1(2+t)^3\,dt=65$. Kriteria unimodular Cayley memberi kemulusan irisan.
-
-Sel maksimal campuran bertipe $3+2$ atau $2+3$ memberi $30$ titik sudut. Faset bertipe $2+2$ memberi satu sisi terbatas jika muncul pada dua sel campuran, dan satu sinar jika muncul pada satu saja. Program menghitung $33$ sisi terbatas dan $24$ sinar, cocok dengan Teorema~8 untuk $d=2,e=3$. Sebelum penghalusan, genusnya $33-30+1=4$.
-
-Gunakan graf ketetanggaan sel campuran dan buang daun, lalu haluskan derajat dua. Koordinat titik yang bertahan diperoleh dari negatif tiga koefisien spasial bidang pendukung. Dua bagian hasilnya ialah
-\[
-     \{(0,1,1),(0,0,-2),(0,-1,0)\},\qquad
-     \{(0,0,0),(-1,-2,0),(3,3,-2)\}.
-\]
-Setiap simpul di bagian pertama bertetangga tepat sekali dengan tiap simpul di bagian kedua. Kesembilan sisi ini memberi $K_{3,3}$.
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:13}
-    Buktikan ketertutupan aljabar lapangan deret Puiseux jika $K$ tertutup secara aljabar dan berkarakteristik nol.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Tuliskan $\mathcal P=\bigcup_{m\ge1}K((t^{1/m}))$. Ini lapangan karena untuk sejumlah hingga deret kita dapat memilih satu penyebut bersama. Kita buktikan dengan induksi bahwa tiap polinom monik $P$ berderajat $n>0$ di $\mathcal P[X]$ terurai menjadi faktor linear. Kasus $n=1$ langsung. Untuk $n>1$, translasi $X$ dengan $-a_{n-1}/n$ menghilangkan koefisien $X^{n-1}$, yang sah dalam karakteristik nol. Jika polinom hasilnya $X^n$, selesai. Jika tidak, pilih
-\[
-         r=\min_{i<n,\ a_i\ne0}\frac{\val(a_i)}{n-i}.
-\]
-Ini berasal dari sisi poligon Newton yang bertemu titik suku monik. Substitusi $X=t^r Y$ dan bagi dengan $t^{nr}$. Pilih $m$ yang mencakup semua penyebut koefisien dan $r$, serta tulis $s=t^{1/m}$. Polinom hasil $H(Y)$ monik dengan koefisien di $K[[s]]$, sebab $\val(a_i)-(n-i)r\ge0$. Reduksi $\overline H$ modulo $s$ memiliki setidaknya satu suku tak nol di bawah derajat $n$, yaitu dari indeks yang mencapai minimum. Koefisien $Y^{n-1}$ tetap nol.
-
-Jika $\overline H$ hanya punya satu akar berbeda $b$, karena $K$ tertutup maka $\overline H=(Y-b)^n$. Koefisien $Y^{n-1}$ adalah $-nb$, sehingga $b=0$. Ini bertentangan dengan adanya suku di bawah derajat $n$. Dengan demikian $\overline H=\overline A\,\overline B$ untuk dua faktor monik koprima berderajat positif.
-
-Untuk mengangkat faktorisasi, mulai dengan wakil monik $A_1,B_1$ dari dua faktor itu. Andaikan $H\equiv A_kB_k\pmod{s^k}$. Pilih polinom $U,V$ atas $K$ dengan $\deg U<\deg A_k$ dan $\deg V<\deg B_k$ yang memenuhi
-\[
-    \overline B U+\overline A V\equiv (H-A_k B_k)/s^k \pmod{s}.
-\]
-Peta linear $(U,V)\mapsto\overline B U+\overline A V$ injektif karena koprimalitas dan batas derajat. Kedua ruang memiliki dimensi $n$, sehingga peta itu surjektif. Maka koreksi $A_{k+1}=A_k+s^k U$ dan $B_{k+1}=B_k+s^k V$ mengangkat persamaan satu orde lebih tinggi. Koefisien kedua barisan mempunyai limit formal di $K[[s]]$, dengan hasil $H=AB$. Jadi $H$ memiliki dua faktor berderajat lebih rendah di $\mathcal P[Y]$, dan masing-masing terurai dengan induksi. Membalik skala dan translasi menguraikan $P$ juga. Pada setiap tahap hanya penyebut berhingga yang ditambahkan, sehingga akar-akar yang diperoleh memang deret Puiseux.
-\begin{remark}
-    Pada notasi (28) paper, koefisien tak nol pertama seharusnya ditulis $a_m$. Penyebut eksponen pada satu deret harus memiliki penyebut bersama yang berhingga, seperti $m$ pada $K((t^{1/m}))$.
-\end{remark}
-\end{answer*}
-
-\Needspace{5\baselineskip}
-\refstepcounter{paperchallenge}
-\begin{problem*}[Challenge~\thepaperchallenge]\label{paper:ch:14}
-    Tentukan semua posisi tropikalisasi titik potong dua persamaan (36)--(37) dengan valuasi yang diberikan.
-\end{problem*}
-\begin{answer*}
-    \mbox{\textbf{[bukti lengkap]}} Pakai huruf kapital untuk koefisien. Tulis garis aljabar $Ax+By+C=0$ dan persamaan kedua $Dxy+Ex+Fy=0$, dengan $\val(A)=\cdots=\val(E)=0$ dan $\val(F)=1$. Koordinat tropis $(u,v)$ memakai tanda negatif. Kedua polinom tropis adalah $\max\{u,v,0\}$ dan $\max\{u+v,u,v-1\}$. Pada sinar $u=v>0$, suku $u+v$ menang sendirian pada polinom kedua. Pada sinar $u=0$, $v<0$, hanya $u$ yang menang. Pada sinar $v=0$, $u\le0$, dua suku $u+v,u$ seri tepat ketika $u\ge-1$. Maka irisan tropis biasa adalah $[-1,0]\times\{0\}$.
-
-Eliminasi $y=-(Ax+C)/B$ memberi
-\[
-         DAx^2+(DC-BE+FA)x+FC=0.
-\]
-Kedua akar ada di Puiseux karena Challenge~\ref{paper:ch:13}. Keduanya tak nol karena konstanta tak nol. Nilai $y$ juga tak nol pada setiap akar, sebab $y=0$ pada persamaan kedua akan memaksa $Ex=0$. Tulis $s=\val(DC-BE+FA)\in\QQ_{\ge0}\cup\{+\infty\}$. Jika valuasi akar diurutkan $\alpha\le\beta$, rumus Vi\`ete memberi $\alpha+\beta=1$. Jika $\alpha<\beta$, nilai jumlah akar adalah $\alpha=s$. Jika $\alpha=\beta$, keduanya $\tfrac12$ dan $s\ge\tfrac12$. Karena itu pasangan valuasi adalah $(r,1-r)$, dengan $r=\min(s,\tfrac12)$.
-
-Jika sebuah akar bervaluasi positif, suku $C$ menang terhadap $Ax$ pada pembilang $y$, sehingga $\val(y)=0$. Jika valuasi $x=0$, gunakan $(Dx+F)y=-Ex$. Faktor $Dx+F$ memiliki valuasi $0$ karena kedua sukunya bervaluasi berbeda. Maka $\val(y)=0$ juga. Dengan demikian semua konfigurasi adalah
-\[
-       \{(-r,0),\, (r-1,0)\},
-       \qquad r\in\QQ,\quad 0\le r\le\tfrac12.
-\]
-Untuk $r=\tfrac12$, kedua citra berimpit di titik tengah. Untuk membuktikan semua posisi dapat terjadi, ambil $A=B=C=D=1$ dan $F=t$. Pilih $E=2$ untuk $r=0$, pilih $E=1+t-t^r$ untuk $0<r<\tfrac12$, dan pilih $E=1+t$ untuk titik tengah. Semua pilihan memenuhi valuasi semula dan masing-masing membuat $s=0,r,+\infty$.
-\end{answer*}
-
-    \newpage
-    \section{Kunci Jawaban dan Pembahasan Singkat}
-    %=====================================================================
-
-    \textbf{L1.} $\begin{pmatrix}4&7\\2&2\end{pmatrix}$. Misalnya entri $(1,1)$: $\max\{1+2,\,3+1\}=4$; entri $(1,2)$: $\max\{1-\infty,\,3+4\}=7$.
-
-    \textbf{L2.} Selubung atas mengikuti $(0,4)$, $(1,3)$, $(3,0)$, seperti pada Bagian~\ref{sec:akar-atap}. Ruas pertama memberi akar $1$ dengan multiplisitas $1$, dan ruas kedua memberi akar $\tfrac32$ dengan multiplisitas $2$. Suku $1\odot x^2$ berada di bawah atap dan tidak pernah maksimum. Sebagai fungsi, $p=(x\oplus1)\odot(x\oplus\tfrac32)^2$.
-
-    \textbf{L3.} Titik $(1,1)$ tetap di $\supp(p)$, tetapi kini berada di bawah selubung atas sehingga tidak menjadi titik sudut subdivisi. Subdivisinya dua poligon: segitiga $\{(0,0),(1,0),(0,1)\}$ dan trapesium $\{(1,0),(2,0),(0,2),(0,1)\}$. Titik sudut kurva: $(-1,-1)$ (dari $1,x,y$) dan $(1,1)$ (imbang $x^2,y^2,x,y$ pada ketinggian $3$). Sisi terbatas dari $(-1,-1)$ ke $(1,1)$. Sinar: dari $(-1,-1)$ arah $\langle-1,0\rangle$ dan $\langle0,-1\rangle$; dari $(1,1)$ arah $\langle0,-1\rangle$, $\langle-1,0\rangle$ (bobot $1$) dan $\langle1,1\rangle$ (bobot $2$, sebab sisi dual $(2,0)$--$(0,2)$ memuat $3$ titik kisi). Cek keseimbangan di $(1,1)$: $\langle-1,-1\rangle+\langle0,-1\rangle+\langle-1,0\rangle+2\langle1,1\rangle=\langle0,0\rangle$. Kurvanya \textbf{tidak mulus} (ada trapesium dan bobot $2$).
-
-    \textbf{L4.} Jumlahnya $\langle2-1-1,\,1+1-2\rangle=\langle0,0\rangle$, jadi seimbang. Memutar tiap vektor $90^\circ$ memberi sisi segitiga $\langle-1,2\rangle,\langle-1,-1\rangle,\langle2,-1\rangle$, yaitu segitiga dengan titik sudut $(2,0),(1,2),(0,1)$. Polinomnya $p=x^2\oplus(x\odot y^2)\oplus y=\max\{2x,\;x+2y,\;y\}$. Cek: $2x=x+2y\ge y$ memberi sinar $\langle2,1\rangle$; dua sinar lain serupa. Kurvanya \textbf{tidak mulus}: segitiga dualnya berluas $3/2$ dan memuat titik kisi $(1,1)$ (dan $\det\begin{pmatrix}2&1\\-1&1\end{pmatrix}=3\neq\pm1$), meskipun semua bobot $1$ dan titik sudutnya berderajat $3$.
-
-    \textbf{L5.} $d=5$: $25$ titik sudut, $\tfrac{3\cdot5\cdot4}{2}=30$ sisi terbatas, $15$ sinar, genus $\tfrac{4\cdot3}{2}=6$ (cek: $30-25+1=6$).
-
-    \textbf{L6.} $\mu=m_1m_2|\det|=1\cdot2\cdot\left|\det\begin{pmatrix}1&2\\3&-1\end{pmatrix}\right|=2\cdot|-1-6|=14$.
-
-    \textbf{L7.} $d=2$, $e=3$: titik sudut $d^2e+de^2=12+18=30$; sisi $\tfrac32\cdot12+\tfrac32\cdot18-12=33$; sinar $4\cdot6=24$; genus $6+9-12+1=4$. (Cek: $3V=2E+R$, yaitu $90=66+24$.)
-
-    \textbf{L8.} $\val_3(9)=2$, $\val_3(18)=2$, $\val_3(27)=3$. Karena $\val_3(9)=\val_3(18)$ (kasus ``imbang''), aturan hanya menjamin $\val_3(9+18)\ge\min\{2,2\}=2$, dan $3\ge2$ benar. Ini contoh pembatalan: valuasi jumlah lebih besar. Untuk $f$: koefisien $t^2,\,1,\,3t$ berturut-turut bervaluasi $2,\,0,\,1$, sehingga $\trop(f)=(-2)\odot x\oplus y\oplus(-1)=\max\{x-2,\;y,\;-1\}$, garis tropis dengan titik sudut $(c-a,\,c-b)=(-1+2,\,-1-0)=(1,-1)$.
-
-    \textbf{Catatan saya (bukan dari paper).} Pembahasan L9 dan L10.
-
-    \textbf{L9.} Ujung-ujung ruas atap adalah $(0,7)$, $(1,6)$, dan $(4,0)$. Akarnya $7-6=1$ (multiplisitas $1$) dan $(6-0)/(4-1)=2$ (multiplisitas $3$). Di eksponen $2$, tinggi atap adalah $4$, jadi $(2,3)$ berada di bawahnya. Titik $(3,2)$ berada di bagian dalam ruas $(1,6)$--$(4,0)$ dan ikut meraih maksimum di $x=2$.
-
-    \textbf{L10.} Vektor $AB$ adalah $2\langle1,1\rangle$ dan vektor $BC$ adalah $\langle3,1\rangle$. Maka panjang kisi sisi gabungan adalah $2+1=3$. Jumlah panjang Euklid kedua ruas adalah $2\sqrt{2}+\sqrt{10}$.
-
-\fi
 
 \end{document}

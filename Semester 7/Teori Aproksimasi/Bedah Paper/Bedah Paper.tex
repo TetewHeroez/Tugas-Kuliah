@@ -1,0 +1,1215 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+
+\usepackage[table,svgnames,dvipsnames]{xcolor}
+\usepackage[bahasa]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=2cm,
+    bottom=2cm,
+    left=2.5cm,
+    right=2cm]{geometry}
+
+\usepackage{mathpazo}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,angles,quotes}
+\usepackage{eso-pic}
+\usepackage{transparent}
+
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage[version=3]{mhchem}
+\usepackage{derivative}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{etoolbox}
+\usepackage{answers}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+
+% ============================================================
+% SECTION FORMAT
+% ============================================================
+
+\makeatletter
+\def\@seccntformat#1{%
+    \color{purple}\S\csname the#1\endcsname\space
+}
+\makeatother
+
+% ============================================================
+% COUNTERS FOR HINTS
+% ============================================================
+
+\newcounter{hindex}
+\setcounter{hindex}{0}
+
+\newcounter{hintcounter}
+\setcounter{hintcounter}{0}
+
+\newcommand{\addhint}[1]{%
+    \stepcounter{hintcounter}%
+    \ref{hint:\thehintcounter}%
+    \expandafter\gdef
+    \csname hintlist\thehintcounter\endcsname{#1}%
+}
+
+\newcommand{\gethint}[1]{%
+    \item \csname hintlist#1\endcsname
+    \label{hint:#1}%
+}
+
+\newenvironment{hint}
+{\footnotesize\normalfont\textbf{Petunjuk}:}
+{\hspace{-0.5ex}}
+
+% ============================================================
+% MISCELLANEOUS COMMANDS
+% ============================================================
+
+\providecommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\providecommand{\ceiling}[1]{\left\lceil #1\right\rceil}
+\providecommand{\ol}{\overline}
+\providecommand{\abs}[1]{\left\lvert #1\right\rvert}
+\providecommand{\sfracpart}[1]{\{#1\}}
+
+% ============================================================
+% OPERATORS
+% ============================================================
+
+\providecommand{\cis}{\operatorname{cis}}
+\providecommand{\lcm}{\operatorname{lcm}}
+\providecommand{\ord}{\operatorname{ord}}
+\providecommand{\FPB}{\operatorname{FPB}}
+\providecommand{\KPK}{\operatorname{KPK}}
+
+% ============================================================
+% INEQUALITIES
+% ============================================================
+
+\newcommand{\sym}[1]{\displaystyle{\sum_{\mathrm{sym}} #1}}
+\newcommand{\cyc}[1]{\displaystyle{\sum_{\mathrm{cyc}} #1}}
+\newcommand{\cycprod}{\prod_{\mathrm{cyc}}}
+\newcommand{\symprod}{\prod_{\mathrm{sym}}}
+
+% ============================================================
+% MATH SYMBOLS
+% ============================================================
+
+\providecommand{\ZZ}{\mathbb{Z}}
+\providecommand{\NN}{\mathbb{N}}
+\providecommand{\QQ}{\mathbb{Q}}
+\providecommand{\RR}{\mathbb{R}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\dg}{^{\circ}}
+\providecommand{\dang}{\measuredangle}
+\providecommand{\then}{\Longrightarrow}
+
+\providecommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\providecommand{\fracpart}[1]{\left\{ #1 \right\}}
+
+% ============================================================
+% ADDITIONAL ENVIRONMENTS
+% ============================================================
+
+\newenvironment{soln}
+{\begin{proof}[Solusi.]}
+{\end{proof}}
+
+\newlist{walk}{enumerate}{3}
+\setlist[walk]{label=\bfseries (\alph*)}
+
+\newenvironment{walkthrough}
+{\noindent\textbf{\color{green!40!black}Alur.}}
+{}
+
+% ============================================================
+% THEOREM BOX STYLES
+% ============================================================
+
+\mdfdefinestyle{mdbluebox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=teal,
+    backgroundcolor=TealBlue!5
+}
+
+\mdfdefinestyle{mdredbox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=RawSienna,
+    backgroundcolor=Salmon!5
+}
+
+\mdfdefinestyle{mdgreenbox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=ForestGreen,
+    backgroundcolor=ForestGreen!5
+}
+
+\mdfdefinestyle{mdpurplebox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=red!50!blue,
+    backgroundcolor=red!50!blue!5
+}
+
+\mdfdefinestyle{mdblackbox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=3pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=black,
+    backgroundcolor=RedViolet!5!gray!5
+}
+
+% ============================================================
+% THEOREM STYLES
+% ============================================================
+
+\newtheoremstyle{bluehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\sffamily\bfseries\color{MidnightBlue}}
+{\\[3pt]}{0pt}{}
+
+\newtheoremstyle{redhead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\color{RawSienna}}
+{\\[3pt]}{0pt}{}
+
+\newtheoremstyle{examplehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\color{ForestGreen!70!black}}
+{\\[3pt]}{0pt}{}
+
+\newtheoremstyle{greenhead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\sffamily\color{ForestGreen!70!black}}
+{ --- }{0pt}{}
+
+\newtheoremstyle{purplehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\sffamily\color{red!50!blue!70!black}}
+{ --- }{0pt}{}
+
+\newtheoremstyle{blackhead}
+{8pt}{0pt}
+{\normalfont\small}{0pt}
+{\bfseries}
+{.}{0.5em}{}
+
+\newtheoremstyle{basehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries}
+{.}{0.5em}{}
+
+% ============================================================
+% NUMBERED THEOREM ENVIRONMENTS
+% ============================================================
+
+\theoremstyle{bluehead}
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}[theorem]{Proposisi}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Akibat}
+
+\theoremstyle{redhead}
+\newtheorem{definition}[theorem]{Definisi}
+
+\theoremstyle{examplehead}
+\newtheorem{example}[theorem]{Contoh}
+
+\theoremstyle{purplehead}
+\newtheorem{algorithm}[theorem]{Algoritma}
+
+\theoremstyle{greenhead}
+\newtheorem{claim}[theorem]{Klaim}
+
+\theoremstyle{blackhead}
+\newtheorem{remark}[theorem]{Catatan}
+
+\theoremstyle{basehead}
+\newtheorem{answer}[theorem]{Jawaban}
+\newtheorem{problem}[theorem]{Soal}
+
+% ============================================================
+% UNNUMBERED THEOREM ENVIRONMENTS
+% ============================================================
+
+\theoremstyle{bluehead}
+\newtheorem*{theorem*}{Teorema}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{corollary*}{Akibat}
+
+\theoremstyle{redhead}
+\newtheorem*{example*}{Contoh}
+
+\theoremstyle{purplehead}
+\newtheorem*{algorithm*}{Algoritma}
+
+\theoremstyle{greenhead}
+\newtheorem*{claim*}{Klaim}
+
+\theoremstyle{blackhead}
+\newtheorem*{remark*}{Catatan}
+\newtheorem*{waspada}{Hati-hati}
+
+\theoremstyle{basehead}
+\newtheorem*{answer*}{Jawaban}
+\newtheorem*{problem*}{Soal}
+
+% ============================================================
+% APPLY BOXES TO THEOREM ENVIRONMENTS
+% ============================================================
+
+\surroundwithmdframed[style=mdbluebox,nobreak=true]{theorem}
+\surroundwithmdframed[style=mdbluebox,nobreak=true]{proposition}
+\surroundwithmdframed[style=mdbluebox,nobreak=true]{lemma}
+\surroundwithmdframed[style=mdbluebox,nobreak=true]{corollary}
+
+\surroundwithmdframed[style=mdredbox,nobreak=true]{definition}
+
+\surroundwithmdframed[style=mdgreenbox,nobreak=true]{example}
+\surroundwithmdframed[style=mdpurplebox,nobreak=true]{algorithm}
+\surroundwithmdframed[style=mdgreenbox]{claim}
+
+\surroundwithmdframed[style=mdblackbox]{remark}
+\surroundwithmdframed[style=mdblackbox]{waspada}
+
+% ============================================================
+% ANSWER SWITCH  (ganti \kuncitrue menjadi \kuncifalse
+% untuk menyembunyikan kunci jawaban pada versi siswa)
+% ============================================================
+
+\newif\ifkunci
+\kuncitrue
+
+% ============================================================
+% TIKZ STYLES
+% ============================================================
+
+\tikzset{
+    dot/.style={
+        circle,
+        fill,
+        inner sep=1.5pt
+    }
+}
+
+% ============================================================
+% TITLE AND AUTHOR
+% ============================================================
+
+\title{
+    \LARGE\textbf{Aproksimasi dengan Polinom dalam Ruang Sobolev
+    yang Berkaitan dengan Fungsional Momen Klasik}\\[4pt]
+    \small\emph{Approximation by polynomials in Sobolev spaces associated with classical moment functionals}\\
+    \small Juan C.\ Garc\'ia-Ardila dan Misael E.\ Marriaga
+}
+
+\author{Teosofi Hidayah Agung}
+\date{}
+
+% ============================================================
+% HEADER AND FOOTER
+% ============================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\headheight}{14.5pt}
+
+\fancyhead[L]{}
+\fancyhead[R]{}
+\fancyfoot[R]{
+    \footnotesize
+    \textcolor{gray}{
+    }
+}
+
+% ============================================================
+% PARAGRAPH SETTINGS
+% ============================================================
+
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{4pt}
+
+% ============================================================
+% REPEATED TEXT WATERMARK
+% ============================================================
+
+\newcommand{\watermark}{
+    \AddToShipoutPictureBG{
+        \begin{tikzpicture}[remember picture, overlay]
+
+            \foreach \x/\y in {
+                -5/8,
+                5/8,
+                -5/0,
+                5/0,
+                -5/-8,
+                5/-8
+            }{
+                \node[
+                    rotate=45,
+                    text=gray,
+                    opacity=0.20,
+                    font=\fontsize{25}{30}\selectfont\bfseries
+                ] at ([xshift=\x cm,yshift=\y cm]
+                current page.center)
+                {CalcMaxxing};
+            }
+
+        \end{tikzpicture}
+    }
+}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+
+\newcommand{\Pn}[1]{\mathcal{P}_{#1}}
+\newcommand{\HermInterp}{\mathcal{H}_{\varphi}}
+\newcommand{\Data}{\mathcal{J}}
+\newcommand{\IterInt}{\mathcal{I}_{\theta,N}}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\newpage
+
+\section{Perumusan Masalah}
+
+Garc\'ia-Ardila dan Marriaga \cite{garcia2024} mengkaji aproksimasi serentak suatu fungsi $f$ dan turunannya oleh satu polinom $p_n$ berderajat paling tinggi $n$. Untuk setiap orde $m$ yang diperhatikan, aproksimasi bagi $f^{(m)}$ diberikan oleh $p_n^{(m)}$. Artikel mempelajari tiga famili bobot klasik, yaitu Hermite, Laguerre, dan Jacobi. Konstruksi utamanya menggabungkan aproksimasi turunan orde tertinggi dengan interpolasi nilai fungsi dan turunannya di titik-titik yang telah ditentukan.
+
+\subsection{Fungsional momen dan norma berbobot}
+
+Tuliskan $\Pn{n}=\{p\in\mathbb R[x]:\deg p\le n\}$ dan $\mathcal P=\mathbb R[x]$. Polinom nol termasuk dalam setiap $\Pn{n}$.
+
+\begin{definition}[Fungsional momen]
+  Fungsional momen $u$ adalah pemetaan linear $\mathcal P\to\mathbb R$. Nilainya pada $p$ ditulis $\langle u,p\rangle$. Momen ke-$j$ adalah $\mu_j=\langle u,x^j\rangle$. Untuk $p(x)=\sum_{j=0}^{d}a_jx^j$ berlaku
+  \[
+    \langle u,p\rangle=\sum_{j=0}^{d} a_j\mu_j.
+  \]
+  Fungsional $u$ disebut definit positif jika $\langle u,p^2\rangle>0$ untuk setiap $p\in\mathcal P$ yang tak nol.
+\end{definition}
+
+Dalam artikel, $u$ diberikan oleh bobot $w$ yang positif pada interval $I$, dengan semua momen absolut berhingga. Representasinya adalah $\langle u,p\rangle=\int_I p(x)w(x)\,dx$. Karena polinom tak nol hanya memiliki berhingga banyak akar, integral dari $p^2w$ selalu positif.
+
+\begin{definition}[Ruang \texorpdfstring{$L^2(u)$}{L2(u)} dan galat aproksimasi terbaik]
+  Ruang $L^2(u)$ terdiri atas kelas fungsi terukur $f$ yang memenuhi $\int_I |f|^2w\,dx<\infty$, dengan fungsi yang sama hampir di mana-mana dipandang sebagai elemen yang sama. Hasil kali dalam, norma, dan galat aproksimasi terbaik didefinisikan oleh
+  \[
+    (f,g)_u=\int_I f(x)g(x)w(x)\,dx,\qquad
+    \|f\|_u=(f,f)_u^{1/2},\qquad
+    E_{n,u}(f)=\inf_{p\in\Pn{n}}\|f-p\|_u.
+  \]
+\end{definition}
+
+\subsection{Turunan lemah dan ruang Sobolev}
+
+\begin{definition}[Ruang $L^p$ lokal]\label{def:local-lp}
+  Untuk $1\le p<\infty$, ruang $L^p_{\mathrm{loc}}(I)$ terdiri atas kelas fungsi terukur $f:I\to\mathbb R$ yang memenuhi
+  \[
+    \int_J |f(x)|^p\,dx<\infty
+    \qquad\text{untuk setiap subinterval kompak }J\subset I.
+  \]
+  Fungsi yang sama hampir di mana-mana mewakili kelas yang sama. Khusus untuk $p=2$, $f$ disebut integrabel kuadrat secara lokal. Konvergensi dalam $L^p_{\mathrm{loc}}(I)$ berarti konvergensi dalam norma $L^p(J)$ untuk setiap subinterval kompak $J\subset I$.
+\end{definition}
+
+\begin{definition}[Turunan lemah]\label{def:weak-derivative}
+  Misalkan $I$ interval terbuka dan $f,g\in L^1_{\mathrm{loc}}(I)$. Untuk bilangan bulat $m\ge1$, fungsi $g$ disebut turunan lemah orde $m$ dari $f$ jika
+  \[
+    \int_I f(x)\eta^{(m)}(x)\,dx
+    =(-1)^m\int_I g(x)\eta(x)\,dx
+    \qquad\text{untuk setiap }\eta\in C_c^\infty(I).
+  \]
+  Ruang $C_c^\infty(I)$ terdiri atas fungsi uji yang halus dan berdukungan kompak di $I$.
+\end{definition}
+
+Jika $f\in C^m(I)$, integrasi parsial $m$ kali menunjukkan bahwa turunan klasik $f^{(m)}$ memenuhi identitas tersebut.
+
+\begin{definition}[Ruang Sobolev berbobot tetap]\label{def:hn}
+  Untuk $r\in\mathbb N_0=\{0,1,2,\ldots\}$, ruang Sobolev berbobot $H^r(u)$ dan normanya diberikan oleh
+  \[
+    H^r(u)=\{f:f^{(m)}\in L^2(u),\ 0\le m\le r\},
+    \qquad
+    \|f\|_{H^r(u)}^2=\sum_{m=0}^{r}\|f^{(m)}\|_u^2.
+  \]
+  Untuk $m\ge1$, $f^{(m)}$ adalah turunan lemah menurut Definisi~\ref{def:weak-derivative}. Untuk $m=0$, tetapkan $f^{(0)}=f$.
+\end{definition}
+
+\begin{theorem}[Struktur ruang Sobolev berbobot]
+  Untuk bobot $w$ yang positif dan kontinu pada $I$, $H^r(u)$ adalah ruang linear real dengan hasil kali dalam
+  \[
+    (f,g)_{H^r(u)}=\sum_{m=0}^{r}(f^{(m)},g^{(m)})_u.
+  \]
+  Hasil kali dalam ini menjadikan $H^r(u)$ ruang Euklid. Ruang ini lengkap terhadap norma $\|\cdot\|_{H^r(u)}$ yang diinduksi oleh hasil kali dalam tersebut, sehingga merupakan ruang Hilbert \cite[Bab~3]{fahim2026}.
+\end{theorem}
+
+\begin{proof}[Bukti]
+  Ambil $f,g\in H^r(u)$ dan $a,b\in\mathbb R$. Berdasarkan linearitas identitas pada Definisi~\ref{def:weak-derivative},
+  \[
+    (af+bg)^{(m)}=af^{(m)}+bg^{(m)}\in L^2(u),\qquad 0\le m\le r.
+  \]
+  Jadi $af+bg\in H^r(u)$. Bentuk $(f,g)_{H^r(u)}$ simetris dan bilinear karena setiap sukunya adalah hasil kali dalam di $L^2(u)$. Selain itu,
+  \[
+    (f,f)_{H^r(u)}=\sum_{m=0}^r\|f^{(m)}\|_u^2
+    \ge \|f\|_u^2\ge0.
+  \]
+  Jika jumlah ini nol, maka $f=0$ hampir di mana-mana. Karena itu, bentuk tersebut adalah hasil kali dalam yang menginduksi norma pada Definisi~\ref{def:hn}.
+
+  Misalkan $(f_j)$ adalah barisan Cauchy dalam $H^r(u)$. Untuk setiap $0\le m\le r$ berlaku
+  \[
+    \|f_j^{(m)}-f_\ell^{(m)}\|_u\le\|f_j-f_\ell\|_{H^r(u)}.
+  \]
+  Maka $(f_j^{(m)})_j$ merupakan barisan Cauchy di $L^2(u)$. Ruang $L^2(u)$ lengkap karena pemetaan $h\mapsto \sqrt{w}\,h$ adalah isometri ke $L^2(I)$ dengan invers $h\mapsto h/\sqrt{w}$. Jadi untuk tiap $m$ terdapat $g_m\in L^2(u)$ dengan $f_j^{(m)}\to g_m$ dalam $L^2(u)$. Secara khusus, $f_j\to g_0$.
+
+  Ambil subinterval kompak $J\subset I$ dan tetapkan $c_J=\min_{x\in J}w(x)>0$. Karena $w(x)\ge c_J$ pada $J$, setiap $h\in L^2(u)$ memenuhi
+  \[
+    \|h\|_{L^2(J)}^2
+    =\int_J |h(x)|^2\,dx
+    \le \frac1{c_J}\int_J |h(x)|^2w(x)\,dx
+    \le \frac1{c_J}\|h\|_u^2.
+  \]
+  Jadi $g_m\in L^2_{\mathrm{loc}}(I)$ dan, dengan menerapkan ketaksamaan tersebut pada $h=f_j^{(m)}-g_m$, konvergensi $f_j^{(m)}\to g_m$ juga berlaku dalam $L^2(J)$ untuk setiap $J$. Berdasarkan Cauchy--Schwarz pada setiap $J$, setiap $g_m$ juga integrabel secara lokal.
+
+  Tetapkan $1\le m\le r$ dan ambil $\eta\in C_c^\infty(I)$. Pilih $J$ yang memuat dukungan $\eta$ dan $\eta^{(m)}$. Ketaksamaan Cauchy--Schwarz memberikan
+  \[
+    \begin{aligned}
+      \left|\int_I (f_j-g_0)\eta^{(m)}\,dx\right|
+       & \le \|f_j-g_0\|_{L^2(J)}\|\eta^{(m)}\|_{L^2(J)}\longrightarrow 0, \\
+      \left|\int_I (f_j^{(m)}-g_m)\eta\,dx\right|
+       & \le \|f_j^{(m)}-g_m\|_{L^2(J)}\|\eta\|_{L^2(J)}\longrightarrow 0.
+    \end{aligned}
+  \]
+  Dengan identitas turunan lemah bagi $f_j$ dan kedua limit tersebut, diperoleh
+  \[
+    \begin{aligned}
+      \int_I g_0\,\eta^{(m)}\,dx
+       & =\lim_{j\to\infty}\int_I f_j\,\eta^{(m)}\,dx     =(-1)^m\lim_{j\to\infty}\int_I f_j^{(m)}\,\eta\,dx
+      =(-1)^m\int_I g_m\,\eta\,dx.
+    \end{aligned}
+  \]
+  Identitas ini berlaku untuk setiap fungsi uji, sehingga $g_0^{(m)}=g_m$ dalam arti lemah. Karena semua $g_m$ berada di $L^2(u)$, diperoleh $g_0\in H^r(u)$. Akhirnya, jumlah berhingga
+  \[
+    \|f_j-g_0\|_{H^r(u)}^2
+    =\sum_{m=0}^r\|f_j^{(m)}-g_m\|_u^2
+    \longrightarrow 0
+  \]
+  menunjukkan bahwa $H^r(u)$ lengkap.
+\end{proof}
+
+Untuk ketiga bobot klasik pada artikel, $H^r(u)$ memuat semua polinom karena semua momen absolut bobot berhingga. Jadi $H^r(u)$ berdimensi tak hingga.
+
+\begin{example}[Fungsi nilai mutlak dan turunan lemahnya]
+  Ambil $I=(-1,1)$ dan bobot $w(x)=1$, sehingga $L^2(u)=L^2(-1,1)$. Untuk $f(x)=|x|$,
+  \[
+    \|f\|_u^2=\int_{-1}^1 |x|^2\,dx=2\int_0^1 x^2\,dx=\frac23.
+  \]
+  Jadi $f$ berada di $L^2(u)$. Ambil $g(x)=-1$ untuk $x<0$, $g(0)=0$, dan $g(x)=1$ untuk $x>0$. Untuk setiap $\eta\in C_c^\infty(-1,1)$, integrasi parsial pada kedua sisi titik $0$ memberikan
+  \[
+    \int_{-1}^1 |x|\eta'(x)\,dx
+    =\int_{-1}^0 \eta(x)\,dx-\int_0^1 \eta(x)\,dx
+    =-\int_{-1}^1 g(x)\eta(x)\,dx.
+  \]
+  Karena itu, $g$ adalah turunan lemah $f$. Dari $\|g\|_u^2=2$ diperoleh $g\in L^2(u)$, sehingga $f\in H^1(u)$. Di $x=0$, turunan kiri dan kanan $f$ berturut-turut bernilai $-1$ dan $1$.
+\end{example}
+
+Ketika bobot positif dan kontinu pada interior $I$, anggota $H^r(u)$ juga berada di $H^r$ pada setiap subinterval kompak di interior tersebut. Untuk $r\ge1$, turunan sampai orde $r-1$ memiliki wakil kontinu di interior. Nilai di ujung interval digunakan ketika limit satu sisinya ada dan berhingga.
+
+\Needspace{12\baselineskip}
+\section{Polinom Ortogonal Klasik}
+
+\subsection{Ortogonalitas dan persamaan Pearson}
+
+\begin{definition}[Barisan polinom ortogonal (OPS)]
+  Misalkan $u$ adalah fungsional momen. Barisan polinom $\{P_j\}_{j\ge0}$ disebut \emph{orthogonal polynomial sequence} (OPS) terhadap $u$ jika $\deg P_j=j$ dan
+  \[
+    \langle u,P_jP_\ell\rangle=h_j\delta_{j,\ell},\qquad h_j\ne0,
+    \qquad
+    \delta_{j,\ell}=
+    \begin{cases}
+      1, & j=\ell,   \\
+      0, & j\ne\ell.
+    \end{cases}
+  \]
+  Dengan demikian, polinom dengan indeks berbeda saling ortogonal dan $\langle u,P_j^2\rangle=h_j$. Fungsional yang memiliki OPS disebut \emph{kuasidefinit} (\emph{quasi-definite}). Polinom disebut \emph{monik} jika koefisien utamanya adalah $1$. OPS yang semua anggotanya monik disebut \emph{monic orthogonal polynomial sequence} (MOPS) \cite[Bagian~2, hlm.~289]{garcia2024}.
+\end{definition}
+
+Untuk $u$ definit positif, proses Gram--Schmidt pada $1,x,x^2,\dots$ menghasilkan MOPS. Karena $P_0,\dots,P_{j-1}$ membentuk basis $\Pn{j-1}$, polinom $P_j$ ortogonal terhadap seluruh $\Pn{j-1}$.
+
+Untuk $f\in L^2(u)$, tulis kandidat aproksimasi sebagai $p_n=\sum_{j=0}^n c_jP_j$. Dalam kuadrat galat $\|f-p_n\|_u^2$, ortogonalitas menghilangkan hasil kali silang antarkoefisien. Bagian yang bergantung pada $c_j$ adalah $c_j^2(P_j,P_j)_u-2c_j(f,P_j)_u$. Suku kuadratik ini mencapai minimum pada
+\[
+  c_j^\ast=\frac{(f,P_j)_u}{(P_j,P_j)_u}.
+\]
+Jadi setiap koefisien dapat ditentukan secara terpisah melalui hasil kali dalam dengan $P_j$. Teorema~\ref{thm:proj-classical} membuktikan optimalitas proyeksi yang diperoleh dengan cara ini.
+
+\begin{example}[Momen dan polinom Laguerre berorde rendah]
+  Ambil $I=(0,\infty)$ dan $w(x)=e^{-x}$. Integrasi parsial memberi
+  \[
+    \langle u,x^j\rangle
+    =\int_0^\infty x^je^{-x}\,dx=j!.
+  \]
+  Dengan $P_0=1$, proyeksi $x$ pada konstanta bernilai $1$. Oleh karena itu, $P_1=x-1$ dan
+  \[
+    \langle u,P_1\rangle=1!-0!=0,\qquad
+    \langle u,P_1^2\rangle=2!-2\cdot 1!+0!=1.
+  \]
+  Dengan mengurangkan proyeksi $x^2$ pada $P_0$ dan $P_1$, diperoleh
+  \[
+    P_2=x^2-2P_0-4P_1=x^2-4x+2.
+  \]
+  Turunan $P_2'=2x-4$ memberikan
+  \[
+    \int_0^\infty P_2'(x)e^{-x}\,dx=2\cdot1!-4\cdot0!=-2,\qquad
+    \int_0^\infty P_2'(x)\,xe^{-x}\,dx=2\cdot2!-4\cdot1!=0.
+  \]
+  Jadi $P_2'$ ortogonal terhadap konstanta dalam bobot $xe^{-x}$.
+\end{example}
+
+Ortogonalitas cukup untuk menentukan proyeksi terbaik pada bobot yang diberikan. Setelah diferensiasi, contoh Laguerre memperlihatkan bahwa bobot untuk ortogonalitas turunan dapat berubah. Pada contoh tersebut, $\phi(x)=x$ mengalikan bobot $w(x)=e^{-x}$ dan $(\phi w)'=(1-x)w$. Dalam kasus umum, hubungan $(\phi w)'=\psi w$ memungkinkan turunan dipindahkan ke polinom penguji melalui integrasi parsial. Untuk $\deg q\le j-2$, polinom penguji yang muncul, $\phi q'+\psi q$, berderajat paling tinggi $j-1$ sehingga ortogonal terhadap $P_j$.
+
+Perkalian fungsional $u$ oleh polinom $\phi$ dan turunan distribusional $Du$ ditentukan oleh
+\[
+  \langle\phi u,p\rangle=\langle u,\phi p\rangle,\qquad
+  \langle Du,p\rangle=-\langle u,p'\rangle,\quad p\in\mathcal P.
+\]
+Dari kedua identitas ini diperoleh aturan hasil kali $D(\phi u)=\phi' u+\phi Du$.
+
+\begin{definition}[\emph{Classical Moment Functional}]\label{def:pearson}
+  Fungsional momen kuasidefinit $u$ disebut klasik jika terdapat polinom tak nol $\phi$ dan $\psi$ dengan $\deg\phi\le2$ dan $\deg\psi=1$ yang memenuhi persamaan Pearson distribusional
+  \[
+    D(\phi u)=\psi u.
+  \]
+\end{definition}
+
+\begin{theorem}[Karakterisasi fungsional momen klasik]\label{thm:classical-characterization}
+  Misalkan $u$ fungsional momen kuasidefinit dan $\{P_j\}_{j\ge0}$ MOPS terhadap $u$. Pernyataan berikut ekuivalen \cite[Teorema~2.2]{garcia2024}.
+  \begin{enumerate}[leftmargin=*,label=(\roman*),nosep]
+    \item Fungsional $u$ bersifat klasik.
+    \item Terdapat polinom tak nol $\phi,\psi$ dengan $\deg\phi\le2$ dan $\deg\psi=1$ sehingga untuk $j\ge0$ berlaku
+          \[
+            \phi P_j''+\psi P_j'=\lambda_j P_j,\qquad
+            \lambda_j=j\left(\frac{j-1}{2}\phi''+\psi'\right).
+          \]
+    \item Terdapat polinom tak nol $\phi$ dengan $\deg\phi\le2$ sehingga $\{P_{j+1}'/(j+1)\}_{j\ge0}$ merupakan MOPS terhadap $\phi u$.
+    \item Untuk setiap $j\ge2$, terdapat $\alpha_j,\beta_j\in\mathbb R$ sehingga
+          \[
+            P_j=\frac{P_{j+1}'}{j+1}
+            +\alpha_j\frac{P_j'}{j}
+            +\beta_j\frac{P_{j-1}'}{j-1}.
+          \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[Bukti ekuivalensi (i) dan (ii)]
+  Andaikan $u$ memenuhi persamaan Pearson. Untuk $\mathcal L p=\phi p''+\psi p'$, persamaan tersebut memberikan
+  \[
+    \langle u,(\mathcal L p)q\rangle
+    =-\langle u,\phi p'q'\rangle
+    =-\langle u,\phi q'p'\rangle
+    =\langle u,(\mathcal L q)p\rangle
+    =\langle u,p(\mathcal L q)\rangle.
+  \]
+  Untuk $\deg q<j$, derajat $\mathcal L q$ juga kurang dari $j$, sehingga ruas terakhir dengan $p=P_j$ bernilai nol. Jadi $\mathcal L P_j$ berderajat paling tinggi $j$ dan ortogonal terhadap $\Pn{j-1}$. Karena itu $\mathcal L P_j$ merupakan kelipatan $P_j$, dengan faktor $\lambda_j$ diperoleh dari koefisien $x^j$. Untuk $j=0$, kedua ruas persamaan diferensial bernilai nol.
+
+  Untuk arah (ii) ke (i), untuk setiap $j\ge1$ berlaku
+  \[
+    \langle D(\phi u)-\psi u,P_j'\rangle
+    =-\langle u,\mathcal L P_j\rangle
+    =-\lambda_j\langle u,P_j\rangle=0.
+  \]
+  Polinom $P_j'$ untuk $j\ge1$ membentuk basis $\mathcal P$ karena masing-masing berderajat $j-1$. Jadi $D(\phi u)=\psi u$.
+\end{proof}
+
+Ekuivalensi yang melibatkan (iii) dan (iv) digunakan sebagaimana dinyatakan dalam Teorema~2.2 artikel \cite[hlm.~290]{garcia2024}.
+
+Persamaan Pearson dapat ditulis sebagai $-\langle u,\phi p'\rangle=\langle u,\psi p\rangle$ untuk semua $p\in\mathcal P$. Untuk ketiga bobot pada Tabel~\ref{tab:bobot}, identitas ini mengikuti dari $(\phi w)'=\psi w$ di $I$ dan integrasi parsial, karena $\phi wp$ menuju nol di kedua ujung $I$.
+
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Famili   & $I$          & $w(x)$                    & $\phi(x)$ & $\psi(x)$                        \\
+    \midrule
+    Hermite  & $\mathbb R$  & $e^{-x^2}$                & $1$       & $-2x$                            \\
+    Laguerre & $(0,\infty)$ & $x^\alpha e^{-x}$         & $x$       & $\alpha+1-x$                     \\
+    Jacobi   & $(-1,1)$     & $(1-x)^\alpha(1+x)^\beta$ & $1-x^2$   & $\beta-\alpha-(\alpha+\beta+2)x$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Bobot dan pasangan Pearson dalam artikel. Parameter Laguerre memenuhi $\alpha>-1$, sedangkan parameter Jacobi memenuhi $\alpha,\beta>-1$ \cite[Tabel~1]{garcia2024}.}
+  \label{tab:bobot}
+\end{table}
+
+\Needspace{12\baselineskip}
+\subsection{Turunan, perpindahan bobot, dan nilai eigen}
+
+\begin{definition}[Bobot turunan]\label{def:vk}
+  Untuk $k\ge0$, tetapkan $v_k=\phi^k u$. Jika $u$ memiliki bobot $w$, maka bobot $v_k$ adalah $w_k(x)=\phi(x)^k w(x)$. Khusus untuk $k=0$ berlaku $v_0=u$.
+\end{definition}
+
+\begin{theorem}[Diferensiasi polinom klasik]\label{thm:derivative-classical}
+  Misalkan $u$ adalah fungsional momen klasik yang memenuhi $D(\phi u)=\psi u$ dan $\{P_j\}_{j\ge0}$ adalah MOPS terhadap $u$. Dengan $v_k$ pada Definisi~\ref{def:vk}, tetapkan
+  \[
+    Q_{j,k}=\frac{P_{j+k}^{(k)}}{(j+k)!},\qquad j,k\ge0.
+  \]
+  Untuk setiap $k$, barisan $\{Q_{j,k}\}_{j\ge0}$ merupakan OPS terhadap $v_k$. Fungsional $v_k$ bersifat klasik dan memenuhi $D(\phi v_k)=(\psi+k\phi')v_k$ \cite[Teorema~2.3]{garcia2024}.
+\end{theorem}
+
+\begin{proof}[Bukti untuk ketiga bobot pada Tabel~\ref{tab:bobot}]
+  Faktor $\phi$ positif di $I$, sehingga $v_k$ definit positif dengan bobot $w_k=\phi^kw$. Untuk $k\ge1$, aturan hasil kali memberikan
+  \[
+    D(\phi v_k)=D\bigl(\phi^k(\phi u)\bigr)
+    =k\phi^{k-1}\phi'(\phi u)+\phi^k\psi u
+    =(\psi+k\phi')v_k.
+  \]
+  Untuk $k=0$, identitas ini adalah persamaan Pearson bagi $u$. Ketiga pasangan Pearson pada Tabel~\ref{tab:bobot} memenuhi $\deg(\psi+k\phi')=1$, sehingga $v_k$ bersifat klasik.
+
+  Misalkan $P$ berderajat $j$ dan ortogonal terhadap $\Pn{j-1}$ dalam bobot $v_k$. Untuk $q\in\Pn{j-2}$ dan $j\ge2$, persamaan Pearson bagi $v_k$ memberikan
+  \[
+    \langle v_{k+1},P'q\rangle
+    =-\langle v_k,P\bigl(\phi q'+(\psi+k\phi')q\bigr)\rangle=0.
+  \]
+  Persamaan terakhir berlaku karena polinom di dalam kurung berderajat paling tinggi $j-1$. Jadi $P'$ ortogonal terhadap polinom berderajat kurang dari $j-1$ dalam bobot $v_{k+1}$. Untuk $j=1$, turunannya adalah konstanta dan syarat ortogonalitas itu terpenuhi. Pengulangan langkah ini menghasilkan ortogonalitas $P_{j+k}^{(k)}$ terhadap $v_k$. Karena $v_k$ definit positif, setiap polinom tersebut memiliki norma positif.
+\end{proof}
+
+Polinom $Q_{j,k}$ berderajat $j$ dengan koefisien utama $1/j!$. Definisi $Q_{j,k}$ juga memberikan $Q_{j,k}^{(m)}=Q_{j-m,k+m}$ untuk $0\le m\le j$. Pada Hermite, semua $v_k$ sama dengan $u$. Pada Laguerre, parameter menjadi $\alpha+k$. Pada Jacobi, parameternya menjadi $\alpha+k$ dan $\beta+k$.
+
+\begin{proposition}[Bentuk distribusional operator klasik]\label{prop:classical-operator}
+  Dengan notasi Teorema~\ref{thm:derivative-classical}, tuliskan $\psi_k=\psi+k\phi'$ dan $\mathcal L_k q=\phi q''+\psi_k q'$. Untuk $j\ge0$ berlaku
+  \[
+    D(\phi Q_{j,k}' v_k)=\lambda_{j,k} Q_{j,k}v_k,\qquad
+    \lambda_{j,k}=j\left(\frac{j-1}{2}\phi''+\psi_k'\right).
+  \]
+\end{proposition}
+
+\begin{proof}[Bukti]
+  Karena $\{j!\,Q_{j,k}\}_{j\ge0}$ merupakan MOPS terhadap $v_k$, Teorema~\ref{thm:classical-characterization} memberikan $\mathcal L_k Q_{j,k}=\lambda_{j,k} Q_{j,k}$. Aturan hasil kali dan persamaan Pearson bagi $v_k$ kemudian memberi
+  \[
+    D(\phi Q_{j,k}' v_k)
+    =\phi Q_{j,k}''v_k+Q_{j,k}'D(\phi v_k)
+    =(\mathcal L_k Q_{j,k})v_k.
+  \]
+\end{proof}
+
+Untuk bobot positif, tetapkan $h_{j,k}=\|Q_{j,k}\|_{v_k}^2$ dan $\rho_{j,k}=-\lambda_{j,k}$. Dengan mengevaluasi identitas pada Proposisi~\ref{prop:classical-operator} terhadap $Q_{j,k}$ dan memakai $Q_{j,k}'=Q_{j-1,k+1}$, diperoleh rasio norma
+\begin{equation}\label{eq:classical-norm-ratio}
+  h_{j-1,k+1}=\rho_{j,k}h_{j,k},\qquad j\ge1.
+\end{equation}
+Untuk $j\ge1$, substitusi pasangan Pearson menghasilkan
+\[
+  \rho_{j,k}=
+  \begin{cases}
+    2j,                     & \text{Hermite},  \\
+    j,                      & \text{Laguerre}, \\
+    j(j+\alpha+\beta+2k+1), & \text{Jacobi}.
+  \end{cases}
+\]
+Pada $k$ tetap, $\rho_{j,k}$ positif dan meningkat terhadap $j$. Orde pertumbuhannya linear untuk Hermite dan Laguerre serta kuadratik untuk Jacobi.
+
+Menurut \eqref{eq:classical-norm-ratio}, ketika $Q_{j,k}$ diturunkan, norma kuadratnya pada bobot baru menjadi $\rho_{j,k}=-\lambda_{j,k}$ kali norma kuadrat pada bobot semula. Diferensiasi berulang menghasilkan perkalian faktor-faktor tersebut. Dalam bukti Teorema~\ref{thm:weighted-bound}, hasil kali ini digunakan untuk membandingkan suku-suku galat Parseval dari dua orde turunan.
+
+\Needspace{12\baselineskip}
+\section{Proyeksi Ortogonal Klasik}
+
+\subsection{Aproksimasi terbaik dalam norma berbobot}
+
+\begin{definition}[Koefisien Fourier dan proyeksi klasik]\label{def:classical-proj}
+  Untuk $f\in L^2(v_k)$, koefisien Fourier terhadap $Q_{j,k}$ dan jumlah parsialnya adalah
+  \[
+    a_{j,k}(f)=\frac{(f,Q_{j,k})_{v_k}}{h_{j,k}},\qquad
+    S_{n,k}f=\sum_{j=0}^{n}a_{j,k}(f)Q_{j,k}.
+  \]
+\end{definition}
+
+\begin{theorem}[Karakterisasi proyeksi klasik]\label{thm:proj-classical}
+  Untuk $f\in L^2(v_k)$, polinom $S_{n,k}f$ merupakan peminimum tunggal dari $\|f-p\|_{v_k}$ pada $p\in\Pn{n}$. Dengan demikian, $E_{n,v_k}(f)=\|f-S_{n,k}f\|_{v_k}$.
+\end{theorem}
+
+Polinom $S_{n,k}f\in\Pn{n}$ mencapai galat minimum $E_{n,v_k}(f)$, sehingga menunjukkan \textbf{eksistensi} aproksimasi terbaik dalam norma $\|\cdot\|_{v_k}$. \textbf{Ketunggalan} berarti bahwa setiap polinom yang mencapai galat tersebut sama dengan $S_{n,k}f$.
+
+\begin{proof}[Bukti]
+  Untuk $0\le j\le n$, koefisien $a_{j,k}(f)$ membuat $(f-S_{n,k}f,Q_{j,k})_{v_k}=0$. Karena $Q_{0,k},\dots,Q_{n,k}$ adalah basis $\Pn{n}$, residu ortogonal terhadap $S_{n,k}f-p$ bagi setiap $p\in\Pn{n}$. Jadi
+  \[
+    \|f-p\|_{v_k}^2=\|f-S_{n,k}f\|_{v_k}^2+\|S_{n,k}f-p\|_{v_k}^2.
+  \]
+  Minimum dicapai tepat ketika $p=S_{n,k}f$.
+\end{proof}
+
+Untuk bobot Hermite, Laguerre, dan Jacobi, polinom klasik lengkap di $L^2(v_k)$ \cite[Bagian~3]{garcia2024}. Oleh identitas Parseval, galat kuadrat proyeksi adalah jumlah kontribusi koefisien yang indeksnya melebihi $n$,
+\begin{equation}\label{eq:parseval-tail}
+  E_{n,v_k}(f)^2=\sum_{j=n+1}^\infty |a_{j,k}(f)|^2h_{j,k}.
+\end{equation}
+
+\subsection{Diferensiasi jumlah parsial}
+
+Untuk $p_n\in\Pn{n}$, galat bagi turunan orde $m$ dapat diukur dengan dua cara,
+\[
+  \underbrace{\|f^{(m)}-p_n^{(m)}\|_{v_k}}_{\text{norma tetap}}
+  \qquad\text{dan}\qquad
+  \underbrace{\|f^{(m)}-p_n^{(m)}\|_{v_{k+m}}}_{\text{norma bergeser}}.
+\]
+Pada norma tetap, semua orde diukur menggunakan bobot $w_k$. Pada norma bergeser, bobot berubah menjadi $w_{k+m}=\phi^mw_k$. Identitas diferensiasi pada Teorema~\ref{thm:commute} menghasilkan proyeksi terbaik bagi $f^{(m)}$ dalam norma bergeser. Estimasi dalam norma tetap memerlukan perbandingan proyeksi yang terkait dengan bobot berbeda.
+
+\begin{definition}[Ruang Sobolev dengan bobot bergeser]
+  Untuk $r\in\mathbb N_0$, tetapkan
+  \[
+    W_r^2(v_k)=\{f:f^{(m)}\in L^2(v_{k+m}),\ 0\le m\le r\}.
+  \]
+\end{definition}
+
+\begin{lemma}[Perpindahan koefisien ketika diturunkan]\label{lem:fourier-shift}
+  Jika $f\in W_1^2(v_k)$ dan $j\ge1$, maka $a_{j-1,k+1}(f')=a_{j,k}(f)$.
+\end{lemma}
+
+\begin{proof}[Bukti]
+  Identitas $(Q_{j,k}'w_{k+1})'=-\rho_{j,k}Q_{j,k}w_k$ dan integrasi parsial memberikan
+  \[
+    (f',Q_{j-1,k+1})_{v_{k+1}}
+    =(f',Q_{j,k}')_{v_{k+1}}
+    =\rho_{j,k}(f,Q_{j,k})_{v_k}.
+  \]
+  Untuk membenarkan suku batas, fungsi $F=fQ_{j,k}'w_{k+1}$ memiliki turunan integrabel menurut Cauchy--Schwarz dan karenanya memiliki limit di kedua ujung $I$. Jika limit di suatu ujung tak nol, maka $|f|^2w_k$ di sekitar ujung itu dibatasi dari bawah oleh kelipatan positif dari $1/(|Q_{j,k}'|^2\phi^2w_k)$. Integral fungsi terakhir divergen. Di ujung berhingga, $\phi^2w_k$ seorde dengan jarak ke ujung berpangkat $\gamma+2$ dengan $\gamma>-1$, dan $Q_{j,k}'$ terbatas. Di ujung tak berhingga, peluruhan eksponensial $w_k$ mendominasi semua faktor polinomial. Maka kedua limit $F$ nol. Membagi persamaan di atas dengan $h_{j-1,k+1}=\rho_{j,k}h_{j,k}$ membuktikan hasilnya.
+\end{proof}
+
+\begin{theorem}[Diferensiasi proyeksi klasik]\label{thm:commute}
+  Jika $f\in W_r^2(v_k)$ dan $0\le m\le\min\{r,n\}$, maka
+  \[
+    (S_{n,k}f)^{(m)}=S_{n-m,k+m}\bigl(f^{(m)}\bigr).
+  \]
+  Dengan demikian, $\|(f-S_{n,k}f)^{(m)}\|_{v_{k+m}}=E_{n-m,v_{k+m}}(f^{(m)})$.
+\end{theorem}
+
+\begin{proof}[Bukti]
+  Untuk $m\ge1$, penurunan jumlah parsial menghilangkan suku dengan indeks $j<m$. Dengan Teorema~\ref{thm:derivative-classical} dan pemakaian berulang Lemma~\ref{lem:fourier-shift},
+  \[
+    (S_{n,k}f)^{(m)}
+    =\sum_{j=m}^n a_{j,k}(f)Q_{j-m,k+m}
+    =\sum_{\ell=0}^{n-m}a_{\ell,k+m}(f^{(m)})Q_{\ell,k+m}.
+  \]
+  Pernyataan galat mengikuti dari Teorema~\ref{thm:proj-classical}.
+\end{proof}
+
+\begin{example}[Dua norma bagi turunan pada kasus Laguerre]\label{ex:shift}
+  Ambil $f(x)=x^2$ dan $u$ berbobot $e^{-x}$ pada $(0,\infty)$. Karena $Q_{0,0}=1$ dan $Q_{1,0}=x-1$ bernorma satu,
+  \[
+    S_{1,0}f=2+4(x-1)=4x-2.
+  \]
+  Turunan polinom tersebut adalah $4$. Aproksimasi konstan terbaik bagi $f'=2x$ dalam $L^2(v_1)$ adalah
+  \[
+    S_{0,1}f'=\frac{\int_0^\infty 2x\cdot xe^{-x}\,dx}
+    {\int_0^\infty xe^{-x}\,dx}=4.
+  \]
+  Dalam $L^2(u)$, konstanta terbaik adalah $S_{0,0}f'=2$, karena rata-rata diambil dengan bobot $e^{-x}$.
+\end{example}
+
+\subsection{Estimasi dengan norma bergeser}\label{sec:est-shift}
+
+\begin{theorem}[Galat serentak pada bobot bergeser]\label{thm:weighted-bound}
+  Misalkan $f\in W_r^2(v_k)$ dan $0\le m\le r\le n$. Maka
+  \begin{equation}\label{eq:weighted-bound}
+    \|(f-S_{n,k}f)^{(m)}\|_{v_{k+m}}
+    \le
+    \left(\prod_{\ell=m}^{r-1}\rho_{n+1-\ell,k+\ell}\right)^{-1/2}
+    E_{n-r,v_{k+r}}(f^{(r)}).
+  \end{equation}
+  Untuk $m=r$, hasil kali kosong bernilai $1$ dan berlaku kesamaan.
+\end{theorem}
+
+\begin{proof}[Bukti]
+  Dalam jumlah Parseval untuk galat $f^{(m)}$, gunakan indeks $j>n$ yang merujuk orde awal pada $f$. Pemindahan koefisien menunjukkan
+  $a_{j-m,k+m}(f^{(m)})=a_{j-r,k+r}(f^{(r)})$. Pemakaian berulang \eqref{eq:classical-norm-ratio} memberi
+  \[
+    h_{j-r,k+r}=h_{j-m,k+m}\prod_{\ell=m}^{r-1}\rho_{j-\ell,k+\ell}.
+  \]
+  Oleh karena itu, kuadrat galat pada ruas kiri \eqref{eq:weighted-bound} sama dengan
+  \[
+    \sum_{j=n+1}^{\infty}
+    \frac{|a_{j-r,k+r}(f^{(r)})|^2 h_{j-r,k+r}}
+    {\prod_{\ell=m}^{r-1}\rho_{j-\ell,k+\ell}} .
+  \]
+  Setiap faktor di penyebut meningkat terhadap $j$, sehingga dapat dibatasi dari bawah oleh nilainya pada $j=n+1$. Sisa jumlah tersebut adalah $E_{n-r,v_{k+r}}(f^{(r)})^2$ menurut \eqref{eq:parseval-tail}.
+\end{proof}
+
+Bukti ini menggunakan perbandingan norma dalam Teorema~3.5 artikel \cite{garcia2024}. Dengan $k,m,r$ tetap, faktor di depan galat terbaik berorde $n^{(m-r)/2}$ untuk Hermite dan Laguerre, serta $n^{m-r}$ untuk Jacobi. Pangkat ini berasal dari pertumbuhan $\rho_{j,k}$ dan banyaknya faktor $r-m$ pada \eqref{eq:weighted-bound}.
+
+\subsection{Estimasi dengan norma tetap}\label{sec:est-fixed}
+
+Teorema~3.7 artikel memperkirakan galat apabila setiap turunan diukur dalam $L^2(v_k)$. Penggantian norma memerlukan hubungan antara basis yang terkait dengan $v_{k+1}$ dan basis yang terkait dengan $v_k$. Contoh~\ref{ex:shift} memperlihatkan bahwa perpindahan bobot dapat mengubah polinom terbaik.
+
+\begin{theorem}[Estimasi proyeksi klasik dalam norma tetap]\label{thm:fixed-classical}
+  Misalkan $r\ge1$, $n>r$, $f\in H^r(v_k)$, dan $f'\in W_r^2(v_{k+1})$, dengan $f^{(r)}\in L^2(v_{k+r-1})$ agar galat pada ruas kanan terdefinisi. Dalam kondisi $k\ge1$ untuk Hermite, $\alpha+k>0$ untuk Laguerre, atau $\alpha+k,\beta+k\ge1$ untuk Jacobi, artikel memberikan
+  \begin{equation}\label{eq:fixed-classical}
+    \|(f-S_{n,k}f)^{(m)}\|_{v_k}
+    \le C\frac{\rho_{n,k}^{\,m/2}}{\rho_{n-r,k+r-1}^{\,(r-1)/2}}
+    E_{n-r,v_{k+r-1}}(f^{(r)}),\quad 0\le m\le r.
+  \end{equation}
+  Konstanta $C$ bebas dari $f$ dan $n$.
+\end{theorem}
+
+Pada Hermite, $\phi=1$, sehingga semua ruang berbobot $L^2(v_k)$ berimpit. Estimasi \eqref{eq:weighted-bound} langsung berlaku dalam norma tetap. Pada Laguerre dan Jacobi, pembuktian artikel memperkirakan selisih antara $S_{n-1,k}(f')$ dan $S_{n-1,k+1}(f')$. Dengan Teorema~\ref{thm:commute}, galat turunan dapat ditulis sebagai jumlah
+\[
+  f'-(S_{n,k}f)'
+  =\bigl(f'-S_{n-1,k}f'\bigr)
+  +\bigl(S_{n-1,k}f'-S_{n-1,k+1}f'\bigr).
+\]
+Suku pertama adalah residu proyeksi dalam bobot $v_k$. Suku kedua mengukur perubahan proyeksi ketika bobot diganti dan menjadi bagian utama estimasi pada \eqref{eq:fixed-classical}.
+
+\section{Polinom Ortogonal Sobolev Diskret--Kontinu}
+
+\subsection{Data di titik interpolasi dan hasil kali dalam}
+
+\begin{example}[Hasil kali dalam Sobolev pada satu titik]
+  Ambil $0\in I$ sebagai satu-satunya titik interpolasi, dengan $\nu_1=0$ dan $d_1=N=1$. Untuk $f,g\in H^1(u)$, hasil kali dalam yang sesuai adalah
+  \[
+    (f,g)_{\mathrm S}=f(0)g(0)+\int_I f'(x)g'(x)w(x)\,dx.
+  \]
+  Bagian diskret memakai nilai fungsi di titik $0$. Bagian kontinu memakai turunan pertama pada seluruh interval. Jika $(f,f)_{\mathrm S}=0$, maka $f'=0$ hampir di mana-mana sehingga $f$ konstan, dan nilai $f(0)=0$ menentukan bahwa konstanta itu nol.
+\end{example}
+
+Pilih titik $\nu_1<\cdots<\nu_s$ dan bilangan bulat positif $d_1,\dots,d_s$. Tetapkan
+\[
+  N=\sum_{i=1}^{s}d_i,\qquad
+  \varphi(x)=\prod_{i=1}^{s}(x-\nu_i)^{d_i}.
+\]
+Di titik $\nu_i$, data yang dipertahankan mencakup nilai fungsi dan turunannya sampai orde $d_i-1$. Seluruh data berjumlah $N$. Pada bentuk umum, matriks $\Lambda$ membobotkan hasil kali dalam antara data-data tersebut, sedangkan bagian kontinu memakai turunan orde $N$.
+
+\begin{definition}[Vektor data dan hasil kali dalam Sobolev]\label{def:sobolev-product}
+  Misalkan $\Data f\in\mathbb R^N$ adalah vektor kolom dengan entri
+  \[
+    (\Data f)_{i,j}=\frac{f^{(j)}(\nu_i)}{j!},
+    \qquad 1\le i\le s,\quad 0\le j<d_i,
+  \]
+  yang diurutkan menurut $i$ dan kemudian $j$. Untuk matriks simetris definit positif $\Lambda\in\mathbb R^{N\times N}$, hasil kali dalam Sobolev diskret--kontinu adalah
+  \[
+    (f,g)_{\mathrm S}
+    =(\Data f)^\top\Lambda\,\Data g+(f^{(N)},g^{(N)})_u .
+  \]
+  Bentuk ini digunakan untuk fungsi di $H^N(u)$ yang memiliki data $\Data f$ dan $\Data g$.
+\end{definition}
+
+Suku kontinu mengukur turunan orde $N$. Jika $(f,f)_{\mathrm S}=0$, maka $f^{(N)}=0$ dan $\Data f=0$. Syarat pertama menjadikan $f$ polinom berderajat paling tinggi $N-1$. Syarat kedua membuatnya habis dibagi $\varphi$, yang berderajat $N$. Karena itu $f=0$, sehingga hasil kali dalam tersebut definit positif.
+
+\begin{definition}[Interpolan Hermite]\label{def:hermite-interp}
+  Interpolan Hermite $\HermInterp f$ adalah polinom di $\Pn{N-1}$ yang memenuhi $\Data(\HermInterp f)=\Data f$, yaitu
+  \[
+    (\HermInterp f)^{(j)}(\nu_i)=f^{(j)}(\nu_i),
+    \qquad 1\le i\le s,\quad 0\le j<d_i.
+  \]
+\end{definition}
+
+Pemetaan $\Data:\Pn{N-1}\to\mathbb R^N$ injektif karena polinom yang memiliki data nol habis dibagi $\varphi$. Kedua ruang berdimensi $N$, sehingga pemetaan tersebut bijektif. Ini membuktikan keberadaan dan ketunggalan interpolan untuk setiap vektor data. Untuk satu titik $\theta$ dengan multiplisitas $N$, interpolan Hermite adalah polinom Taylor orde $N-1$ yang berpusat di $\theta$.
+
+\subsection{Konstruksi basis ortogonal}
+
+Pilih $\theta\in[\nu_1,\nu_s]$. Untuk polinom $g$, integral berulang diberikan oleh
+\begin{equation}\label{eq:repeated-integral}
+  (\IterInt g)(x)=\frac{1}{(N-1)!}\int_\theta^x(x-t)^{N-1}g(t)\,dt.
+\end{equation}
+Polinom $\IterInt g$ memenuhi $(\IterInt g)^{(N)}=g$ dan seluruh turunannya yang berorde kurang dari $N$ bernilai nol di $\theta$. Untuk $n\ge N$, artikel menotasikan $\IterInt Q_{n-N,0}$ sebagai $Q_{n,-N}$.
+
+Untuk $n\ge N$, integral berulang $B_n=\IterInt Q_{n-N,0}$ sudah memberikan $B_n^{(N)}=Q_{n-N,0}$. Kurangkan interpolan Hermite dari $B_n$ dan tetapkan
+\begin{equation}\label{eq:high-basis}
+  q_n=B_n-\HermInterp B_n.
+\end{equation}
+Karena $\Data(\HermInterp B_n)=\Data B_n$, diperoleh $\Data q_n=0$. Interpolan itu berderajat paling tinggi $N-1$, sehingga $q_n^{(N)}$ tetap sama dengan $Q_{n-N,0}$. Jadi penambahan kelipatan $q_n$ pada suatu interpolan mempertahankan data titiknya, sementara turunan orde $N$ memakai basis ortogonal klasik. Bagian basis berderajat kurang dari $N$ ditentukan oleh hasil kali dalam pada vektor data.
+
+\begin{theorem}[Basis Sobolev dari integral berulang]\label{thm:sobolev-basis}
+  Untuk $n\ge N$, polinom $q_n$ pada \eqref{eq:high-basis} berderajat $n$, memenuhi $\Data q_n=0$ dan $q_n^{(N)}=Q_{n-N,0}$, serta memiliki norma kuadrat $(q_n,q_n)_{\mathrm S}=h_{n-N,0}$. Untuk melengkapi basis, definisikan
+  \[
+    \boldsymbol b(x)=(1,x-\theta,\ldots,(x-\theta)^{N-1})^\top,
+    \qquad M_{(i,j),m}=\frac{1}{j!}
+    \left.\frac{d^j}{dx^j}(x-\theta)^m\right|_{x=\nu_i},
+    \quad 0\le m<N .
+  \]
+
+  \begin{enumerate}[leftmargin=*,label=(\alph*)]
+    \item Untuk $\Lambda=(M^{-1})^\top M^{-1}$, basis di bawah orde $N$ diberikan oleh $q_m=(x-\theta)^m$ untuk $0\le m<N$.
+    \item Untuk $\Lambda$ yang telah ditentukan, faktorkan $M^\top\Lambda M=CC^\top$ dengan $C$ segitiga bawah dan diagonal positif. Vektor polinom berorde rendah adalah $(\widetilde q_0,\ldots,\widetilde q_{N-1})^\top=C^{-1}\boldsymbol b$. Untuk $n\ge N$ digunakan $\widetilde q_n=q_n$.
+  \end{enumerate}
+  Polinom berderajat kurang dari $N$ pada masing-masing basis memiliki norma satu.
+\end{theorem}
+
+\begin{proof}[Bukti]
+  Karena $B_n$ berderajat $n\ge N$ dan interpolannya berderajat paling tinggi $N-1$, berlaku $\deg q_n=n$. Dengan sifat $\Data q_n=0$ dan $q_n^{(N)}=Q_{n-N,0}$, untuk $m,n\ge N$ diperoleh
+  \[
+    (q_m,q_n)_{\mathrm S}
+    =(Q_{m-N,0},Q_{n-N,0})_u=h_{n-N,0}\delta_{mn}.
+  \]
+  Hasil kali dalam polinom $q_n$ dengan setiap polinom di $\Pn{N-1}$ juga nol, sebab $\Data q_n=0$ dan polinom di $\Pn{N-1}$ memiliki turunan orde $N$ nol.
+
+  Matriks $M$ merepresentasikan $\Data$ pada basis $\boldsymbol b$ dan invertibel menurut ketunggalan interpolasi. Matriks Gram untuk $\boldsymbol b$ adalah $M^\top\Lambda M$. Pada pilihan (a) matriks Gram sama dengan identitas. Pada pilihan (b), matriks Gram dari basis baru adalah $C^{-1}(CC^\top)(C^{-1})^\top=I_N$. Karena $C^{-1}$ segitiga bawah berdiagonal tak nol, $\deg\widetilde q_m=m$.
+\end{proof}
+
+Kedua pilihan basis di atas merangkum Teorema~4.1 dan 4.3 dalam artikel \cite{garcia2024}. Entri matriks $M$ bernilai $\binom{m}{j}(\nu_i-\theta)^{m-j}$ saat $m\ge j$ dan nol saat $m<j$. Matriks tersebut menyandikan perpindahan antara koefisien pada basis pangkat dan data turunan di titik-titik interpolasi.
+
+\section{Proyeksi Sobolev dan Aproksimasi Serentak}
+
+\subsection{Ekspansi, interpolasi, dan aproksimasi turunan tertinggi}
+
+Untuk salah satu basis ortogonal Sobolev $\{q_j\}$ di atas, jumlah parsial Fourier Sobolev adalah
+\[
+  S_n^N f
+  =\sum_{j=0}^n\frac{(f,q_j)_{\mathrm S}}{(q_j,q_j)_{\mathrm S}}q_j.
+\]
+Untuk $j\ge N$, koefisiennya adalah $a_{j-N,0}(f^{(N)})$, sebab $\Data q_j=0$. Untuk basis pangkat pada Teorema~\ref{thm:sobolev-basis}(a), vektor koefisien berorde rendah adalah $M^{-1}\Data f$. Dengan demikian, kontribusi dari $q_0,\dots,q_{N-1}$ merupakan interpolan $\HermInterp f$. Dalam kasus (b), vektor koefisien pada basis baru adalah $C^\top M^{-1}\Data f$ dan menghasilkan interpolan yang sama.
+
+Pemenuhan interpolasi berarti nilai fungsi dan turunan yang ditentukan pada titik-titik terpilih dipenuhi secara eksak. Optimalitas proyeksi menyangkut norma Sobolev diskret--kontinu, yang menggabungkan galat data titik dan galat turunan orde $N$. Estimasi galat simultan kemudian memberi batas bagi galat setiap orde turunan dari polinom yang sama. Untuk orde selain $N$, batas tersebut diperoleh melalui ketaksamaan tambahan.
+
+\begin{theorem}[Karakterisasi proyeksi Sobolev]\label{thm:sobolev-proj}
+  Misalkan $f\in H^N(u)$ memiliki semua data interpolasi dan $n\ge N$. Polinom $p_n=S_n^N f$ adalah satu-satunya polinom di $\Pn{n}$ yang memenuhi
+  \begin{equation}\label{eq:projection-data}
+    \Data p_n=\Data f,\qquad
+    p_n^{(N)}=S_{n-N,0}\bigl(f^{(N)}\bigr).
+  \end{equation}
+  Secara eksplisit,
+  \begin{equation}\label{eq:sobolev-explicit}
+    p_n=\HermInterp f+
+    (\operatorname{Id}-\HermInterp)\IterInt
+    S_{n-N,0}\bigl(f^{(N)}\bigr).
+  \end{equation}
+  Polinom ini meminimumkan $\|f-p\|_{\mathrm S}=\sqrt{(f-p,f-p)_{\mathrm S}}$ pada $p\in\Pn{n}$.
+\end{theorem}
+
+Rumus \eqref{eq:sobolev-explicit} menunjukkan \textbf{eksistensi} aproksimasi terbaik dalam norma Sobolev diskret--kontinu. \textbf{Ketunggalan} diperoleh karena setiap peminimum memenuhi kedua syarat pada \eqref{eq:projection-data}, yang bersama-sama menentukan satu polinom.
+
+\begin{proof}[Bukti]
+  Untuk setiap pasangan $(\boldsymbol y,g)\in\mathbb R^N\times\Pn{n-N}$, terdapat polinom $p\in\Pn{n}$ dengan $\Data p=\boldsymbol y$ dan $p^{(N)}=g$. Caranya adalah mengambil $\IterInt g$, kemudian menambahkan polinom di $\Pn{N-1}$ yang memiliki data $\boldsymbol y-\Data(\IterInt g)$. Polinom tambahan unik berdasarkan Definisi~\ref{def:hermite-interp}.
+
+  Di dalam $\|f-p\|_{\mathrm S}^2$, suku diskret diperkecil dengan memilih $\boldsymbol y=\Data f$. Secara terpisah, suku kontinu diperkecil dengan memilih $g=S_{n-N,0}(f^{(N)})$ menurut Teorema~\ref{thm:proj-classical}. Kedua peminimum tunggal, sehingga memberikan \eqref{eq:projection-data}. Polinom \eqref{eq:sobolev-explicit} memenuhi kedua syarat tersebut. Jumlah parsial Fourier Sobolev juga merupakan proyeksi ortogonal pada $\Pn{n}$ dan oleh karena ketunggalan sama dengan polinom itu.
+\end{proof}
+
+Rumus \eqref{eq:sobolev-explicit} menegaskan keterkaitan antara dua konstruksi pada Bagian~4 dan kesimpulan Lemma~5.1--5.2 dalam artikel. Selama titik dan multiplisitasnya sama, hasil proyeksi untuk $n\ge N$ ditentukan oleh \eqref{eq:projection-data} dan karenanya sama untuk setiap $\Lambda$ definit positif. Untuk $n=N-1$, jumlah parsial adalah $\HermInterp f$.
+
+\begin{algorithm}[Konstruksi polinom aproksimasi Sobolev]
+  \begin{enumerate}[leftmargin=*]
+    \item Tentukan $\HermInterp f$ dari nilai $f^{(j)}(\nu_i)$ untuk $0\le j<d_i$.
+    \item Proyeksikan $f^{(N)}$ ke $\Pn{n-N}$ dalam $L^2(u)$ untuk memperoleh $g_n=S_{n-N,0}(f^{(N)})$.
+    \item Hitung $B_n=\IterInt g_n$ dan ambil $p_n=\HermInterp f+B_n-\HermInterp B_n$.
+  \end{enumerate}
+\end{algorithm}
+
+\subsection{Batas untuk berbagai orde turunan}\label{sec:main-estimate}
+
+Dari \eqref{eq:projection-data}, galat untuk orde $N$ diketahui secara tepat. Untuk orde $m\ge N$ dan $f\in H^m(u)$, berlaku
+\begin{align}
+  \|(f-p_n)^{(N)}\|_u
+   & = E_{n-N,u}(f^{(N)}),\label{eq:exact-top}                                  \\
+  (f-p_n)^{(m)}
+   & = \bigl(f^{(N)}-S_{n-N,0}(f^{(N)})\bigr)^{(m-N)}.\label{eq:high-reduction}
+\end{align}
+Untuk $m<N$, residu $e=f-p_n$ memenuhi $\Data e=0$. Tuliskan $V_0=\{z\in H^N(u):\Data z=0\}$ untuk subruang dengan data interpolasi nol.
+
+Langkah dualitas Aubin--Nitsche pada artikel dimulai dari $\|e\|_u=\sup_{\|h\|_u=1}|(h,e)_u|$. Untuk setiap $h$, masalah dual mencari $g_h\in V_0$ sehingga
+\[
+  (g_h^{(N)},z^{(N)})_u=(h,z)_u,\qquad z\in V_0 .
+\]
+Teorema representasi Riesz memberikan penyelesaian jika $V_0$ lengkap terhadap norma $\|z^{(N)}\|_u$ dan ruas kanan kontinu terhadap norma tersebut. Dengan mengambil $z=e$, Cauchy--Schwarz memberi $|(h,e)_u|\le\|g_h^{(N)}\|_u\|e^{(N)}\|_u$. Batas $\|g_h^{(N)}\|_u\le C\|h\|_u$ kemudian menghubungkan galat fungsi dengan galat turunan orde $N$ \cite[Persamaan~(5.1)--(5.4)]{garcia2024}.
+
+Untuk orde menengah, ketaksamaan Landau--Kolmogorov mengendalikan turunan orde $m$ melalui orde nol dan $N$. Jika $F:[0,\infty)\to L^2(u)$ berkelas $C^N$ dengan $F$ dan $F^{(N)}$ terbatas, maka
+\[
+  \|F^{(m)}\|_\infty\le C_{m,N}\|F\|_\infty^{\,1-m/N}
+  \|F^{(N)}\|_\infty^{\,m/N},
+  \qquad 1\le m<N,
+\]
+dengan $\|F\|_\infty=\sup_{t\ge0}\|F(t)\|_u$ \cite[Persamaan~(5.6)]{garcia2024}. Penerapannya pada $F(t)(x)=e(x+t)$ memerlukan diferensiabilitas $F$ serta batas norma operator translasi yang seragam pada ruang berbobot yang digunakan. Dalam keadaan tersebut, ketaksamaan ini mengendalikan $\|e^{(m)}\|_u$ melalui $\|e\|_u$ dan $\|e^{(N)}\|_u$.
+
+\begin{theorem}[Batas galat simultan dalam artikel]\label{thm:main-estimate}
+  Teorema~5.3 dan 5.4 dalam \cite{garcia2024} memberikan batas berikut untuk $r\ge N+1$, $n>r$, $f\in H^r(u)$ dengan data interpolasi yang terdefinisi, serta $f^{(r)}\in L^2(v_{r-N-1})$:
+  \begin{equation}\label{eq:main-estimate}
+    \|(f-S_n^N f)^{(m)}\|_u
+    \le C\frac{\rho_{n-N,0}^{\,\eta_m/2}}
+    {\rho_{n-r,r-N-1}^{\,(r-N-1)/2}}
+    E_{n-r,v_{r-N-1}}(f^{(r)}),
+    \qquad
+    \eta_m=
+    \begin{cases}
+      m-N, & N\le m\le r, \\
+      N,   & 0\le m<N .
+    \end{cases}
+  \end{equation}
+  Parameter yang dicantumkan adalah $\alpha>-1$ untuk Laguerre dan $\alpha,\beta\ge0$ untuk Jacobi. Untuk Hermite tidak ada parameter bobot. Konstanta $C$ bebas dari $f$ dan $n$.
+\end{theorem}
+
+Identitas \eqref{eq:high-reduction} mereduksi rentang $m\ge N$ menjadi estimasi proyeksi klasik untuk $g=f^{(N)}$. Dalam rentang ini, orde diferensiasi proyeksi adalah $m-N$, derajat proyeksi ialah $n-N$, dan orde regularitas yang dipakai adalah $r-N$. Substitusi tersebut menjelaskan indeks $n-r$ dan $r-N-1$ pada \eqref{eq:main-estimate}. Penerapan langsung \eqref{eq:fixed-classical} juga memerlukan hipotesis ruang dan parameter untuk proyeksi klasik dengan $k=0$. Untuk Hermite, \eqref{eq:weighted-bound} dapat diterapkan langsung kepada $g$ karena semua bobot bergeser berimpit dengan $u$.
+
+Untuk $m<N$, skema dualitas dan ketaksamaan orde menengah di atas digunakan untuk memindahkan pengendalian dari turunan orde $N$ ke orde yang lebih rendah. Akibat~\ref{cor:legendre-low} memperlihatkan pengendalian langsung dengan integral berulang pada bobot Legendre.
+
+Jika $r,m,N$ tetap, faktor pada \eqref{eq:main-estimate} berskala $n^{(\eta_m-r+N+1)/2}$ untuk Hermite dan Laguerre, serta $n^{\eta_m-r+N+1}$ untuk Jacobi. Faktor tersebut mengalikan galat terbaik bagi $f^{(r)}$ pada bobot $v_{r-N-1}$. Untuk $r=N+1$, bobot pada galat terbaik sama dengan $u$.
+
+\begin{corollary}[Pengendalian galat orde rendah pada bobot Legendre]\label{cor:legendre-low}
+  Ambil $w=1$ pada $(-1,1)$ dan titik interpolasi di $[-1,1]$. Jika $f\in H^N(u)$ dan $n\ge N$, maka untuk $0\le m<N$ ada konstanta $C_m$, yang hanya bergantung pada $N$, titik interpolasi, dan multiplisitasnya, sehingga
+  \[
+    \|(f-p_n)^{(m)}\|_u\le C_m E_{n-N,u}(f^{(N)}).
+  \]
+\end{corollary}
+
+\begin{proof}[Bukti]
+  Misalkan $e=f-p_n$ dan $g=e^{(N)}$. Rumus \eqref{eq:repeated-integral} juga terdefinisi bagi $g\in L^2(-1,1)$. Karena $\Data e=0$, berlaku $e=(\operatorname{Id}-\HermInterp)\IterInt g$. Untuk $m<N$, Cauchy--Schwarz pada \eqref{eq:repeated-integral} memberi
+  \[
+    |(\IterInt g)^{(m)}(x)|
+    \le
+    \frac{|x-\theta|^{\,N-m-1/2}}
+    {(N-m-1)!\sqrt{2(N-m)-1}}\|g\|_u,\qquad -1\le x\le1.
+  \]
+  Karena $|x-\theta|\le2$, ruas kanan dibatasi oleh kelipatan $\|g\|_u$ yang seragam terhadap $x$. Tiap entri dari $\Data(\IterInt g)$ juga memenuhi batas tersebut. Interpolasi $\HermInterp$ memetakan vektor data melalui suatu matriks tetap ke koefisien polinom. Akibatnya, $\|(\HermInterp\IterInt g)^{(m)}\|_u\le C\|g\|_u$. Menggabungkan kedua batas dan memakai \eqref{eq:exact-top} memberikan hasilnya.
+\end{proof}
+
+\section{Contoh Laguerre}
+
+\subsection{Data interpolasi dan basis Sobolev}
+
+Dalam Bagian~6 artikel, fungsional Laguerre $u_a$ diberikan oleh bobot $x^ae^{-x}$ pada $(0,\infty)$ untuk $a>-1$. Untuk $\alpha=0$, bentuk Sobolev dalam contoh memakai $u=u_3$ pada bagian kontinu. Contoh memilih dua data pada titik ujung $0$, yaitu $f(0)$ dan $f'(0)$, serta satu data pada titik interior $1$, yaitu $f(1)$. Karena itu, $\nu_1=0$ memiliki multiplisitas $d_1=2$, sedangkan $\nu_2=1$ memiliki multiplisitas $d_2=1$. Jumlah ketiga syarat menentukan $N=d_1+d_2=3$ dan $\varphi(x)=x^2(x-1)$. Ketiga data tersebut menentukan satu interpolan berderajat paling tinggi dua, yang digunakan untuk menetapkan tiga konstanta integrasi setelah turunan orde tiga diproyeksikan.
+
+\begin{example}[Interpolasi pada titik $0$ dan $1$]\label{ex:lag-interp}
+  Dengan $\theta=0$, data interpolasi ialah $\Data f=(f(0),f'(0),f(1))^\top$. Untuk polinom $a+bx+cx^2$, ketiga data itu berturut-turut adalah $a$, $b$, dan $a+b+c$. Maka
+  \[
+    \HermInterp f(x)=f(0)(1-x^2)+f'(0)(x-x^2)+f(1)x^2.
+  \]
+  Dalam basis $(1,x,x^2)$, matriks data dan pilihan matriks Sobolev pada Teorema~\ref{thm:sobolev-basis}(a) adalah
+  \[
+    M=\begin{pmatrix}
+      1 & 0 & 0 \\
+      0 & 1 & 0 \\
+      1 & 1 & 1
+    \end{pmatrix},
+    \qquad
+    \Lambda=(M^{-1})^\top M^{-1}
+    =\begin{pmatrix}
+      2  & 1  & -1 \\
+      1  & 2  & -1 \\
+      -1 & -1 & 1
+    \end{pmatrix}.
+  \]
+\end{example}
+
+Untuk $u=u_3$, rumus Laguerre monik pada artikel, setelah dibagi dengan $j!$, memberikan polinom dan norma
+\[
+  Q_{j,0}(x)=\sum_{\ell=0}^j(-1)^{j+\ell}
+  \binom{j+3}{j-\ell}\frac{x^\ell}{\ell!},
+  \qquad
+  h_{j,0}=\frac{(j+3)!}{j!}.
+\]
+Jika $B_j=\mathcal I_{0,3}Q_{j,0}$, maka $B_j(0)=B_j'(0)=0$. Contoh~\ref{ex:lag-interp} menghasilkan $\HermInterp B_j(x)=B_j(1)x^2$. Polinom Sobolev berderajat $j+3$ adalah $B_j(x)-B_j(1)x^2$, sedangkan polinom berderajat $0$, $1$, dan $2$ adalah $1$, $x$, dan $x^2$.
+
+\subsection{Aproksimasi fungsi eksponensial}
+
+\begin{example}[Perhitungan proyeksi berderajat tiga]\label{ex:laguerre3}
+  Untuk $f(x)=x^2e^{-x}$ diperoleh
+  \[
+    f(0)=f'(0)=0,\quad f(1)=e^{-1},\qquad
+    f^{(3)}(x)=(-x^2+6x-6)e^{-x}.
+  \]
+  Jadi $\HermInterp f=e^{-1}x^2$. Untuk $n=3$, proyeksi $f^{(3)}$ pada konstanta dalam $L^2(u_3)$ ialah
+  \[
+    g_3
+    =\frac{\int_0^\infty (-x^2+6x-6)x^3e^{-2x}\,dx}
+    {\int_0^\infty x^3e^{-x}\,dx}
+    =\frac{-5!/2^6+6\cdot4!/2^5-6\cdot3!/2^4}{3!}
+    =\frac1{16}.
+  \]
+  Integral berulangnya ialah $\mathcal I_{0,3}g_3=x^3/96$. Interpolan dari integral ini adalah $x^2/96$. Maka
+  \begin{equation}\label{eq:p3}
+    p_3(x)=e^{-1}x^2+\frac{x^3-x^2}{96}.
+  \end{equation}
+  Substitusi langsung memberi $p_3(0)=p_3'(0)=0$, $p_3(1)=e^{-1}$, dan $p_3^{(3)}=1/16$.
+\end{example}
+
+Untuk derajat $n\ge3$, rumus yang sama menghasilkan
+\[
+  p_n(x)=e^{-1}x^2+
+  \sum_{j=0}^{n-3}
+  \frac{(f^{(3)},Q_{j,0})_{u_3}}{h_{j,0}}
+  \bigl(B_j(x)-B_j(1)x^2\bigr).
+\]
+Setiap bagian dari jumlah memenuhi data homogen di $0$ dan $1$, sehingga peningkatan derajat tetap mempertahankan ketiga data interpolasi.
+
+Tabel~\ref{tab:laguerre-errors} memuat galat absolut fungsi dan turunannya pada beberapa derajat. Norma $u_0$ dipakai untuk $m=0,1,2$, sebagaimana pada pembilang rasio dalam Tabel~2 artikel. Kolom orde tiga memakai norma $u_3$ yang diminimumkan oleh proyeksi. Perhitungan dapat dilakukan dengan mengembangkan kuadrat selisih dan memakai $\int_0^\infty x^\ell e^{-bx}\,dx=\ell!/b^{\ell+1}$ untuk $b>0$ dan $\ell\ge0$ bulat.
+
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}rcccc@{}}
+    \toprule
+    $n$                   & $\|f-p_n\|_{u_0}$             & $\|f'-p_n'\|_{u_0}$ &
+    $\|f''-p_n''\|_{u_0}$ & $\|f^{(3)}-p_n^{(3)}\|_{u_3}$                                                   \\
+    \midrule
+    3                     & $1{,}887327$                  & $1{,}110768$        & ${,}899816$ & ${,}500910$ \\
+    6                     & $1{,}649443$                  & ${,}970282$         & ${,}797472$ & ${,}460535$ \\
+    10                    & ${,}476553$                   & ${,}281495$         & ${,}262485$ & ${,}185149$ \\
+    15                    & ${,}048210$                   & ${,}028625$         & ${,}031632$ & ${,}025385$ \\
+    20                    & ${,}003477$                   & ${,}002071$         & ${,}002624$ & ${,}002241$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Galat absolut untuk $f(x)=x^2e^{-x}$ dengan tiga syarat interpolasi.}
+  \label{tab:laguerre-errors}
+\end{table}
+
+\section{Kesimpulan}
+
+Sifat Pearson menghubungkan diferensiasi polinom ortogonal klasik dengan perubahan bobot dari $v_k$ ke $v_{k+1}$. Karena itu, proyeksi klasik memberi aproksimasi terbaik bagi turunan di bawah bobot yang sesuai dengan orde turunannya. Konstruksi Sobolev memasangkan proyeksi klasik bagi $f^{(N)}$ dengan interpolan Hermite untuk mempertahankan $N$ data fungsi dan turunannya. Polinom yang dihasilkan memenuhi data tersebut secara eksak dan mencapai galat terbaik $E_{n-N,u}(f^{(N)})$ pada turunan orde $N$.
+
+\renewcommand{\refname}{Daftar Pustaka}
+\phantomsection
+\addcontentsline{toc}{section}{Daftar Pustaka}
+\begin{thebibliography}{9}
+  \bibitem{garcia2024}
+  J.~C.~Garc\'ia-Ardila dan M.~E.~Marriaga.
+  \newblock Approximation by polynomials in Sobolev spaces associated with classical moment functionals.
+  \newblock \emph{Numerical Algorithms}, 95, 285--318, 2024.
+  \newblock DOI \href{https://doi.org/10.1007/s11075-023-01572-3}{10.1007/s11075-023-01572-3}.
+  \bibitem{fahim2026}
+  K.~Fahim.
+  \newblock \emph{Teori Aproksimasi}.
+  \newblock Departemen Matematika, Institut Teknologi Sepuluh Nopember, 2026.
+
+\end{thebibliography}
+
+\end{document}

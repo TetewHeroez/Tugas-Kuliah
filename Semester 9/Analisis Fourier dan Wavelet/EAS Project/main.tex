@@ -1,0 +1,1248 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+
+\usepackage[table,svgnames,dvipsnames]{xcolor}
+\usepackage[main=indonesian,english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=2cm,
+    bottom=2cm,
+    left=2.5cm,
+    right=2cm]{geometry}
+\usepackage{caption}
+\usepackage{mathpazo}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{tikz,pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{eso-pic}
+\usepackage{tabularx}
+\usepackage{transparent}
+
+\usepackage{titlesec}
+\usepackage{csquotes}
+\DeclareQuoteAlias{english}{indonesian}
+\usepackage[backend=biber,style=numeric,sorting=none,natbib=true,doi=true,isbn=false,url=true,urldate=iso,seconds=true,maxbibnames=99]{biblatex}
+\addbibresource{references.bib}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage[version=3]{mhchem}
+\usepackage{derivative}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-digits=none, print-zero-integer=true}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{etoolbox}
+\usepackage{answers}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage{listings} % tambahan: untuk lampiran kode Python
+\lstdefinestyle{pythonstyle}{language=Python, basicstyle=\ttfamily\small, numbers=left, numberstyle=\tiny, stepnumber=1, numbersep=5pt, showstringspaces=false, tabsize=4, breaklines=true, frame=single, keywordstyle=\color{blue}\bfseries, commentstyle=\color{gray}\itshape, stringstyle=\color{red}}
+
+\definecolor{utama}{HTML}{17476A}
+\definecolor{aksen}{HTML}{C56228}
+\definecolor{muda}{HTML}{EAF3F8}
+\definecolor{lembut}{HTML}{FFF3E8}
+\newcommand{\sen}[1]{\textcolor{aksen}{\textbf{#1}}}
+\hypersetup{colorlinks=true,linkcolor=utama,citecolor=utama,urlcolor=utama,
+  pdftitle={Analisis Wavelet Daubechies db3 pada Model MFDL Terlatih},
+  pdfsubject={Proyek Analisis Fourier dan Wavelet}}
+% ============================================================
+% SECTION FORMAT
+% ============================================================
+\newcommand{\rt}{\sqrt{2}}
+\makeatletter
+\def\@seccntformat#1{%
+    \color{purple}\S\csname the#1\endcsname\space
+}
+\makeatother
+
+% ============================================================
+% COUNTERS FOR HINTS
+% ============================================================
+
+\newcounter{hindex}
+\setcounter{hindex}{0}
+
+\newcounter{hintcounter}
+\setcounter{hintcounter}{0}
+
+\newcommand{\addhint}[1]{%
+    \stepcounter{hintcounter}%
+    \ref{hint:\thehintcounter}%
+    \expandafter\gdef
+    \csname hintlist\thehintcounter\endcsname{#1}%
+}
+
+\newcommand{\gethint}[1]{%
+    \item \csname hintlist#1\endcsname
+    \label{hint:#1}%
+}
+
+\newenvironment{hint}
+{\footnotesize\normalfont\textbf{Petunjuk}:}
+{\hspace{-0.5ex}}
+
+% ============================================================
+% MISCELLANEOUS COMMANDS
+% ============================================================
+
+\providecommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\providecommand{\ceiling}[1]{\left\lceil #1\right\rceil}
+\providecommand{\ol}{\overline}
+\providecommand{\abs}[1]{\left\lvert #1\right\rvert}
+\providecommand{\sfracpart}[1]{\{#1\}}
+
+% ============================================================
+% OPERATORS
+% ============================================================
+
+\providecommand{\cis}{\operatorname{cis}}
+\providecommand{\lcm}{\operatorname{lcm}}
+\providecommand{\ord}{\operatorname{ord}}
+
+% ============================================================
+% INEQUALITIES
+% ============================================================
+
+\newcommand{\sym}[1]{\displaystyle{\sum_{\mathrm{sym}} #1}}
+\newcommand{\cyc}[1]{\displaystyle{\sum_{\mathrm{cyc}} #1}}
+\newcommand{\cycprod}{\prod_{\mathrm{cyc}}}
+\newcommand{\symprod}{\prod_{\mathrm{sym}}}
+
+% ============================================================
+% MATH SYMBOLS
+% ============================================================
+
+\providecommand{\ZZ}{\mathbb{Z}}
+\providecommand{\NN}{\mathbb{N}}
+\providecommand{\QQ}{\mathbb{Q}}
+\providecommand{\RR}{\mathbb{R}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\dg}{^{\circ}}
+\providecommand{\dang}{\measuredangle}
+\providecommand{\then}{\Longrightarrow}
+
+\providecommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\providecommand{\fracpart}[1]{\left\{ #1 \right\}}
+
+% ============================================================
+% ADDITIONAL ENVIRONMENTS
+% ============================================================
+
+\newenvironment{soln}
+{\begin{proof}[Solusi.]}
+{\end{proof}}
+
+\newlist{walk}{enumerate}{3}
+\setlist[walk]{label=\bfseries (\alph*)}
+
+\newenvironment{walkthrough}
+{\noindent\textbf{\color{green!40!black}Alur.}}
+{}
+
+% ============================================================
+% THEOREM BOX STYLES
+% ============================================================
+
+\mdfdefinestyle{mdbluebox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=teal,
+    backgroundcolor=TealBlue!5
+}
+
+\mdfdefinestyle{mdredbox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=RawSienna,
+    backgroundcolor=Salmon!5
+}
+
+\mdfdefinestyle{mdgreenbox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=ForestGreen,
+    backgroundcolor=ForestGreen!5
+}
+
+\mdfdefinestyle{mdpurplebox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=2pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=red!50!blue,
+    backgroundcolor=red!50!blue!5
+}
+
+\mdfdefinestyle{mdblackbox}{
+    skipabove=8pt,
+    skipbelow=0pt,
+    linewidth=3pt,
+    rightline=false,
+    leftline=true,
+    topline=false,
+    bottomline=false,
+    linecolor=black,
+    backgroundcolor=RedViolet!5!gray!5
+}
+
+% ============================================================
+% THEOREM STYLES
+% ============================================================
+
+\newtheoremstyle{bluehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\sffamily\bfseries\color{MidnightBlue}}
+{\\[3pt]}{0pt}{}
+
+\newtheoremstyle{redhead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\color{RawSienna}}
+{\\[3pt]}{0pt}{}
+
+\newtheoremstyle{examplehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\color{ForestGreen!70!black}}
+{\\[3pt]}{0pt}{}
+
+\newtheoremstyle{greenhead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\sffamily\color{ForestGreen!70!black}}
+{ --- }{0pt}{}
+
+\newtheoremstyle{purplehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries\sffamily\color{red!50!blue!70!black}}
+{ --- }{0pt}{}
+
+\newtheoremstyle{blackhead}
+{8pt}{0pt}
+{\normalfont\small}{0pt}
+{\bfseries}
+{.}{0.5em}{}
+
+\newtheoremstyle{basehead}
+{8pt}{0pt}
+{\normalfont}{0pt}
+{\bfseries}
+{.}{0.5em}{}
+
+% ============================================================
+% NUMBERED THEOREM ENVIRONMENTS
+% ============================================================
+
+\theoremstyle{bluehead}
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Akibat}
+
+\theoremstyle{redhead}
+\newtheorem{definition}[theorem]{Definisi}
+
+\theoremstyle{examplehead}
+\newtheorem{example}[theorem]{Contoh}
+
+\theoremstyle{purplehead}
+\newtheorem{algorithm}[theorem]{Algoritma}
+
+\theoremstyle{greenhead}
+\newtheorem{claim}[theorem]{Klaim}
+
+\theoremstyle{blackhead}
+\newtheorem{remark}[theorem]{Catatan}
+
+\theoremstyle{basehead}
+\newtheorem{answer}[theorem]{Jawaban}
+\newtheorem{problem}[theorem]{Soal}
+
+% ============================================================
+% UNNUMBERED THEOREM ENVIRONMENTS
+% ============================================================
+
+\theoremstyle{bluehead}
+\newtheorem*{theorem*}{Teorema}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{corollary*}{Akibat}
+
+\theoremstyle{redhead}
+\newtheorem*{definition*}{Definisi}
+\newtheorem*{example*}{Contoh}
+
+\theoremstyle{purplehead}
+\newtheorem*{algorithm*}{Algoritma}
+
+\theoremstyle{greenhead}
+\newtheorem*{claim*}{Klaim}
+\newtheorem*{intuisi}{Intuisi}
+
+\theoremstyle{blackhead}
+\newtheorem*{remark*}{Catatan}
+\newtheorem*{waspada}{Hati-hati}
+
+\theoremstyle{basehead}
+\newtheorem*{answer*}{Jawaban}
+\newtheorem*{problem*}{Soal}
+
+% ============================================================
+% APPLY BOXES TO THEOREM ENVIRONMENTS
+% ============================================================
+
+\surroundwithmdframed[style=mdbluebox]{theorem}
+\surroundwithmdframed[style=mdbluebox]{lemma}
+\surroundwithmdframed[style=mdbluebox]{corollary}
+
+\surroundwithmdframed[style=mdredbox]{definition}
+
+\surroundwithmdframed[style=mdgreenbox]{example}
+\surroundwithmdframed[style=mdpurplebox]{algorithm}
+\surroundwithmdframed[style=mdgreenbox]{claim}
+\surroundwithmdframed[style=mdgreenbox]{intuisi}
+
+\surroundwithmdframed[style=mdblackbox]{remark}
+\surroundwithmdframed[style=mdblackbox]{waspada}
+
+% ============================================================
+% ANSWER SWITCH
+% ============================================================
+
+\newif\ifkunci
+\kuncitrue
+
+% ============================================================
+% TIKZ STYLES
+% ============================================================
+
+\tikzset{
+    dot/.style={
+        circle,
+        fill,
+        inner sep=1.5pt
+    }
+}
+
+% ============================================================
+% CODE LISTING STYLE (tambahan)
+% ============================================================
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{MidnightBlue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{ForestGreen},
+    backgroundcolor=\color{gray!8},
+    frame=single,
+    rulecolor=\color{gray!40},
+    breaklines=true,
+    showstringspaces=false,
+    xleftmargin=2pt,
+    xrightmargin=2pt
+}
+
+% ============================================================
+% TITLE AND AUTHOR
+% ============================================================
+
+\title{\LARGE\textbf{Analisis Wavelet Daubechies db3 pada Model MFDL Terlatih}}
+
+% Ganti bagian identitas sebelum laporan diserahkan.
+\author{Teosofi Hidayah Agung/6002261009}
+
+% ============================================================
+% HEADER AND FOOTER
+% ============================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\headheight}{14.5pt}
+
+\fancyhead[L]{\footnotesize
+    \textcolor{gray}{Analisis Fourier Wavelet}}
+\fancyhead[R]{}
+\fancyfoot[R]{
+    \footnotesize
+    \textcolor{gray}{
+    Proyek Wavelet -- Kajian Matematis
+    }
+}
+\fancyfoot[C]{\footnotesize\thepage}
+
+% ============================================================
+% PARAGRAPH SETTINGS
+% ============================================================
+
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{4pt}
+\emergencystretch=2em
+
+% ============================================================
+% REPEATED TEXT WATERMARK
+% ============================================================
+
+% ============================================================
+% SHORTCUTS UNTUK LAPORAN INI
+% ============================================================
+
+\newcommand{\sq}{\sqrt{2}}
+\renewcommand{\arraystretch}{1.25}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+
+\begin{document}
+\maketitle
+\vspace{4pt}
+\begin{abstract}
+    \noindent
+    Studi ini menguji detektor citra generatif \textit{Multi-Perspective
+        Frequency Domain Learning} (MFDL) dengan arsitektur dan bobot rilis
+    peneliti, lalu mengkaji matematika transformasi wavelet diskret (DWT)
+    dua dimensi yang digunakan pada cabang FRE. Pada dekomposisi
+    Daubechies \texttt{db3} tiga level yang ortonormal, identitas Parseval
+    menunjukkan bahwa energi citra terbagi ke dalam satu subband
+    aproksimasi dan sembilan subband detail. Pengalian seluruh detail
+    dengan faktor $\alpha$ mengalikan energi detail dengan $\alpha^2$
+    dan menghasilkan kuadrat jarak ke citra awal sebesar
+    $(\alpha-1)^2$ kali energi detail semula. Identitas tersebut diuji
+    secara numerik dengan DWT periodisasi pada citra yang juga
+    diperiksa oleh MFDL.
+    MFDL memberi label AI pada citra DALL-E 3 dan label Real pada
+    kedua potret dalam pasangan uji, termasuk satu citra StyleGAN2 yang
+    berasal dari AI. Fraksi energi detail foto dan StyleGAN2 berturut-turut
+    \num{1.224}\% dan \num{1.112}\%.
+\end{abstract}
+\noindent\textbf{Kata kunci}\quad DWT dua dimensi, Daubechies db3,
+multiresolusi, kesamaan Parseval, MFDL, citra generatif.
+
+\section{Pendahuluan}
+\subsection{Latar belakang}
+Citra generatif dapat menyerupai foto, sehingga tampilan visual saja
+sering menyisakan keraguan tentang asal suatu citra. Spektrum Fourier
+membantu melihat pola frekuensi global, sedangkan wavelet menyimpan
+informasi tentang lokasi, skala, dan arah variasi. Kedua representasi
+tersebut digunakan oleh Xu \textit{dkk.} dalam MFDL
+\citep{xu2025mfdl}. Cabang \textit{Frequency Representation Consistency}
+(FRC) mengolah frekuensi hasil FFT dan cabang \textit{Frequency
+    Representation Enhancement} (FRE) memperkuat detail DWT sebelum
+rekonstruksi.
+
+Kajian multiresolusi Mallat dan konstruksi wavelet ortonormal
+Daubechies memberi dasar untuk menjelaskan apa yang diukur oleh
+koefisien detail dan bagaimana energi berubah ketika koefisien tersebut
+diperkuat \citep{mallat1989theory,daubechies1988bases}. Pembedaan
+antara sifat matematis DWT dan keluaran klasifikasi MFDL diperlukan
+karena logit model juga dipengaruhi oleh cabang FFT, pencampuran fitur,
+serta parameter yang dipelajari peneliti.
+
+\subsection{Rumusan masalah}
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
+    \item Bagaimana DWT \texttt{db3} dua dimensi membentuk representasi
+          lokal tiga level dan pada kondisi apa identitas Parseval berlaku?
+    \item Bagaimana penguatan seluruh detail memengaruhi energi
+          rekonstruksi dan jaraknya terhadap citra awal?
+    \item Bagaimana keluaran MFDL pada uji satu gambar dan uji pasangan,
+          serta bagaimana distribusi energi wavelet pada contoh tersebut
+          dapat ditafsirkan?
+\end{enumerate}
+
+\subsection{Tujuan dan batasan kajian}
+Proyek ini membuktikan identitas energi untuk DWT ortonormal,
+menjalankan inferensi MFDL dengan \textit{checkpoint} resmi, dan
+membandingkan dekomposisi, rekonstruksi serta energi wavelet dari
+sejumlah kecil contoh. Label asal ditetapkan dari dokumentasi sumber
+gambar. Cakupan analisis adalah studi kasus kualitatif. Percobaan
+menggunakan model dalam mode evaluasi tanpa pelatihan, penyetelan
+ulang, atau perubahan bobot.
+
+\section{Landasan Teori}
+\subsection{Ruang citra dan energi}
+\begin{definition}[Energi citra]\label{def:citra}
+    Untuk citra $X\in\mathcal H=\mathbb R^{H\times W\times C}$,
+    hasil kali dalam Frobenius dan energi didefinisikan sebagai
+    \[
+        \langle X,Y\rangle_F=\sum_{r=0}^{H-1}\sum_{s=0}^{W-1}
+        \sum_{c=1}^{C} X_{rsc}Y_{rsc},\qquad
+        E(X)=\|X\|_F^2=\langle X,X\rangle_F.
+    \]
+    Untuk citra abu-abu, $C=1$.
+\end{definition}
+Energi ini mengukur jumlah kuadrat nilai numerik piksel. Pada DWT
+berkanal banyak, transformasi diterapkan pada tiap kanal secara
+terpisah dan energi dijumlahkan atas kanal.
+
+\subsection{Analisis multiresolusi dan lokalisasi}
+Pada analisis multiresolusi, ruang aproksimasi $V_j$ bersarang dan
+$V_{j+1}=V_j\oplus W_j$, dengan $W_j\perp V_j$
+\citep{mallat1989theory,mallat2008tour}. Jika $j$ makin besar, skala
+basis makin halus. Fungsi skala $\phi$ dan wavelet $\psi$ melahirkan
+keluarga
+\[
+    \phi_{j,k}(t)=2^{j/2}\phi(2^jt-k),\qquad
+    \psi_{j,k}(t)=2^{j/2}\psi(2^jt-k).
+\]
+Dilatasi mengatur lebar dukungan, sedangkan translasi memindahkan
+letak dukungan. Jika $\operatorname{supp}\psi\subset[a,b]$, maka
+$\langle f,\psi_{j,k}\rangle$ hanya bergantung pada $f$ di interval
+$[(a+k)2^{-j},(b+k)2^{-j}]$. Produk tensor fungsi basis pada dua sumbu
+memberi lokalisasi serupa pada petak citra. Pada algoritme diskret,
+level $\ell=1$ dihitung pertama pada kisi terhalus, lalu \texttt{LL}
+didekomposisi ulang sehingga level $\ell=2,3$ menangkap variasi pada
+lingkungan spasial yang makin luas.
+
+\subsection{Wavelet Daubechies db3}
+Wavelet \texttt{db3} memiliki dukungan kompak, filter analisis enam
+koefisien, dan tiga momen lenyap
+\citep{daubechies1988bases,daubechies1992lectures}.
+Jika $h$ adalah filter lolos rendah, filter lolos tinggi $g$ dapat
+diambil sebagai $g[n]=(-1)^n h[5-n]$ hingga konvensi tanda.
+Pasangan filter ortonormal memenuhi
+\begin{equation}\label{eq:filterortho}
+    \sum_{n\in\mathbb Z} h[n]h[n-2k]
+    =\sum_{n\in\mathbb Z} g[n]g[n-2k]=\delta_{k0},\qquad
+    \sum_{n\in\mathbb Z} h[n]g[n-2k]=0.
+\end{equation}
+Ketiga momen lenyap, $\int_{\mathbb R}t^p\psi(t)\,dt=0$ untuk
+$p=0,1,2$, berarti wavelet membatalkan kontribusi polinom berderajat
+maksimal dua saat polinom berlaku pada seluruh dukungannya. Karena
+itu respons detail cenderung kecil di kawasan halus. Tepi, tekstur
+berulang, serta sambungan periodik di batas citra dapat memunculkan
+koefisien detail yang besar.
+
+\subsection{DWT dua dimensi dan dekomposisi tiga level}
+Untuk satu tahap pada barisan $a_0[n]=x[n]$, analisisnya adalah
+\[
+    a_\ell[k]=\sum_n h[n-2k]a_{\ell-1}[n],\qquad
+    d_\ell[k]=\sum_n g[n-2k]a_{\ell-1}[n].
+\]
+Pergeseran dua sampel menyatakan desimasi dengan faktor dua. Untuk
+citra, tetapkan $A_0=X$ dan $f_{\mathrm L}=h$, $f_{\mathrm H}=g$.
+Dengan urutan sumbu baris lalu kolom, pada setiap level berlaku
+\begin{equation}\label{eq:dwt2d}
+    B_\ell^{pq}[k,m]=
+    \sum_{r,s} f_p[r-2k]\,f_q[s-2m]\,A_{\ell-1}[r,s],
+    \qquad p,q\in\{\mathrm L,\mathrm H\}.
+\end{equation}
+Subband $A_\ell=B_\ell^{\mathrm{LL}}$ berisi komponen lolos rendah
+pada kedua sumbu. \texttt{LH} menangkap variasi sepanjang kolom
+(sumbu 1), \texttt{HL} sepanjang baris (sumbu 0), dan
+\texttt{HH} variasi lolos tinggi pada kedua sumbu. Diagram
+Gambar~\ref{fig:subbands} menunjukkan pemisahan tersebut.
+\begin{figure}[!htbp]
+    \centering
+    \begin{tikzpicture}[scale=0.76,every node/.style={font=\small}]
+        \fill[utama!10] (0,1.5) rectangle (2.8,3);
+        \fill[ForestGreen!11] (2.8,1.5) rectangle (5.6,3);
+        \fill[aksen!13] (0,0) rectangle (2.8,1.5);
+        \fill[MidnightBlue!12] (2.8,0) rectangle (5.6,1.5);
+        \draw[thick] (0,0) rectangle (5.6,3);
+        \draw[thick] (2.8,0)--(2.8,3) (0,1.5)--(5.6,1.5);
+        \node at (1.4,2.25) {$A_\ell$};
+        \node at (4.2,2.25) {$D_\ell^{\mathrm{LH}}$};
+        \node at (1.4,0.75) {$D_\ell^{\mathrm{HL}}$};
+        \node at (4.2,0.75) {$D_\ell^{\mathrm{HH}}$};
+    \end{tikzpicture}
+    \caption{Pemisahan subband pada satu level DWT dua dimensi.
+        Hanya $A_\ell$ yang didekomposisi pada level berikutnya.}
+    \label{fig:subbands}
+\end{figure}
+
+Tuliskan $D_\ell=(D_\ell^{\mathrm{LH}},D_\ell^{\mathrm{HL}},
+    D_\ell^{\mathrm{HH}})$ dan $\mathcal O=\{\mathrm{LH},\mathrm{HL},
+    \mathrm{HH}\}$. Transformasi tiga level dan pembagian energi ditulis
+\begin{align}
+    \mathcal W_3(X) & =(A_3,D_3,D_2,D_1),\label{eq:coeffset} \\
+    E_A(X)          & =\|A_3\|_F^2,\qquad
+    E_D(X)=\sum_{\ell=1}^3\sum_{o\in\mathcal O}\|D_\ell^o\|_F^2.
+    \label{eq:energi_subband}
+\end{align}
+Gambar~\ref{fig:subbands3} memperlihatkan susunan blok pada
+\eqref{eq:coeffset}.
+\begin{figure}[!htbp]
+    \centering
+    \begin{tikzpicture}[x=1.5cm,y=0.55cm,every node/.style={font=\small}]
+        % Level 1
+        \fill[ForestGreen!11] (4,4) rectangle (8,8);
+        \fill[aksen!13] (0,0) rectangle (4,4);
+        \fill[MidnightBlue!12] (4,0) rectangle (8,4);
+        \node at (6,6) {$D_1^{\mathrm{LH}}$};
+        \node at (2,2) {$D_1^{\mathrm{HL}}$};
+        \node at (6,2) {$D_1^{\mathrm{HH}}$};
+
+        % Level 2 inside A_1
+        \fill[ForestGreen!11] (2,6) rectangle (4,8);
+        \fill[aksen!13] (0,4) rectangle (2,6);
+        \fill[MidnightBlue!12] (2,4) rectangle (4,6);
+        \node at (3,7) {$D_2^{\mathrm{LH}}$};
+        \node at (1,5) {$D_2^{\mathrm{HL}}$};
+        \node at (3,5) {$D_2^{\mathrm{HH}}$};
+
+        % Level 3 inside A_2
+        \fill[utama!10] (0,7) rectangle (1,8);
+        \fill[ForestGreen!11] (1,7) rectangle (2,8);
+        \fill[aksen!13] (0,6) rectangle (1,7);
+        \fill[MidnightBlue!12] (1,6) rectangle (2,7);
+        \node at (0.5,7.5) {$A_3$};
+        \node at (1.5,7.5) {$D_3^{\mathrm{LH}}$};
+        \node at (0.5,6.5) {$D_3^{\mathrm{HL}}$};
+        \node at (1.5,6.5) {$D_3^{\mathrm{HH}}$};
+
+        \draw[thick] (0,0) rectangle (8,8);
+        \draw[thick] (4,0)--(4,8) (0,4)--(8,4);
+        \draw[thick] (2,4)--(2,8) (0,6)--(4,6);
+        \draw[thick] (1,6)--(1,8) (0,7)--(2,7);
+    \end{tikzpicture}
+    \caption{Susunan skematis koefisien DWT dua dimensi tiga level.
+        Petak kiri atas $A_1$ lalu $A_2$ didekomposisi kembali.
+        Blok $A_3$ adalah aproksimasi akhir.}
+    \label{fig:subbands3}
+\end{figure}
+
+Identitas Parseval menyatakan $E(X)=E_A(X)+E_D(X)$ ketika
+$\mathcal W_3$ ortonormal. Untuk $E(X)>0$, fraksi energi satu subband
+adalah energi subband dibagi $E(X)$. Fraksi detail gabungan adalah
+$R_D=E_D/E(X)$.
+
+\subsection{IDWT, penguatan, dan mode batas}\label{subsec:batas}
+DWT menguraikan $X$ menjadi aproksimasi $A_3$ dan kumpulan detail
+$D_3,D_2,D_1$. Jika koefisien ini langsung diberikan ke IDWT, hasilnya
+adalah $X$ kembali. Pada tiap tingkat, IDWT menyisipkan nol di antara
+sampel koefisien, menjalankan filter sintesis, lalu menjumlahkan
+kontribusi keempat subband. Sintesis dimulai dari $A_3$ dan $D_3$ untuk
+memperoleh $A_2$, lalu dilanjutkan hingga memperoleh $X$.
+
+Penguatan dilakukan pada koefisien di antara DWT dan IDWT. Setiap
+detail $D_\ell$ dikalikan dengan $\alpha$. IDWT yang sama kemudian
+merekonstruksi citra dari aproksimasi $A_3$ dan detail yang sudah
+diubah. Dengan $\alpha\in\mathbb R$, rangkaian ini ditulis sebagai
+\begin{equation}\label{eq:operator}
+    T_\alpha(X)=\mathcal W_3^{-1}(A_3,\alpha D_3,\alpha D_2,\alpha D_1).
+\end{equation}
+Parameter $\alpha=0$ menyisakan aproksimasi level tiga, $\alpha=1$
+mengembalikan citra awal, dan $\alpha>1$ memperbesar amplitudo detail.
+
+\begin{example}[DWT dan IDWT Haar pada matriks $2\times2$]\label{ex:haar-penguatan}
+    Ambil satu level Haar dengan matriks analisis satu dimensi
+    \[
+        Q=\frac{1}{\sqrt{2}}
+        \begin{pmatrix}1&1\\1&-1\end{pmatrix},
+        \qquad Q^{\mathsf T}Q=I.
+    \]
+    DWT dua dimensi menghitung $C=QXQ^{\mathsf T}$. Posisi dalam $C$
+    mengikuti Gambar~\ref{fig:subbands}, yaitu aproksimasi di kiri atas
+    dan detail $\mathrm{LH}$, $\mathrm{HL}$, $\mathrm{HH}$ di tiga
+    posisi sisanya. IDWT menghitung $Q^{\mathsf T}CQ$, yang
+    mengembalikan $X$ untuk $\alpha=1$. Untuk $\alpha=2$, alurnya adalah
+    \[
+        \underbrace{\begin{pmatrix}4&2\\1&1\end{pmatrix}}_{X}
+        \xrightarrow{\mathrm{DWT}}
+        \underbrace{\begin{pmatrix}4&1\\2&1\end{pmatrix}}_{C}
+        \xrightarrow{\text{detail }\times 2}
+        \underbrace{\begin{pmatrix}4&2\\4&2\end{pmatrix}}_{C_2}
+        \xrightarrow{\mathrm{IDWT}}
+        \underbrace{\begin{pmatrix}6&2\\0&0\end{pmatrix}}_{T_2(X)} .
+    \]
+    Pada Haar $2\times2$, rerata piksel sama dengan $A_1/2$.
+    Koefisien aproksimasi $4$ tetap, sehingga rerata juga tetap $2$.
+    Deviasi setiap piksel dari rerata menjadi dua kali semula.
+    Energi detail awal adalah $1^2+2^2+1^2=6$, sehingga energi
+    citra berubah dari $4^2+6=22$ menjadi $4^2+2^2(6)=40$.
+\end{example}
+
+Pada \texttt{db3} tiga level, penguatan bekerja dengan prinsip
+yang sama seperti pada Contoh~\ref{ex:haar-penguatan}. Setiap
+kelompok detail dikalikan sebelum disintesis kembali pada levelnya.
+
+Untuk pembuktian dan komputasi eksternal digunakan
+\texttt{periodization} dengan $H,W$ kelipatan delapan, sehingga ukuran
+masukan pada tiap level genap. Filter diperiodekan pada tiap kisi dan
+jumlah koefisien akhir sama dengan jumlah piksel. Mode ini berbeda
+dari \texttt{periodic} pada antarmuka PyWavelets
+\citep{pywt_modes,pywt_2d}. Kode MFDL memakai ekstensi nol
+(\texttt{zero}), yang dapat menghasilkan koefisien tepi tambahan dan
+sintesis sempurna untuk koefisien hasil analisis
+\citep{mfdlgithub,torchwavelets}. Rekonstruksi sempurna berarti
+analisis diikuti sintesis mengembalikan masukan. Asumsi yang
+diperlukan di sini lebih spesifik: transformasi persegi ortonormal
+agar sintesis mempertahankan norma untuk seluruh vektor koefisien,
+termasuk koefisien yang telah dikalikan. Karena itu pembuktian
+penguatan di Bab~\ref{sec:hasil} menggunakan periodisasi, sementara
+inferensi mengikuti mode batas rilis.
+
+\subsection{DFT dua dimensi dan FFT}\label{subsec:fft}
+Transformasi Fourier diskret dua dimensi (DFT 2D) menguraikan setiap
+kanal citra ke dalam gelombang kompleks dengan frekuensi pada kedua
+sumbu. Untuk sebuah kanal $X$ berukuran $H\times W$, DFT dan inversnya
+dengan normalisasi ortonormal adalah
+\begin{align}
+    \widehat X[u,v]
+    &=\frac{1}{\sqrt{HW}}\sum_{r=0}^{H-1}\sum_{s=0}^{W-1}
+        X[r,s]\,\exp\!\left[-2\pi\mathrm{i}
+        \left(\frac{ur}{H}+\frac{vs}{W}\right)\right],\label{eq:dft2d}\\
+    X[r,s]
+    &=\frac{1}{\sqrt{HW}}\sum_{u=0}^{H-1}\sum_{v=0}^{W-1}
+        \widehat X[u,v]\,\exp\!\left[2\pi\mathrm{i}
+        \left(\frac{ur}{H}+\frac{vs}{W}\right)\right].\label{eq:idft2d}
+\end{align}
+Di sini $\mathrm{i}^2=-1$. Normalisasi tersebut menjaga energi
+$\sum_{u,v}|\widehat X[u,v]|^2=\|X\|_F^2$. Magnitudo
+$|\widehat X[u,v]|$ mengukur besar kontribusi frekuensi $(u,v)$
+dan fase menentukan pergeseran pola gelombangnya.
+Karena penjumlahan pada \eqref{eq:dft2d} meliputi
+seluruh piksel, koefisien Fourier memberi informasi global
+\citep{mallat2008tour}. FFT (\textit{fast Fourier transform}) adalah
+algoritme cepat untuk menghitung DFT. Pemisahan kedua sumbu
+memungkinkan DFT 2D dihitung dengan FFT satu dimensi pada baris dan
+kolom. IFFT menghitung transformasi invers \eqref{eq:idft2d}.
+
+Koefisien frekuensi nol adalah $\widehat X[0,0]=\sqrt{HW}\,\overline X$,
+dengan $\overline X$ rerata piksel. Operasi \texttt{fftshift}
+menempatkan koefisien ini di pusat spektrum. Spektrum tergeser
+$S=\operatorname{fftshift}(\widehat X)$ dapat disaring dengan
+mengalikan setiap koefisien dengan masker $M$ bernilai 0 atau 1.
+Untuk indeks frekuensi terpusat $(k,l)$, kode MFDL menolkan
+persegi panjang pusat
+\[
+    -a\leq k<a,\qquad -b\leq l<b,\qquad
+    a=\left\lfloor H/4\right\rfloor,\quad
+    b=\left\lfloor W/4\right\rfloor .
+\]
+Masker bernilai 1 di luar daerah itu. Sebagai contoh, citra konstan
+hanya memiliki komponen frekuensi nol sehingga seluruh spektrumnya
+hilang setelah penyaringan. Hasil cabang penyaring dikembalikan
+ke domain spasial dengan mengembalikan urutan frekuensi, menjalankan
+IFFT, mengambil bagian real, lalu menerapkan ReLU
+\citep{xu2025mfdl,mfdlgithub}.
+\begin{equation}\label{eq:fft-hpf}
+    X_{\mathrm{HP}}=
+    \operatorname{ReLU}\!\left(
+        \operatorname{Re}\,\mathcal F_2^{-1}
+        \bigl[\operatorname{ifftshift}(M\odot S)\bigr]\right).
+\end{equation}
+Simbol $\odot$ menyatakan perkalian per elemen dan $\mathcal F_2^{-1}$
+menyatakan invers DFT 2D. Di MFDL, \eqref{eq:fft-hpf} adalah operasi
+HP spasial pada cabang FRC di Gambar~\ref{fig:arsitektur-mfdl}.
+
+\section{Metodologi}
+\subsection{Arsitektur dan konfigurasi rilis}
+Model menggunakan dua cabang yang hasilnya dijumlahkan pada beberapa
+tahap \textit{forward}. Pada FRE, DWT \texttt{db3} tiga level dengan
+ekstensi nol menghasilkan aproksimasi dan tiga kelompok detail.
+Kode \texttt{dwtscale} mengalikan setiap kelompok detail dengan 2,
+menjaga aproksimasi, lalu menjalankan IDWT \texttt{db3} dengan mode
+batas yang sama, konvolusi $1\times1$, dan ReLU. Operasi ini
+diterapkan pada citra yang telah dipraproses dan pada peta fitur di
+tahap-tahap berikutnya. Persamaan (7) di paper menampilkan penguatan
+koefisien level pertama. Inferensi dalam proyek ini mengikuti kode
+rilis yang memperkuat detail pada ketiga level \citep{xu2025mfdl,mfdlgithub}.
+
+FRC menerapkan filter spasial \eqref{eq:fft-hpf} sebelum konvolusi
+$1\times1$. Fusi 1 dan 2 juga menyaring frekuensi sepanjang sumbu
+kanal. FFT spasial berikutnya menghasilkan spektrum yang komponen
+real dan imajinernya diolah oleh konvolusi kompleks sebelum IFFT
+dan aktivasi.
+Penggabungan FRE dan FRC diikuti blok residual, \textit{global
+    average pooling}, dan lapisan linier dengan satu logit
+\citep{mfdlgithub}. Nilai energi subband yang dihitung menggunakan
+PyWavelets pada bagian berikutnya merupakan deskripsi citra masukan,
+sedangkan logit dihasilkan oleh seluruh jaringan MFDL.
+
+Gambar~\ref{fig:arsitektur-mfdl} merangkum alur jaringan dan operasi tiap cabang.
+
+\begin{figure}[!htbp]
+    \centering
+    \colorlet{mfdlInk}{black!86!utama}
+    \colorlet{mfdlMuted}{black!60!utama}
+    \colorlet{mfdlRule}{utama!20!white}
+    \colorlet{mfdlWave}{aksen!89!black}
+    \colorlet{mfdlFourier}{utama}
+    \begin{tikzpicture}[
+        x=1cm,y=1cm,
+        every node/.style={font=\sffamily\footnotesize,text=mfdlInk},
+        panel/.style={draw=mfdlRule,fill=utama!3!white,rounded corners=5pt},
+        title text/.style={anchor=west,font=\sffamily\small\bfseries,inner sep=0pt},
+        meta/.style={font=\sffamily\scriptsize,text=mfdlMuted,inner sep=1pt},
+        card/.style={draw=mfdlRule,fill=white,rounded corners=3pt,
+            minimum height=0.97cm,align=center,inner sep=2pt},
+        chip/.style={rounded corners=2pt,minimum width=0.60cm,
+            minimum height=0.30cm,inner sep=0pt,text=white,
+            font=\sffamily\scriptsize\bfseries},
+        band title/.style={anchor=west,font=\sffamily\footnotesize\bfseries},
+        operation/.style={fill=white,rounded corners=3pt,align=center,
+            minimum height=0.73cm,inner sep=2pt},
+        wave op/.style={operation,draw=mfdlWave!44!white},
+        fourier op/.style={operation,draw=mfdlFourier!40!white},
+        wire/.style={mfdlInk,line width=0.66pt,rounded corners=2pt},
+        flow/.style={wire,-{Stealth[length=2mm,width=1.45mm]}},
+    ]
+        % Alur lengkap. Ukuran di bawah tiap kartu adalah ukuran keluarannya.
+        \path[panel] (0,0) rectangle (16.2,-2.66);
+        \node[title text] at (0.28,-0.34) {Alur inferensi MFDL};
+        \node[meta,anchor=east] at (15.92,-0.34)
+            {Ukuran tensor $C\times H\times W$};
+
+        \node[card,minimum width=1.48cm] (rgb) at (1.01,-1.41) {};
+        \path[draw=mfdlFourier!50!white,fill=mfdlFourier!14!white]
+            (0.83,-1.46) rectangle (1.38,-1.08);
+        \path[draw=mfdlWave!50!white,fill=mfdlWave!17!white]
+            (0.76,-1.53) rectangle (1.31,-1.15);
+        \path[draw=mfdlFourier!65!white,fill=mfdlFourier!26!white]
+            (0.69,-1.60) rectangle (1.24,-1.22);
+        \node[font=\sffamily\scriptsize\bfseries] at (1.01,-1.74) {RGB};
+
+        \foreach \stage/\pos in {1/2.99,2/4.96,3/8.96,4/10.94} {
+            \node[card,minimum width=1.57cm] (fusion\stage) at (\pos,-1.41) {};
+            \node[font=\sffamily\footnotesize\bfseries] at (\pos,-1.19)
+                {Fusi \stage};
+            \node[chip,fill=mfdlWave] at ({\pos-0.35},-1.60) {FRE};
+            \node[chip,fill=mfdlFourier] at ({\pos+0.35},-1.60) {FRC};
+        }
+        \node[card,fill=utama!9!white,minimum width=1.68cm] (resone)
+            at (6.95,-1.41) {\textbf{MaxPool}\\[-1pt]\textbf{ResNet 1}};
+        \node[card,fill=utama!9!white,minimum width=1.56cm] (restwo)
+            at (12.91,-1.41) {\textbf{ResNet 2}};
+        \node[card,draw=mfdlInk,fill=mfdlInk,text=white,minimum width=1.66cm]
+            (head) at (15.00,-1.41)
+            {\textbf{GAP + linier}\\[-1pt]\scriptsize Logit $z$};
+
+        \foreach \from/\to in {
+            rgb/fusion1,fusion1/fusion2,fusion2/resone,resone/fusion3,
+            fusion3/fusion4,fusion4/restwo,restwo/head} {
+            \draw[flow] (\from.east) -- (\to.west);
+        }
+        \foreach \pos/\channels/\size in {
+            1.01/3/224,2.99/64/224,4.96/64/112,6.95/256/56,
+            8.96/256/56,10.94/256/28,12.91/512/14} {
+            \node[meta] at (\pos,-2.26) {$\channels\times\size\times\size$};
+        }
+        \node[meta] at (15.00,-2.26) {$1$ nilai};
+
+        % Pembesaran satu tahap fusi, dengan dua jalur berwarna.
+        \path[panel] (0,-2.94) rectangle (16.2,-8.03);
+        \node[title text] at (0.28,-3.30) {Di dalam satu tahap fusi};
+        \node[meta,anchor=east] at (15.92,-3.30)
+            {Stride $s=1,\,2,\,1,\,2$ pada Fusi 1--4};
+        \path[fill=mfdlWave!8!white,draw=mfdlWave!25!white,rounded corners=4pt]
+            (1.62,-3.75) rectangle (14.08,-5.65);
+        \path[fill=mfdlFourier!8!white,draw=mfdlFourier!25!white,rounded corners=4pt]
+            (1.62,-5.90) rectangle (14.08,-7.76);
+        \node[chip,fill=mfdlWave] at (2.12,-4.03) {FRE};
+        \node[band title,text=mfdlWave] at (2.51,-4.03) {Wavelet multiresolusi};
+        \node[chip,fill=mfdlFourier] at (2.12,-6.18) {FRC};
+        \node[band title,text=mfdlFourier] at (2.51,-6.18) {Spektrum Fourier};
+
+        \node[wave op,minimum width=1.98cm] (dwt) at (3.09,-4.88)
+            {\textbf{DWT 2D}\\[-1pt]\scriptsize db3, 3 level\\[-1pt]
+             \scriptsize batas nol};
+        \node[wave op,minimum width=2.29cm] (gain) at (5.97,-5.13)
+            {\textbf{Penguatan detail}\\[-1pt] $2D_1,\;2D_2,\;2D_3$};
+        \node[wave op,minimum width=1.74cm] (idwt) at (8.69,-4.88)
+            {\textbf{IDWT 2D}\\[-1pt]\scriptsize db3, batas nol};
+        \node[wave op,minimum width=2.42cm] (freconv) at (12.04,-4.88)
+            {\textbf{Konv. $1\times1$}\\[-1pt]\scriptsize stride $s$, ReLU};
+
+        \coordinate (coefsplit) at (4.39,-4.88);
+        \draw[wire,mfdlWave] (dwt.east) -- (coefsplit);
+        \draw[flow,mfdlWave] (coefsplit) -- (4.39,-4.43)
+            -- node[pos=0.71,above,text=mfdlWave] {$A_3$} (7.42,-4.43)
+            |- ([yshift=1.7mm]idwt.west);
+        \draw[flow,mfdlWave] (coefsplit) |- (gain.west);
+        \draw[flow,mfdlWave] (gain.east) -- (7.42,-5.13)
+            |- ([yshift=-1.7mm]idwt.west);
+        \draw[flow,mfdlWave] (idwt.east) -- (freconv.west);
+        \fill[mfdlWave] (coefsplit) circle[radius=1.2pt];
+
+        \node[fourier op,minimum width=2.03cm] (spatial) at (3.08,-6.93)
+            {\textbf{HP spasial}\\[-1pt]\scriptsize FFT 2D, masker\\[-1pt]
+             \scriptsize IFFT, real, ReLU};
+        \node[fourier op,minimum width=1.93cm] (frcconv) at (5.53,-6.93)
+            {\textbf{Konv. $1\times1$}\\[-1pt]\scriptsize stride $s$, ReLU};
+        \node[fourier op,dashed,minimum width=1.87cm] (channel) at (7.87,-6.93)
+            {\textbf{HP kanal}\\[-1pt]\scriptsize hanya Fusi 1--2};
+        \node[fourier op,minimum width=4.18cm] (complex) at (11.63,-6.93)
+            {\textbf{Konvolusi kompleks}\\[-1pt]
+             \scriptsize FFT 2D $\to$ konvolusi $\to$ IFFT 2D\\[-1pt]
+             \scriptsize Bagian real, ReLU};
+        \coordinate (hpcstart) at (6.69,-6.93);
+        \coordinate (hpcend) at (9.11,-6.93);
+        \draw[flow,mfdlFourier] (spatial.east) -- (frcconv.west);
+        \draw[flow,mfdlFourier] (frcconv.east) -- (channel.west);
+        \draw[flow,mfdlFourier] (channel.east) -- (complex.west);
+        \draw[wire,mfdlFourier,dashed] (hpcstart) -- (6.69,-7.43)
+            -- node[below,meta,text=mfdlFourier] {Fusi 3--4} (9.11,-7.43)
+            -- (hpcend);
+
+        \node[font=\sffamily\small] (input) at (0.61,-5.89) {$X$};
+        \coordinate (split) at (1.32,-5.89);
+        \draw[wire] (input.east) -- (split);
+        \draw[flow,mfdlWave] (split) |- (dwt.west);
+        \draw[flow,mfdlFourier] (split) |- (spatial.west);
+        \fill[mfdlInk] (split) circle[radius=1.35pt];
+
+        \node[circle,draw=mfdlInk,fill=white,minimum size=0.49cm,inner sep=0pt,
+            font=\sffamily\small] (sum) at (14.66,-5.89) {$+$};
+        \node[font=\sffamily\small] (fused) at (15.63,-5.89) {$Y$};
+        \draw[flow,mfdlWave] (freconv.east) -| (sum.north);
+        \draw[flow,mfdlFourier] (complex.east) -| (sum.south);
+        \draw[flow] (sum.east) -- (fused.west);
+    \end{tikzpicture}
+    \caption{Arsitektur MFDL sesuai implementasi rilis \citep{mfdlgithub}.
+    Tanda $+$ menyatakan penjumlahan elemen demi elemen. HP berarti
+    penyaring lolos tinggi dan GAP berarti \textit{global average pooling}.}
+    \label{fig:arsitektur-mfdl}
+\end{figure}
+
+\subsection{Inferensi dan pemetaan label}
+Citra dibuka sebagai RGB, diubah ukurannya secara bilinear menjadi
+$256\times256$, dipotong di tengah menjadi $224\times224$, lalu
+dikonversi menjadi tensor. Normalisasi per kanal menggunakan rerata
+$(\num{0.485};\,\num{0.456};\,\num{0.406})$ dan simpangan baku
+$(\num{0.229};\,\num{0.224};\,\num{0.225})$ dari ImageNet. Jalur ini mengikuti
+konfigurasi baku dari \texttt{validate.py} dan \texttt{data/datasets.py}
+pada repositori resmi \citep{mfdlgithub}.
+Checkpoint resmi \texttt{MFDL.pth} dimuat pada CPU dengan
+pencocokan \textit{state dictionary} secara ketat. Eksperimen
+menggunakan PyTorch 2.6.0 dan \texttt{pytorch\_wavelets} 1.3.0.
+Pada mesin CPU, pemanggilan CUDA saat konstruktor membentuk
+tensor sementara dialihkan ke CPU sebelum pemuatan bobot.
+Model dijalankan dalam mode \texttt{eval()} dan inferensi tanpa gradien. Jika keluaran model
+adalah logit $z$, skor kelas AI dihitung sebagai
+\begin{equation}\label{eq:decision}
+    s_{\mathrm{AI}}=\frac{1}{1+\exp(-z)},\qquad
+    \widehat y=
+    \begin{cases}
+        \text{AI},   & s_{\mathrm{AI}}>\num{0.5},    \\
+        \text{Real}, & s_{\mathrm{AI}}\le \num{0.5}.
+    \end{cases}
+\end{equation}
+Ambang dan pemetaan kelas mengikuti evaluasi resmi, yaitu
+$0=\text{Real}$ dan $1=\text{AI}$ \citep{mfdlgithub}. Skor sigmoid
+menyatakan keluaran model pada skala 0--1. Kalibrasi terhadap peluang
+asal citra memerlukan data dan analisis tambahan.
+
+\subsection{Citra uji dan analisis energi}
+Dipilih tiga berkas asli dari Wikimedia Commons. Uji tunggal
+memakai citra kucing di meja yang dihasilkan dengan DALL-E 3
+melalui ChatGPT (PNG, $1024\times1024$) dan diunggah oleh
+Benoît Prieur \citep{dalle_kucing}. Uji pasangan memakai foto Nikon
+D50 dari tahun 2018 (JPEG, $3008\times2000$)
+\citep{photo_kucing} dan potret generatif dari \textit{This Cat
+    Does Not Exist}, yang diatribusikan ke StyleGAN2 pada halaman
+sumber (PNG, $512\times512$) \citep{stylegan_kucing}.
+Keduanya merupakan potret dekat kucing belang jingga dengan
+orientasi dan pembingkaian berbeda.
+Uji tunggal menghasilkan gambar input, logit, skor dan label
+prediksi. Uji pasangan menampilkan kedua citra berdampingan dan
+melaporkan hasil inferensi untuk masing-masing secara independen.
+Label asal baru digunakan untuk menafsirkan keluaran.
+
+Untuk kajian wavelet, setiap citra RGB dipotong di tengah dan
+diubah menjadi $256\times256$ dengan interpolasi bikubik
+(\texttt{ImageOps.fit}). Dari nilai RGB terenkode yang diskalakan ke
+$[0,1]$, dibentuk citra abu-abu $X=\num{0.299}R+\num{0.587}G+\num{0.114}B$.
+Citra ini dianalisis dengan \texttt{wavedec2} dalam presisi
+\texttt{float64}, memakai \texttt{db3}, \texttt{periodization},
+dan tiga level. Dalam konvensi sumbu pada \eqref{eq:dwt2d},
+keluaran \texttt{cH} bersesuaian dengan \texttt{HL},
+\texttt{cV} dengan \texttt{LH}, dan \texttt{cD} dengan \texttt{HH}
+\citep{pywt_2d}. Energi diukur pada aproksimasi akhir $A_3$ dan
+sembilan subband detail. Aproksimasi $A_1$ serta $A_2$ bersifat
+antara, sehingga energinya tidak dihitung kembali.
+
+Rekonstruksi \texttt{waverec2} dengan mode dan filter yang sama
+dihitung untuk $\alpha\in\{0,1,\num{1.5},2,3\}$. Energi dan kuadrat
+jarak dihitung sebelum pemotongan nilai, lalu dibandingkan dengan
+identitas teoretis. Rentang abu-abu $[0,1]$ hanya digunakan saat
+citra rekonstruksi ditampilkan. Seluruh perhitungan dan ekspor tabel serta gambar tersedia dalam \texttt{eksperimen.ipynb}.
+
+\section{Hasil dan Pembahasan}\label{sec:hasil}
+\subsection{Pembuktian Parseval dan identitas penguatan}
+\begin{theorem}[Parseval untuk DWT periodisasi tiga level]\label{thm:parseval}
+    Untuk citra berhingga dengan $H,W$ kelipatan delapan dan bank
+    filter ortonormal yang diperiodekan pada tiap level, berlaku
+    \begin{equation}\label{eq:parseval}
+        \|X\|_F^2=\|A_3\|_F^2+
+        \sum_{\ell=1}^{3}\sum_{o\in\mathcal O}\|D_\ell^o\|_F^2 .
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    Untuk panjang genap $N$, periodekan filter melalui
+    $f_p^{(N)}[n]=\sum_{a\in\mathbb Z}f_p[n+aN]$.
+    Baris matriks analisis satu dimensi adalah pergeseran siklik
+    $f_p^{(N)}[n-2k]$ untuk $p\in\{\mathrm L,\mathrm H\}$ dan
+    $0\le k<N/2$. Hasil kali dalam dua baris adalah
+    \[
+        \sum_{a\in\mathbb Z}\sum_{n\in\mathbb Z}
+        f_p[n]\,f_q[n+2(k-m)+aN]=\delta_{pq}\delta_{km}.
+    \]
+    Kesamaan mengikuti \eqref{eq:filterortho} karena $N$ genap,
+    sehingga pergeserannya selalu genap. Suku dengan pergeseran
+    nol hanya muncul jika $k=m$ dan $a=0$. Ada $N$ baris
+    ortonormal, sehingga matriks analisis persegi bersifat ortogonal.
+
+    Analisis 2D satu level adalah hasil kali tensor dua matriks
+    ortogonal. Pada level berikutnya transformasi ortogonal kembali
+    diterapkan pada blok \texttt{LL} dan blok detail dibiarkan utuh.
+    Akibatnya, komposisi tiga level (dengan permutasi blok) serta
+    gabungan atas kanal tetap ortogonal. Setelah vektorisasi,
+    $W^{\mathsf T}W=I$ dan
+    $\|Wx\|_2^2=x^{\mathsf T}W^{\mathsf T}Wx=x^{\mathsf T}x$.
+    Menjumlahkan kuadrat norma blok pada \eqref{eq:coeffset}
+    menghasilkan \eqref{eq:parseval}.
+\end{proof}
+
+\begin{theorem}[Energi dan perubahan citra setelah penguatan]\label{thm:enhance}
+    Dengan asumsi Teorema~\ref{thm:parseval}, untuk setiap $\alpha\in\mathbb R$,
+    \begin{align}
+        E(T_\alpha X)        & =E_A(X)+\alpha^2E_D(X),\label{eq:energyalpha} \\
+        \|T_\alpha X-X\|_F^2 & =(\alpha-1)^2E_D(X).\label{eq:galat}
+    \end{align}
+\end{theorem}
+\begin{proof}
+    Karena $W^{-1}=W^{\mathsf T}$, sintesis mempertahankan norma
+    koefisien. Koefisien $\mathcal W_3(T_\alpha X)$ adalah
+    $(A_3,\alpha D_3,\alpha D_2,\alpha D_1)$, sehingga kuadrat
+    normanya ialah $E_A+\alpha^2E_D$. Dengan linearitas,
+    \[
+        \mathcal W_3(T_\alpha X-X)
+        =(0,(\alpha-1)D_3,(\alpha-1)D_2,(\alpha-1)D_1).
+    \]
+    Persamaan \eqref{eq:galat} mengikuti dengan menerapkan Parseval
+    pada selisih tersebut.
+\end{proof}
+Dengan demikian $E(T_\alpha X)-E(X)=(\alpha^2-1)E_D(X)$. Secara
+geometris, IDWT memisahkan $X=P_AX+P_DX$ menjadi dua proyeksi
+ortogonal dan penguatan hanya mereskalakan $P_DX$. Khusus
+$\alpha=2$, energi detail menjadi empat kali semula dan kuadrat
+jarak hasil ke citra awal sama dengan $E_D(X)$.
+
+\subsection{Uji satu gambar dan perbandingan pasangan}
+Tabel~\ref{tab:prediksi} mencatat hasil untuk tiga citra.
+Skor yang mendampingi label keluaran adalah $s_{\mathrm{AI}}$
+untuk prediksi AI dan $1-s_{\mathrm{AI}}$ untuk prediksi Real.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Keluaran MFDL terlatih pada uji tunggal dan uji pasangan.}
+    \label{tab:prediksi}
+    \small
+    \begin{tabular}{llccrrr}
+        \toprule
+        Uji      & Citra       & Asal & Prediksi & Logit        & Skor AI     & Skor label  \\
+        \midrule
+        Tunggal  & DALL-E 3    & AI   & AI       & \num{1.62310}  & \num{0.835222} & \num{0.835222} \\
+        Pasangan & Foto kucing & Real & Real     & \num{-9.13714} & \num{0.000108} & \num{0.999892} \\
+        Pasangan & StyleGAN2   & AI   & Real     & \num{-2.29146} & \num{0.091833} & \num{0.908167} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Pada uji tunggal, model memberi skor AI \num{0.8352} pada ilustrasi
+kucing di meja dan mengklasifikasikannya sebagai AI, sesuai
+dengan asal yang terdokumentasi. Pada uji pasangan, kedua potret
+diprediksi Real. Hasil itu sesuai untuk foto, tetapi keliru untuk
+citra StyleGAN2. Dalam pasangan tersebut, MFDL memberi skor AI
+yang lebih tinggi pada StyleGAN2 daripada pada foto, tetapi
+kedua skor berada di bawah ambang \num{0.5}. Gambar~\ref{fig:inferensi}
+menampilkan citra yang mendasari ketiga keluaran.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{minipage}[t]{.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{output/citra_tunggal.png}
+        \par\small (a) Uji tunggal
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.65\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{output/perbandingan_citra.png}
+        \par\small (b) Uji pasangan
+    \end{minipage}
+    \caption{Citra input dan keluaran MFDL. Teks pada masing-masing
+        gambar memuat label prediksi dan skornya.}
+    \label{fig:inferensi}
+\end{figure}
+
+\subsection{Koefisien, rekonstruksi, dan energi subband}
+Gambar~\ref{fig:koefisien} memperlihatkan $A_3$ berukuran
+$32\times32$, serta detail level 1, 2 dan 3 yang masing-masing
+berukuran $128\times128$, $64\times64$ dan $32\times32$.
+Pada kedua potret, beberapa respons detail mengikuti batas
+wajah, mata, dan tekstur bulu. Skala warna detail disamakan
+antarcitra dan antarorientasi pada setiap level, sehingga
+intensitas tampilan dapat dibandingkan pada level yang sama.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.92\linewidth]{output/koefisien_wavelet.png}
+    \caption{Koefisien DWT pada kedua potret. Kecerahan \texttt{LL3}
+        menggunakan skala bersama. Warna detail menandai koefisien
+        bertanda dengan batas simetris dari persentil ke-99 magnitudo
+        pada masing-masing level.}
+    \label{fig:koefisien}
+\end{figure}
+
+Tabel~\ref{tab:energi} menunjukkan dominasi aproksimasi level
+terakhir pada ketiga contoh. Di dalam pasangan, foto memiliki
+fraksi detail \num{1.224}\% dan citra StyleGAN2 \num{1.112}\%,
+selisih sekitar \num{0.112} poin persentase. Untuk foto, subband
+detail terbesar adalah \texttt{LH3} (\num{0.328}\% dari energi
+masukan). Pada StyleGAN2, subband terbesar adalah \texttt{HL3}
+(\num{0.327}\%). Gambar~\ref{fig:energi} memperlihatkan bahwa
+perubahan orientasi juga tampak di level pertama: energi
+\texttt{LH1} lebih besar pada foto, sedangkan \texttt{HL1}
+lebih besar pada potret StyleGAN2.
+
+Citra DALL-E 3 pada uji tunggal memiliki fraksi detail
+\num{3.408}\%. Subband detail terbesarnya ialah \texttt{HL3},
+\num{1.172}\% dari energi masukan. Garis meja, monitor, dan
+objek latar pada adegan ini turut menyediakan struktur yang
+berbeda dari dua potret. Perbandingan fraksi energi antaradegan
+mencerminkan variasi isi dan komposisi citra.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Energi absolut dan fraksi energi subband pada ketiga
+        citra. Kolom level menjumlahkan tiga orientasi detail.}
+    \label{tab:energi}
+    \small
+    \begin{tabular}{lrrrrrr}
+        \toprule
+        Citra       & $E(X)$        & $\mathrm{LL}_3$ (\%) & $D_1$ (\%) &
+        $D_2$ (\%)  & $D_3$ (\%)    & $R_D$ (\%)                          \\
+        \midrule
+        DALL-E 3    & \num{21925.062} & \num{96.592}           & \num{0.633}
+                    & \num{0.945}      & \num{1.830}            & \num{3.408}    \\
+        Foto kucing & \num{13415.528} & \num{98.776}           & \num{0.227}
+                    & \num{0.283}      & \num{0.714}             & \num{1.224}    \\
+        StyleGAN2   & \num{13939.062} & \num{98.888}           & \num{0.213}
+                    & \num{0.218}      & \num{0.680}             & \num{1.112}    \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.85\linewidth]{output/energi_wavelet.png}
+    \caption{Fraksi energi aproksimasi dan detail global serta
+        rincian sembilan subband detail dari pasangan foto dan citra
+        generatif. Kedua panel memakai energi citra awal sebagai
+        penyebut.}
+    \label{fig:energi}
+\end{figure}
+
+Untuk ketiga citra, residu absolut Parseval berada di bawah
+$\num{1.1}\times10^{-11}$. Pada $\alpha=1$, simpangan maksimum
+per piksel antara hasil IDWT dan masukan berada di bawah
+$2\times10^{-15}$. Pada $\alpha=2$ terlihat penguatan struktur
+tepi dan bulu dalam Gambar~\ref{fig:idwt}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.88\linewidth]{output/rekonstruksi_idwt.png}
+    \caption{Citra abu-abu untuk analisis eksternal, rekonstruksi
+        identitas, dan rekonstruksi dengan penguatan detail pada
+        pasangan uji. Ketiga kolom ditampilkan pada rentang $[0,1]$.}
+    \label{fig:idwt}
+\end{figure}
+
+\subsection{Penguatan detail dan tafsir hasil}
+Untuk lima faktor penguatan pada masing-masing citra, residu
+absolut persamaan energi \eqref{eq:energyalpha} lebih kecil
+dari $\num{1.2}\times10^{-11}$, dan residu absolut kuadrat
+jarak \eqref{eq:galat} lebih kecil dari $\num{1.5}\times10^{-12}$.
+Selisih tersebut sesuai dengan orde galat pembulatan aritmetika
+\texttt{float64} pada energi ini.
+Pada $\alpha=2$, energi foto naik menjadi \num{13908.018}
+dan kuadrat jaraknya terhadap citra awal adalah \num{164.163}.
+Energi citra StyleGAN2 naik menjadi \num{14403.913}, dengan
+kuadrat jarak \num{154.951}. Karena fraksi detail foto sedikit
+lebih besar, kurva energi relatifnya pada
+Gambar~\ref{fig:penguatan} naik sedikit lebih cepat untuk
+$\alpha>1$.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{output/penguatan_detail.png}
+    \caption{Pengaruh faktor penguatan pada pasangan uji. Garis
+        menyatakan identitas energi dan kuadrat jarak yang diturunkan,
+        sedangkan titik menunjukkan hasil numerik setelah IDWT.
+        Kedua besaran dinormalkan terhadap energi masukan.}
+    \label{fig:penguatan}
+\end{figure}
+DWT menunjukkan lokasi variasi yang berkontribusi pada energi
+detail, tetapi penjumlahan kuadrat menghilangkan posisi serta tanda
+koefisien. Dua citra dengan fraksi energi mirip dapat memiliki
+pola lokal berbeda. Tepi objek, tekstur bulu, latar, pencahayaan,
+pengubahan ukuran, format berkas, dan efek batas juga berkontribusi
+pada perbedaan energi. Karena itu urutan fraksi energi detail dalam
+studi ini tidak dapat diperlakukan sebagai aturan klasifikasi.
+MFDL memadukan fitur detail pada beberapa tahap dengan fitur FFT
+dan blok terlatih, sehingga pembandingan energi global tidak
+mengisolasi kontribusi kausal FRE terhadap skor model.
+
+\clearpage
+\section{Kesimpulan}
+DWT \texttt{db3} tiga level memisahkan citra menjadi satu blok
+aproksimasi dan sembilan subband detail yang terlokalisasi dalam
+skala dan posisi. Pada periodisasi ortonormal, Parseval memecah
+energi citra secara aditif. Pengalian detail dengan $\alpha$
+menghasilkan energi $E_A+\alpha^2E_D$ dan kuadrat jarak
+$(\alpha-1)^2E_D$ terhadap citra awal. FRE pada rilis MFDL
+menggunakan struktur tiga level dengan ekstensi nol dan faktor
+penguatan 2 sebelum IDWT, konvolusi dan aktivasi.
+Verifikasi numerik pada ketiga citra menunjukkan residu absolut
+Parseval di bawah $\num{1.1}\times10^{-11}$, dan rekonstruksi pada
+$\alpha=1$ cocok dengan masukan hingga galat pembulatan.
+Pada uji tunggal, MFDL memberi label AI pada citra DALL-E 3.
+Pada uji pasangan, model memberi label Real pada foto dan citra
+StyleGAN2, sehingga asal citra StyleGAN2 keliru dikenali. Fraksi
+energi detail pasangan berdekatan, yakni \num{1.224}\% untuk foto
+dan \num{1.112}\% untuk StyleGAN2.
+Pengujian terbatas pada citra dengan objek serupa dan sumber yang
+diketahui. Hasilnya menggambarkan keputusan pada masing-masing
+contoh, dengan kemungkinan pengaruh komposisi, sumber citra dan
+pemrosesan gambar.
+
+\begingroup
+\renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{1pt}
+\printbibliography[heading=bibintoc,title={Daftar Pustaka}]
+\endgroup
+\end{document}
