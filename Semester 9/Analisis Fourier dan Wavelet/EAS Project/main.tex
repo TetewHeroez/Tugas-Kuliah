@@ -53,7 +53,7 @@
 \definecolor{lembut}{HTML}{FFF3E8}
 \newcommand{\sen}[1]{\textcolor{aksen}{\textbf{#1}}}
 \hypersetup{colorlinks=true,linkcolor=utama,citecolor=utama,urlcolor=utama,
-  pdftitle={Analisis Wavelet Daubechies db3 pada Model MFDL Terlatih},
+  pdftitle={Analisis Multiresolusi dan Distribusi Energi Wavelet Daubechies db3 pada Citra Dua Dimensi: Studi Kasus MFDL},
   pdfsubject={Proyek Analisis Fourier dan Wavelet}}
 % ============================================================
 % SECTION FORMAT
@@ -375,7 +375,9 @@
 % TITLE AND AUTHOR
 % ============================================================
 
-\title{\LARGE\textbf{Analisis Wavelet Daubechies db3 pada Model MFDL Terlatih}}
+\title{\LARGE\textbf{Analisis Multiresolusi dan Distribusi Energi\\
+        Wavelet Daubechies db3 pada Citra Dua Dimensi:\\
+        Studi Kasus MFDL}}
 
 % Ganti bagian identitas sebelum laporan diserahkan.
 \author{Teosofi Hidayah Agung/6002261009}
@@ -431,65 +433,69 @@
 \vspace{4pt}
 \begin{abstract}
     \noindent
-    Studi ini menguji detektor citra generatif \textit{Multi-Perspective
-        Frequency Domain Learning} (MFDL) dengan arsitektur dan bobot rilis
-    peneliti, lalu mengkaji matematika transformasi wavelet diskret (DWT)
-    dua dimensi yang digunakan pada cabang FRE. Pada dekomposisi
-    Daubechies \texttt{db3} tiga level yang ortonormal, identitas Parseval
-    menunjukkan bahwa energi citra terbagi ke dalam satu subband
-    aproksimasi dan sembilan subband detail. Pengalian seluruh detail
+    Kajian ini menganalisis representasi multiresolusi dan distribusi
+    energi pada citra dua dimensi menggunakan transformasi wavelet
+    diskret (DWT) Daubechies \texttt{db3} tiga level. Pada periodisasi
+    ortonormal, identitas Parseval membagi energi citra ke dalam satu
+    subband aproksimasi dan sembilan subband detail. Penguatan detail
     dengan faktor $\alpha$ mengalikan energi detail dengan $\alpha^2$
-    dan menghasilkan kuadrat jarak ke citra awal sebesar
-    $(\alpha-1)^2$ kali energi detail semula. Identitas tersebut diuji
-    secara numerik dengan DWT periodisasi pada citra yang juga
-    diperiksa oleh MFDL.
-    MFDL memberi label AI pada citra DALL-E 3 dan label Real pada
-    kedua potret dalam pasangan uji, termasuk satu citra StyleGAN2 yang
-    berasal dari AI. Fraksi energi detail foto dan StyleGAN2 berturut-turut
-    \num{1.224}\% dan \num{1.112}\%.
+    dan menghasilkan kuadrat jarak rekonstruksi ke citra awal sebesar
+    $(\alpha-1)^2$ kali energi detail semula. Verifikasi pada tiga citra
+    menghasilkan residu absolut Parseval di bawah
+    $\num{1.1}\times10^{-11}$. Aproksimasi level ketiga mendominasi
+    energi semua contoh. Fraksi energi detail foto dan citra
+    StyleGAN2 berturut-turut \num{1.224}\% dan \num{1.112}\%.
+    Sebagai studi kasus, model terlatih \textit{Multi-Perspective
+        Frequency Domain Learning} (MFDL) menerapkan penguatan detail
+    pada cabang wavelet. Model memberi label AI pada citra DALL-E~3
+    dan label Real pada kedua potret, termasuk citra StyleGAN2.
 \end{abstract}
-\noindent\textbf{Kata kunci}\quad DWT dua dimensi, Daubechies db3,
-multiresolusi, kesamaan Parseval, MFDL, citra generatif.
+\noindent\textbf{Kata kunci}\quad analisis multiresolusi, distribusi energi,
+Daubechies db3, kesamaan Parseval, rekonstruksi citra, MFDL.
 
 \section{Pendahuluan}
 \subsection{Latar belakang}
-Citra generatif dapat menyerupai foto, sehingga tampilan visual saja
-sering menyisakan keraguan tentang asal suatu citra. Spektrum Fourier
-membantu melihat pola frekuensi global, sedangkan wavelet menyimpan
-informasi tentang lokasi, skala, dan arah variasi. Kedua representasi
-tersebut digunakan oleh Xu \textit{dkk.} dalam MFDL
-\citep{xu2025mfdl}. Cabang \textit{Frequency Representation Consistency}
-(FRC) mengolah frekuensi hasil FFT dan cabang \textit{Frequency
-    Representation Enhancement} (FRE) memperkuat detail DWT sebelum
-rekonstruksi.
+Citra dua dimensi memuat struktur pada berbagai skala, dari bentuk
+objek dan latar hingga tepi serta tekstur halus. Analisis
+multiresolusi Mallat dan wavelet ortonormal Daubechies menyediakan
+cara untuk memisahkan struktur tersebut ke dalam subband
+aproksimasi dan detail \citep{mallat1989theory,daubechies1988bases}.
+Distribusi energi di antara subband menunjukkan seberapa besar
+kontribusi masing-masing skala dan arah variasi. Perubahan pada
+koefisien detail juga dapat ditelusuri melalui citra yang
+direkonstruksi.
 
-Kajian multiresolusi Mallat dan konstruksi wavelet ortonormal
-Daubechies memberi dasar untuk menjelaskan apa yang diukur oleh
-koefisien detail dan bagaimana energi berubah ketika koefisien tersebut
-diperkuat \citep{mallat1989theory,daubechies1988bases}. Pembedaan
-antara sifat matematis DWT dan keluaran klasifikasi MFDL diperlukan
-karena logit model juga dipengaruhi oleh cabang FFT, pencampuran fitur,
-serta parameter yang dipelajari peneliti.
+Salah satu penerapannya adalah MFDL untuk deteksi citra generatif.
+Xu \textit{dkk.} memadukan cabang \textit{Frequency Representation
+    Enhancement} (FRE), yang memperkuat detail wavelet sebelum
+rekonstruksi, dengan cabang \textit{Frequency Representation
+    Consistency} (FRC), yang mengolah spektrum Fourier
+\citep{xu2025mfdl}. Proyek ini menggunakan MFDL sebagai studi
+kasus untuk menghubungkan penguatan detail dengan penerapannya
+pada citra asli dan citra generatif AI.
 
 \subsection{Rumusan masalah}
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
-    \item Bagaimana DWT \texttt{db3} dua dimensi membentuk representasi
-          lokal tiga level dan pada kondisi apa identitas Parseval berlaku?
-    \item Bagaimana penguatan seluruh detail memengaruhi energi
-          rekonstruksi dan jaraknya terhadap citra awal?
-    \item Bagaimana keluaran MFDL pada uji satu gambar dan uji pasangan,
-          serta bagaimana distribusi energi wavelet pada contoh tersebut
-          dapat ditafsirkan?
+    \item Bagaimana representasi multiresolusi dan distribusi energi
+          koefisien wavelet Daubechies \texttt{db3} pada citra dua dimensi?
+    \item Bagaimana kesamaan Parseval berlaku pada dekomposisi wavelet
+          tiga level?
+    \item Bagaimana penguatan koefisien detail memengaruhi distribusi
+          energi dan hasil rekonstruksi citra?
+    \item Bagaimana karakteristik energi wavelet pada citra asli dan
+          citra generatif AI dapat diinterpretasikan dalam konteks
+          penerapan MFDL?
 \end{enumerate}
 
 \subsection{Tujuan dan batasan kajian}
-Proyek ini membuktikan identitas energi untuk DWT ortonormal,
-menjalankan inferensi MFDL dengan \textit{checkpoint} resmi, dan
-membandingkan dekomposisi, rekonstruksi serta energi wavelet dari
-sejumlah kecil contoh. Label asal ditetapkan dari dokumentasi sumber
-gambar. Cakupan analisis adalah studi kasus kualitatif. Percobaan
-menggunakan model dalam mode evaluasi tanpa pelatihan, penyetelan
-ulang, atau perubahan bobot.
+Proyek ini mengkaji dekomposisi multiresolusi \texttt{db3} tiga level,
+membuktikan identitas Parseval pada periodisasi ortonormal, serta
+menganalisis perubahan energi dan rekonstruksi ketika koefisien
+detail diperkuat. Ketiga kajian tersebut diperiksa melalui
+perhitungan pada tiga citra dengan asal yang terdokumentasi.
+Inferensi MFDL dengan \textit{checkpoint} resmi digunakan sebagai
+studi kasus kualitatif. Percobaan menggunakan model dalam mode
+evaluasi tanpa pelatihan, penyetelan ulang, atau perubahan bobot.
 
 \section{Landasan Teori}
 \subsection{Ruang citra dan energi}
@@ -760,7 +766,38 @@ menyatakan invers DFT 2D. Di MFDL, \eqref{eq:fft-hpf} adalah operasi
 HP spasial pada cabang FRC di Gambar~\ref{fig:arsitektur-mfdl}.
 
 \section{Metodologi}
-\subsection{Arsitektur dan konfigurasi rilis}
+\subsection{Citra uji dan analisis energi wavelet}\label{subsec:metode-wavelet}
+Analisis menggunakan tiga citra dari Wikimedia Commons.
+Citra kucing di meja dihasilkan dengan DALL-E~3 melalui ChatGPT
+(PNG, $1024\times1024$) dan diunggah oleh Benoît Prieur
+\citep{dalle_kucing}. Pasangan pembanding terdiri atas foto Nikon
+D50 dari tahun 2018 (JPEG, $3008\times2000$)
+\citep{photo_kucing} dan potret generatif dari \textit{This Cat
+    Does Not Exist}, yang diatribusikan ke StyleGAN2 pada halaman
+sumber (PNG, $512\times512$) \citep{stylegan_kucing}.
+Keduanya merupakan potret dekat kucing belang jingga dengan orientasi
+dan pembingkaian berbeda.
+
+Untuk kajian wavelet, setiap citra RGB dipotong di tengah dan
+diubah menjadi $256\times256$ dengan interpolasi bikubik
+(\texttt{ImageOps.fit}). Dari nilai RGB terenkode yang diskalakan ke
+$[0,1]$, dibentuk citra abu-abu $X=\num{0.299}R+\num{0.587}G+\num{0.114}B$.
+Citra ini dianalisis dengan \texttt{wavedec2} dalam presisi
+\texttt{float64}, memakai \texttt{db3}, \texttt{periodization},
+dan tiga level. Dalam konvensi sumbu pada \eqref{eq:dwt2d},
+keluaran \texttt{cH} bersesuaian dengan \texttt{HL},
+\texttt{cV} dengan \texttt{LH}, dan \texttt{cD} dengan \texttt{HH}
+\citep{pywt_2d}. Energi diukur pada aproksimasi akhir $A_3$ dan
+sembilan subband detail. Aproksimasi $A_1$ serta $A_2$ bersifat
+antara, sehingga energinya tidak dihitung kembali.
+
+Rekonstruksi \texttt{waverec2} dengan mode dan filter yang sama
+dihitung untuk $\alpha\in\{0,1,\num{1.5},2,3\}$. Energi dan kuadrat
+jarak dihitung sebelum pemotongan nilai, lalu dibandingkan dengan
+identitas teoretis. Rentang abu-abu $[0,1]$ hanya digunakan saat
+citra rekonstruksi ditampilkan. Seluruh perhitungan dan ekspor tabel serta gambar tersedia dalam \texttt{eksperimen.ipynb}.
+
+\subsection{Arsitektur dan konfigurasi rilis MFDL}
 Model menggunakan dua cabang yang hasilnya dijumlahkan pada beberapa
 tahap \textit{forward}. Pada FRE, DWT \texttt{db3} tiga level dengan
 ekstensi nol menghasilkan aproksimasi dan tiga kelompok detail.
@@ -779,9 +816,9 @@ real dan imajinernya diolah oleh konvolusi kompleks sebelum IFFT
 dan aktivasi.
 Penggabungan FRE dan FRC diikuti blok residual, \textit{global
     average pooling}, dan lapisan linier dengan satu logit
-\citep{mfdlgithub}. Nilai energi subband yang dihitung menggunakan
-PyWavelets pada bagian berikutnya merupakan deskripsi citra masukan,
-sedangkan logit dihasilkan oleh seluruh jaringan MFDL.
+\citep{mfdlgithub}. Analisis pada Subbagian~\ref{subsec:metode-wavelet}
+mengukur energi subband citra masukan. Logit berasal dari
+pengolahan kedua cabang dan blok terlatih MFDL.
 
 Gambar~\ref{fig:arsitektur-mfdl} merangkum alur jaringan dan operasi tiap cabang.
 
@@ -956,40 +993,10 @@ $0=\text{Real}$ dan $1=\text{AI}$ \citep{mfdlgithub}. Skor sigmoid
 menyatakan keluaran model pada skala 0--1. Kalibrasi terhadap peluang
 asal citra memerlukan data dan analisis tambahan.
 
-\subsection{Citra uji dan analisis energi}
-Dipilih tiga berkas asli dari Wikimedia Commons. Uji tunggal
-memakai citra kucing di meja yang dihasilkan dengan DALL-E 3
-melalui ChatGPT (PNG, $1024\times1024$) dan diunggah oleh
-Benoît Prieur \citep{dalle_kucing}. Uji pasangan memakai foto Nikon
-D50 dari tahun 2018 (JPEG, $3008\times2000$)
-\citep{photo_kucing} dan potret generatif dari \textit{This Cat
-    Does Not Exist}, yang diatribusikan ke StyleGAN2 pada halaman
-sumber (PNG, $512\times512$) \citep{stylegan_kucing}.
-Keduanya merupakan potret dekat kucing belang jingga dengan
-orientasi dan pembingkaian berbeda.
 Uji tunggal menghasilkan gambar input, logit, skor dan label
 prediksi. Uji pasangan menampilkan kedua citra berdampingan dan
 melaporkan hasil inferensi untuk masing-masing secara independen.
 Label asal baru digunakan untuk menafsirkan keluaran.
-
-Untuk kajian wavelet, setiap citra RGB dipotong di tengah dan
-diubah menjadi $256\times256$ dengan interpolasi bikubik
-(\texttt{ImageOps.fit}). Dari nilai RGB terenkode yang diskalakan ke
-$[0,1]$, dibentuk citra abu-abu $X=\num{0.299}R+\num{0.587}G+\num{0.114}B$.
-Citra ini dianalisis dengan \texttt{wavedec2} dalam presisi
-\texttt{float64}, memakai \texttt{db3}, \texttt{periodization},
-dan tiga level. Dalam konvensi sumbu pada \eqref{eq:dwt2d},
-keluaran \texttt{cH} bersesuaian dengan \texttt{HL},
-\texttt{cV} dengan \texttt{LH}, dan \texttt{cD} dengan \texttt{HH}
-\citep{pywt_2d}. Energi diukur pada aproksimasi akhir $A_3$ dan
-sembilan subband detail. Aproksimasi $A_1$ serta $A_2$ bersifat
-antara, sehingga energinya tidak dihitung kembali.
-
-Rekonstruksi \texttt{waverec2} dengan mode dan filter yang sama
-dihitung untuk $\alpha\in\{0,1,\num{1.5},2,3\}$. Energi dan kuadrat
-jarak dihitung sebelum pemotongan nilai, lalu dibandingkan dengan
-identitas teoretis. Rentang abu-abu $[0,1]$ hanya digunakan saat
-citra rekonstruksi ditampilkan. Seluruh perhitungan dan ekspor tabel serta gambar tersedia dalam \texttt{eksperimen.ipynb}.
 
 \section{Hasil dan Pembahasan}\label{sec:hasil}
 \subsection{Pembuktian Parseval dan identitas penguatan}
@@ -1052,7 +1059,117 @@ ortogonal dan penguatan hanya mereskalakan $P_DX$. Khusus
 $\alpha=2$, energi detail menjadi empat kali semula dan kuadrat
 jarak hasil ke citra awal sama dengan $E_D(X)$.
 
-\subsection{Uji satu gambar dan perbandingan pasangan}
+\subsection{Analisis multiresolusi dan distribusi energi subband}
+Gambar~\ref{fig:koefisien} memperlihatkan $A_3$ berukuran
+$32\times32$, serta detail level 1, 2 dan 3 yang masing-masing
+berukuran $128\times128$, $64\times64$ dan $32\times32$.
+Pada kedua potret, beberapa respons detail mengikuti batas
+wajah, mata, dan tekstur bulu. Skala warna detail disamakan
+antarcitra dan antarorientasi pada setiap level, sehingga
+intensitas tampilan dapat dibandingkan pada level yang sama.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.92\linewidth]{output/koefisien_wavelet.png}
+    \caption{Koefisien DWT pada kedua potret. Kecerahan \texttt{LL3}
+        menggunakan skala bersama. Warna detail menandai koefisien
+        bertanda dengan batas simetris dari persentil ke-99 magnitudo
+        pada masing-masing level.}
+    \label{fig:koefisien}
+\end{figure}
+
+Tabel~\ref{tab:energi} menunjukkan dominasi aproksimasi level
+terakhir pada ketiga contoh. Di dalam pasangan, foto memiliki
+fraksi detail \num{1.224}\% dan citra StyleGAN2 \num{1.112}\%,
+selisih sekitar \num{0.112} poin persentase. Untuk foto, subband
+detail terbesar adalah \texttt{LH3} (\num{0.328}\% dari energi
+masukan). Pada StyleGAN2, subband terbesar adalah \texttt{HL3}
+(\num{0.327}\%). Pada level pertama, Gambar~\ref{fig:energi}
+menunjukkan bahwa energi \texttt{LH1} lebih besar pada foto,
+sedangkan \texttt{HL1} lebih besar pada potret StyleGAN2.
+
+Citra DALL-E 3 memperlihatkan fraksi detail
+\num{3.408}\%. Subband detail terbesarnya ialah \texttt{HL3},
+\num{1.172}\% dari energi masukan. Garis meja, monitor, dan
+objek latar pada adegan ini turut menyediakan struktur yang
+berbeda dari dua potret. Perbandingan fraksi energi antaradegan
+mencerminkan variasi isi dan komposisi citra.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Energi absolut dan fraksi energi subband pada ketiga
+        citra. Kolom level menjumlahkan tiga orientasi detail.}
+    \label{tab:energi}
+    \small
+    \begin{tabular}{lrrrrrr}
+        \toprule
+        Citra       & $E(X)$        & $\mathrm{LL}_3$ (\%) & $D_1$ (\%) &
+        $D_2$ (\%)  & $D_3$ (\%)    & $R_D$ (\%)                          \\
+        \midrule
+        DALL-E 3    & \num{21925.062} & \num{96.592}           & \num{0.633}
+                    & \num{0.945}      & \num{1.830}            & \num{3.408}    \\
+        Foto kucing & \num{13415.528} & \num{98.776}           & \num{0.227}
+                    & \num{0.283}      & \num{0.714}             & \num{1.224}    \\
+        StyleGAN2   & \num{13939.062} & \num{98.888}           & \num{0.213}
+                    & \num{0.218}      & \num{0.680}             & \num{1.112}    \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.85\linewidth]{output/energi_wavelet.png}
+    \caption{Fraksi energi aproksimasi dan detail global serta
+        rincian sembilan subband detail dari pasangan foto dan citra
+        generatif. Kedua panel memakai energi citra awal sebagai
+        penyebut.}
+    \label{fig:energi}
+\end{figure}
+
+Untuk ketiga citra, residu absolut Parseval \eqref{eq:parseval} berada di bawah
+$\num{1.1}\times10^{-11}$.
+
+\clearpage
+\subsection{Analisis pengaruh penguatan koefisien detail dan rekonstruksi}
+Pada $\alpha=1$, simpangan maksimum per piksel antara hasil IDWT
+dan masukan berada di bawah
+$2\times10^{-15}$. Pada $\alpha=2$ terlihat penguatan struktur
+tepi dan bulu dalam Gambar~\ref{fig:idwt}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.80\linewidth]{output/rekonstruksi_idwt.png}
+    \caption{Citra abu-abu untuk analisis eksternal, rekonstruksi
+        identitas, dan rekonstruksi dengan penguatan detail pada
+        pasangan uji. Ketiga kolom ditampilkan pada rentang $[0,1]$.}
+    \label{fig:idwt}
+\end{figure}
+
+Untuk lima faktor penguatan pada masing-masing citra, residu
+absolut persamaan energi \eqref{eq:energyalpha} lebih kecil
+dari $\num{1.2}\times10^{-11}$, dan residu absolut kuadrat
+jarak \eqref{eq:galat} lebih kecil dari $\num{1.5}\times10^{-12}$.
+Selisih tersebut sesuai dengan orde galat pembulatan aritmetika
+\texttt{float64} pada energi ini.
+Pada $\alpha=2$, energi foto naik menjadi \num{13908.018}
+dan kuadrat jaraknya terhadap citra awal adalah \num{164.163}.
+Energi citra StyleGAN2 naik menjadi \num{14403.913}, dengan
+kuadrat jarak \num{154.951}. Karena fraksi detail foto sedikit
+lebih besar, kurva energi relatifnya pada
+Gambar~\ref{fig:penguatan} naik sedikit lebih cepat untuk
+$\alpha>1$.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.91\linewidth]{output/penguatan_detail.png}
+    \caption{Pengaruh faktor penguatan pada pasangan uji. Garis
+        menyatakan identitas energi dan kuadrat jarak yang diturunkan,
+        sedangkan titik menunjukkan hasil numerik setelah IDWT.
+        Kedua besaran dinormalkan terhadap energi masukan.}
+    \label{fig:penguatan}
+\end{figure}
+
+\subsection{Penerapan pada model MFDL terlatih}
 Tabel~\ref{tab:prediksi} mencatat hasil untuk tiga citra.
 Skor yang mendampingi label keluaran adalah $s_{\mathrm{AI}}$
 untuk prediksi AI dan $1-s_{\mathrm{AI}}$ untuk prediksi Real.
@@ -1099,146 +1216,43 @@ menampilkan citra yang mendasari ketiga keluaran.
     \label{fig:inferensi}
 \end{figure}
 
-\subsection{Koefisien, rekonstruksi, dan energi subband}
-Gambar~\ref{fig:koefisien} memperlihatkan $A_3$ berukuran
-$32\times32$, serta detail level 1, 2 dan 3 yang masing-masing
-berukuran $128\times128$, $64\times64$ dan $32\times32$.
-Pada kedua potret, beberapa respons detail mengikuti batas
-wajah, mata, dan tekstur bulu. Skala warna detail disamakan
-antarcitra dan antarorientasi pada setiap level, sehingga
-intensitas tampilan dapat dibandingkan pada level yang sama.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=.92\linewidth]{output/koefisien_wavelet.png}
-    \caption{Koefisien DWT pada kedua potret. Kecerahan \texttt{LL3}
-        menggunakan skala bersama. Warna detail menandai koefisien
-        bertanda dengan batas simetris dari persentil ke-99 magnitudo
-        pada masing-masing level.}
-    \label{fig:koefisien}
-\end{figure}
-
-Tabel~\ref{tab:energi} menunjukkan dominasi aproksimasi level
-terakhir pada ketiga contoh. Di dalam pasangan, foto memiliki
-fraksi detail \num{1.224}\% dan citra StyleGAN2 \num{1.112}\%,
-selisih sekitar \num{0.112} poin persentase. Untuk foto, subband
-detail terbesar adalah \texttt{LH3} (\num{0.328}\% dari energi
-masukan). Pada StyleGAN2, subband terbesar adalah \texttt{HL3}
-(\num{0.327}\%). Gambar~\ref{fig:energi} memperlihatkan bahwa
-perubahan orientasi juga tampak di level pertama: energi
-\texttt{LH1} lebih besar pada foto, sedangkan \texttt{HL1}
-lebih besar pada potret StyleGAN2.
-
-Citra DALL-E 3 pada uji tunggal memiliki fraksi detail
-\num{3.408}\%. Subband detail terbesarnya ialah \texttt{HL3},
-\num{1.172}\% dari energi masukan. Garis meja, monitor, dan
-objek latar pada adegan ini turut menyediakan struktur yang
-berbeda dari dua potret. Perbandingan fraksi energi antaradegan
-mencerminkan variasi isi dan komposisi citra.
-
-\begin{table}[!htbp]
-    \centering
-    \caption{Energi absolut dan fraksi energi subband pada ketiga
-        citra. Kolom level menjumlahkan tiga orientasi detail.}
-    \label{tab:energi}
-    \small
-    \begin{tabular}{lrrrrrr}
-        \toprule
-        Citra       & $E(X)$        & $\mathrm{LL}_3$ (\%) & $D_1$ (\%) &
-        $D_2$ (\%)  & $D_3$ (\%)    & $R_D$ (\%)                          \\
-        \midrule
-        DALL-E 3    & \num{21925.062} & \num{96.592}           & \num{0.633}
-                    & \num{0.945}      & \num{1.830}            & \num{3.408}    \\
-        Foto kucing & \num{13415.528} & \num{98.776}           & \num{0.227}
-                    & \num{0.283}      & \num{0.714}             & \num{1.224}    \\
-        StyleGAN2   & \num{13939.062} & \num{98.888}           & \num{0.213}
-                    & \num{0.218}      & \num{0.680}             & \num{1.112}    \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=.85\linewidth]{output/energi_wavelet.png}
-    \caption{Fraksi energi aproksimasi dan detail global serta
-        rincian sembilan subband detail dari pasangan foto dan citra
-        generatif. Kedua panel memakai energi citra awal sebagai
-        penyebut.}
-    \label{fig:energi}
-\end{figure}
-
-Untuk ketiga citra, residu absolut Parseval berada di bawah
-$\num{1.1}\times10^{-11}$. Pada $\alpha=1$, simpangan maksimum
-per piksel antara hasil IDWT dan masukan berada di bawah
-$2\times10^{-15}$. Pada $\alpha=2$ terlihat penguatan struktur
-tepi dan bulu dalam Gambar~\ref{fig:idwt}.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=.88\linewidth]{output/rekonstruksi_idwt.png}
-    \caption{Citra abu-abu untuk analisis eksternal, rekonstruksi
-        identitas, dan rekonstruksi dengan penguatan detail pada
-        pasangan uji. Ketiga kolom ditampilkan pada rentang $[0,1]$.}
-    \label{fig:idwt}
-\end{figure}
-
-\subsection{Penguatan detail dan tafsir hasil}
-Untuk lima faktor penguatan pada masing-masing citra, residu
-absolut persamaan energi \eqref{eq:energyalpha} lebih kecil
-dari $\num{1.2}\times10^{-11}$, dan residu absolut kuadrat
-jarak \eqref{eq:galat} lebih kecil dari $\num{1.5}\times10^{-12}$.
-Selisih tersebut sesuai dengan orde galat pembulatan aritmetika
-\texttt{float64} pada energi ini.
-Pada $\alpha=2$, energi foto naik menjadi \num{13908.018}
-dan kuadrat jaraknya terhadap citra awal adalah \num{164.163}.
-Energi citra StyleGAN2 naik menjadi \num{14403.913}, dengan
-kuadrat jarak \num{154.951}. Karena fraksi detail foto sedikit
-lebih besar, kurva energi relatifnya pada
-Gambar~\ref{fig:penguatan} naik sedikit lebih cepat untuk
-$\alpha>1$.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=\linewidth]{output/penguatan_detail.png}
-    \caption{Pengaruh faktor penguatan pada pasangan uji. Garis
-        menyatakan identitas energi dan kuadrat jarak yang diturunkan,
-        sedangkan titik menunjukkan hasil numerik setelah IDWT.
-        Kedua besaran dinormalkan terhadap energi masukan.}
-    \label{fig:penguatan}
-\end{figure}
-DWT menunjukkan lokasi variasi yang berkontribusi pada energi
-detail, tetapi penjumlahan kuadrat menghilangkan posisi serta tanda
-koefisien. Dua citra dengan fraksi energi mirip dapat memiliki
+Peta koefisien DWT menunjukkan lokasi variasi antarskala dan
+arah. Energi subband merangkum besarnya variasi melalui jumlah
+kuadrat koefisien. Dua citra dengan fraksi energi mirip dapat memiliki
 pola lokal berbeda. Tepi objek, tekstur bulu, latar, pencahayaan,
 pengubahan ukuran, format berkas, dan efek batas juga berkontribusi
-pada perbedaan energi. Karena itu urutan fraksi energi detail dalam
-studi ini tidak dapat diperlakukan sebagai aturan klasifikasi.
-MFDL memadukan fitur detail pada beberapa tahap dengan fitur FFT
-dan blok terlatih, sehingga pembandingan energi global tidak
-mengisolasi kontribusi kausal FRE terhadap skor model.
+pada perbedaan energi. Fraksi detail kedua potret pada
+Tabel~\ref{tab:energi} berdekatan, sedangkan skor AI keduanya pada
+Tabel~\ref{tab:prediksi} berbeda. Skor MFDL mencerminkan gabungan
+cabang wavelet dan FFT serta blok terlatih, sehingga kontribusi FRE
+terhadap skor memerlukan pengujian tersendiri.
 
 \clearpage
 \section{Kesimpulan}
-DWT \texttt{db3} tiga level memisahkan citra menjadi satu blok
+DWT \texttt{db3} tiga level menguraikan citra menjadi satu subband
 aproksimasi dan sembilan subband detail yang terlokalisasi dalam
-skala dan posisi. Pada periodisasi ortonormal, Parseval memecah
-energi citra secara aditif. Pengalian detail dengan $\alpha$
-menghasilkan energi $E_A+\alpha^2E_D$ dan kuadrat jarak
-$(\alpha-1)^2E_D$ terhadap citra awal. FRE pada rilis MFDL
-menggunakan struktur tiga level dengan ekstensi nol dan faktor
-penguatan 2 sebelum IDWT, konvolusi dan aktivasi.
-Verifikasi numerik pada ketiga citra menunjukkan residu absolut
-Parseval di bawah $\num{1.1}\times10^{-11}$, dan rekonstruksi pada
-$\alpha=1$ cocok dengan masukan hingga galat pembulatan.
-Pada uji tunggal, MFDL memberi label AI pada citra DALL-E 3.
-Pada uji pasangan, model memberi label Real pada foto dan citra
-StyleGAN2, sehingga asal citra StyleGAN2 keliru dikenali. Fraksi
-energi detail pasangan berdekatan, yakni \num{1.224}\% untuk foto
-dan \num{1.112}\% untuk StyleGAN2.
-Pengujian terbatas pada citra dengan objek serupa dan sumber yang
-diketahui. Hasilnya menggambarkan keputusan pada masing-masing
-contoh, dengan kemungkinan pengaruh komposisi, sumber citra dan
-pemrosesan gambar.
+skala dan posisi. Aproksimasi level terakhir mendominasi energi
+ketiga citra. Fraksi detail foto dan StyleGAN2 hanya berbeda
+sekitar \num{0.112} poin persentase, sementara adegan DALL-E~3
+memiliki fraksi detail lebih besar, yaitu \num{3.408}\%.
+Distribusi energi dan peta koefisien menggambarkan variasi citra
+pada skala dan orientasi yang berbeda.
+
+Pada periodisasi ortonormal, kesamaan Parseval menjumlahkan energi
+seluruh subband menjadi energi citra awal. Penguatan detail dengan
+faktor $\alpha$ menghasilkan energi $E_A+\alpha^2E_D$ dan kuadrat
+jarak $(\alpha-1)^2E_D$ terhadap citra awal. Verifikasi pada ketiga
+citra memberi residu absolut Parseval di bawah
+$\num{1.1}\times10^{-11}$. Rekonstruksi pada $\alpha=1$ cocok dengan
+masukan hingga galat pembulatan. Pada $\alpha=2$, kontur dan tekstur
+bulu pada pasangan uji terlihat lebih tegas.
+
+Sebagai studi kasus, cabang FRE pada rilis MFDL menggunakan
+\texttt{db3} tiga level dengan ekstensi nol dan faktor penguatan 2
+sebelum IDWT, konvolusi, dan aktivasi. Model memberi label AI pada
+citra DALL-E~3 dan label Real pada kedua potret, termasuk citra
+StyleGAN2 yang salah diklasifikasikan. Hasil tersebut menggambarkan
+perilaku model pada tiga citra yang diuji.
 
 \begingroup
 \renewcommand*{\bibfont}{\small}
